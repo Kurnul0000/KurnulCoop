@@ -340,6 +340,13 @@ void __fastcall CMenuManager__DrawStandardMenu_Hook(CMenuManager* This, SKIP_EDX
 //	}
 //#endif
 
+	static int lastLoggedPage = -1;
+	if (This->m_nCurrentMenuPage != lastLoggedPage)
+	{
+		lastLoggedPage = This->m_nCurrentMenuPage;
+		logger::info("menu page %d", lastLoggedPage);
+	}
+
 	if (This->m_nCurrentMenuPage == SCR_NICKNAME_PORT_IP)
 	{
 		DrawCustomScreen_NicknamePortIp(This);

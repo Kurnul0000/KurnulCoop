@@ -99,6 +99,16 @@ void CCore::Init()
 
 void CCore::AllocateConsole()
 {
+    // COOP_LOG=<file> sends the log to a file instead of a console window (handy under Wine)
+    if (const char* logFile = getenv("COOP_LOG"))
+    {
+        if (freopen(logFile, "w", stdout))
+        {
+            setvbuf(stdout, nullptr, _IONBF, 0);
+            return;
+        }
+    }
+
     AllocConsole();
     freopen("CONOUT$", "w", stdout);
     freopen("CONIN$", "r", stdin);
