@@ -118,6 +118,7 @@ public:
     bool bHasJetpack = false;
     int8_t iFightingStyle{};
     SKeySnapshot keySnapshot{};
+    uint8_t breathPercent = 100;  // only sent while it's below 100 (underwater)
 
 private:
     template <typename Stream>
@@ -140,6 +141,13 @@ private:
         serialize_bits(stream, iFightingStyle, 8);  // TODO
 
         serialize_object(stream, keySnapshot);
+
+        bool holdingBreath = breathPercent < 100;
+        serialize_bool(stream, holdingBreath);
+        if (holdingBreath)
+            serialize_int(stream, breathPercent, 0, 99);
+        else
+            breathPercent = 100;
 
         return true;
     }

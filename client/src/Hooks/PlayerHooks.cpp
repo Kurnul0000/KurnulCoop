@@ -46,6 +46,7 @@ static void __fastcall CPlayerPed__ProcessControl_Hook(CPlayerPed* This)
     // }
     // player->m_pPed->m_fAimingRotation = player->m_playerOnFoot.aimingRotation;
 
+    player->m_pPed->m_fMaxHealth = player->GetMaxHealth();
     player->m_pPed->m_fHealth = player->m_onFootSnapshotInterpolated.healthSnapshot.iHealth;
     player->m_pPed->m_fArmour = player->m_onFootSnapshotInterpolated.healthSnapshot.iArmour;
 

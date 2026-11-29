@@ -143,8 +143,12 @@ void CNetworkPlayerNameTag::Process()
 
 		float scale = std::clamp(1.2f - normalizedDistance, 0.7f, 1.0f);
 		
+		// health as a share of their max health (players with upgraded health go above 100)
+		float healthPercent = player->m_onFootSnapshotInterpolated.healthSnapshot.iHealth / player->GetMaxHealth() * 100.0f;
+		healthPercent = std::clamp(healthPercent, 0.0f, 100.0f);
+
 		// draw health bar
-		if (player->m_onFootSnapshotInterpolated.healthSnapshot.iHealth >= 10.0f || GetTickCount() % 500 > 150) // blinking, fps fixed
+		if (healthPercent >= 10.0f || GetTickCount() % 500 > 150) // blinking, fps fixed
 		{
 			DrawBarChartScale(
 				out.x,
@@ -152,7 +156,7 @@ void CNetworkPlayerNameTag::Process()
 				(uint16_t)(PROPORION_X(100.0f * scale)),
 				(uint8_t)(PROPORION_Y(14.0f * scale)),
 				scale,
-				player->m_onFootSnapshotInterpolated.healthSnapshot.iHealth,
+				healthPercent,
 				CRGBA(180, 25, 29, alpha)
 			);
 		}
@@ -172,6 +176,21 @@ void CNetworkPlayerNameTag::Process()
 		}
 		
 		float nicknameOffsetY = (player->m_onFootSnapshotInterpolated.healthSnapshot.iArmour > 0.0f ? 12.0f * scale + 12.0f * scale : 12.0f * scale);
+
+		// breath bar while they're underwater, above the others
+		if (player->m_onFootSnapshotInterpolated.breathPercent < 100)
+		{
+			DrawBarChartScale(
+				out.x,
+				out.y - PROPORION_Y(nicknameOffsetY),
+				(uint16_t)(PROPORION_X(100) * scale),
+				(uint8_t)(PROPORION_Y(14) * scale),
+				scale,
+				player->m_onFootSnapshotInterpolated.breathPercent,
+				CRGBA(172, 203, 241, alpha)
+			);
+			nicknameOffsetY += 12.0f * scale;
+		}
 		DrawNickName(
 			out.x + PROPORION_X(4.8f),
 			out.y - (PROPORION_Y(nicknameOffsetY) + PROPORION_Y(8.0f)),

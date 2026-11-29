@@ -172,6 +172,14 @@ public:
                         onFootUpdate.bHasJetpack = CUtil::IsPedHasJetpack(localPlayer);
 
                         onFootUpdate.iFightingStyle = localPlayer->m_nFightingStyle;
+
+                        // same formula the HUD uses for the breath meter
+                        float maxBreath = CStats::GetFatAndMuscleModifier(STAT_MOD_AIR_IN_LUNG);
+                        if (localPlayer->m_pPlayerData && maxBreath > 0.0f)
+                        {
+                            float breath = localPlayer->m_pPlayerData->m_fBreath / maxBreath * 100.0f;
+                            onFootUpdate.breathPercent = static_cast<uint8_t>(std::clamp(breath, 0.0f, 100.0f));
+                        }
                         CKeySync::CollectState(onFootUpdate.keySnapshot);
 
                         GetPacketFactory().Send(onFootUpdate);

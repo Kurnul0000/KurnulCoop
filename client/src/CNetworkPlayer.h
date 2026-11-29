@@ -10,6 +10,13 @@ public:
 	int m_nSlot = -1;
 	std::string m_sSkin;  // launcher character, empty = CJ
 
+	// from their synced max health stat (569 = normal 100 HP, 1000 = fully upgraded 176 HP)
+	float GetMaxHealth()
+	{
+		float stat = m_stats[STAT_MAX_HEALTH];
+		return stat > 0.0f ? std::max(100.0f, stat / 5.69f) : 100.0f;
+	}
+
 	Packets::Players::OnFootUpdate m_onFootSnapshotInterpolated{};
 	
 	uint32_t m_startedInterpolatingCameraAt = 0;
