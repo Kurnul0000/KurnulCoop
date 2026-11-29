@@ -13,3 +13,4 @@ vsxmake2026/
 output/
 compile_commands.jsonbuild-linux/
 build-*/
+dist/

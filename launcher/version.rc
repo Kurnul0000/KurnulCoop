@@ -44,14 +44,14 @@ STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_MINIMIZEBOX | WS
 CAPTION "KurnulCoop"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    AUTOCHECKBOX    "I'm hosting (the server runs on this PC)",IDC_CHECK_HOST,72,108,180,10
     LTEXT           "Nickname",IDC_STATIC,8,10,60,8
     EDITTEXT        IDC_EDIT_NAME,72,8,180,14,ES_AUTOHSCROLL
     LTEXT           "Server",IDC_STATIC,8,30,60,8
     EDITTEXT        IDC_EDIT_SERVER,72,28,180,14,ES_AUTOHSCROLL
-    LTEXT           "Paste the link the host sent you (https://....trycloudflare.com), or an IP like 192.168.1.5:6767",IDC_STATIC,72,44,180,18
+    LTEXT           "The link your host sent you, or an IP like 192.168.1.5:6767",IDC_STATIC,72,44,180,18
     LTEXT           "Room password",IDC_STATIC,8,68,60,8
     EDITTEXT        IDC_EDIT_PASSWORD,72,66,180,14,ES_AUTOHSCROLL
+    AUTOCHECKBOX    "I'm hosting (the server runs on this PC)",IDC_CHECK_HOST,72,108,180,10
     LTEXT           "Your code",IDC_STATIC,8,90,60,8
     EDITTEXT        IDC_EDIT_CODE,72,88,120,14,ES_AUTOHSCROLL | ES_READONLY
     PUSHBUTTON      "Copy",IDC_BTN_COPYCODE,196,88,56,14
