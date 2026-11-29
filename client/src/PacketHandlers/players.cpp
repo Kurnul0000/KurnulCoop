@@ -250,12 +250,21 @@ PACKET_HANDLER(ePacketType::REBUILD_PLAYER, Packets::Players::RebuildPlayer* pRe
         if (auto pPlayerPed = pNetworkPlayer->m_pPed)
         {
             *pPlayerPed->m_pPlayerData->m_pPedClothesDesc = pRebuildPlayer->clothesDesc;
-            if (pPlayerPed->m_pRwClump)
+            // clothes only exist on CJ's model, not on a launcher skin
+            if (pPlayerPed->m_pRwClump && pPlayerPed->m_nModelIndex == 0)
             {
                 CClothes::RebuildPlayer(pPlayerPed, false);
             }
         }
 
         //CStatsSync::ApplyLocalContext();
+    }
+}
+
+PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSkin)
+{
+    if (auto pNetworkPlayer = CNetworkPlayerManager::GetPlayer(pPlayerSkin->senderPlayerid))
+    {
+        pNetworkPlayer->m_sSkin = pPlayerSkin->skin;  // CSkinManager::Process applies it
     }
 }

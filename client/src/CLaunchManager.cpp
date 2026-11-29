@@ -2,6 +2,7 @@
 #include <CLaunchManager.h>
 #include <shellapi.h>
 #include "CTunnelClient.h"
+#include "CSkinManager.h"
 #include "../shared/player_code.h"
 
 static std::string Narrow(const wchar_t* w)
@@ -35,6 +36,15 @@ void CLaunchManager::CollectCommandLineArgs()
                 ms_nPort = _wtoi(argv[++i]);
             else if (arg == "-password" && hasValue)
                 ms_sRoomPassword = Narrow(argv[++i]);
+            else if (arg == "-skin" && hasValue)
+            {
+                std::string skin = Narrow(argv[++i]);
+                bool ok = !skin.empty() && skin.size() <= Config::MAX_SKIN_NAME_LENGTH;
+                for (char c : skin)
+                    ok = ok && ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_');
+                if (ok)
+                    CSkinManager::SetLocalSkin(skin);
+            }
             else if (arg == "-code" && hasValue)
                 ms_sPlayerCode = PlayerCode::Normalize(Narrow(argv[++i]));
         }

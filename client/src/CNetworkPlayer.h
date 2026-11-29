@@ -8,6 +8,7 @@ public:
 
 	// reusable [0; MAX_SERVER_PLAYERS) index for the game player arrays, unlike `m_playerId`
 	int m_nSlot = -1;
+	std::string m_sSkin;  // launcher character, empty = CJ
 
 	Packets::Players::OnFootUpdate m_onFootSnapshotInterpolated{};
 	

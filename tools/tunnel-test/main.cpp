@@ -10,7 +10,12 @@
 #include <string>
 
 #include "enet/enet.h"
+
+// the packet headers expect these from the game/server precompiled headers
+#define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))
+class CEntity;
 #include "network/packets/system.h"
+#include "network/packets/players.h"
 #include "../../client/src/CTunnelClient.h"
 #include "../../shared/semver.h"
 
@@ -43,9 +48,14 @@ int main(int argc, char** argv)
     std::string password = argc > 3 ? argv[3] : "";
     std::string code = argc > 4 ? argv[4] : "TEST-2345";
     int holdSeconds = 0;
+    std::string skin;
     for (int i = 1; i + 1 < argc; i++)
+    {
         if (strcmp(argv[i], "--hold") == 0)
             holdSeconds = atoi(argv[i + 1]);
+        if (strcmp(argv[i], "--skin") == 0)
+            skin = argv[i + 1];
+    }
 
     std::string host = address;
     uint16_t port = Config::DEFAULT_PORT;
@@ -133,12 +143,36 @@ int main(int argc, char** argv)
                 (unsigned)(GetTickCount() - start));
             joined = true;
             result = 0;
+            if (!skin.empty())
+            {
+                Packets::Players::PlayerSkin sp{};
+                strncpy(sp.skin, skin.c_str(), Config::MAX_SKIN_NAME_LENGTH);
+                uint8_t sb[256]{};
+                serialize::WriteStream sw(sb, sizeof(sb));
+                uint16_t st = (uint16_t)static_cast<Packet&>(sp).GetType();
+                uint32_t serverTime = 0;
+                sw.SerializeBits(st, 16);
+                sw.SerializeBits(serverTime, 32);  // non-SYSTEM channels carry a timestamp
+                static_cast<Packet&>(sp).SerializeWrite(sw);
+                sw.Flush();
+                enet_peer_send(peer, (uint8_t)static_cast<Packet&>(sp).GetChannel(),
+                    enet_packet_create(sb, sw.GetBytesProcessed(), ENET_PACKET_FLAG_RELIABLE));
+                printf("sent skin %s\n", skin.c_str());
+            }
             start = GetTickCount();
             if (holdSeconds == 0)
             {
                 enet_packet_destroy(ev.packet);
                 break;
             }
+        }
+        else if (t == (uint32_t)ePacketType::PLAYER_SKIN)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Players::PlayerSkin sp;
+            if (static_cast<Packet&>(sp).SerializeRead(rs))
+                printf("player %u uses skin %s\n", (unsigned)sp.senderPlayerid.value.value(), sp.skin);
         }
         else if (t == (uint32_t)ePacketType::PLAYER_DISCONNECTED)
         {

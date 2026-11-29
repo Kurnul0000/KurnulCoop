@@ -1,3 +1,4 @@
+#include "CSkinManager.h"
 #include "CEntryExitMarkerSync.h"
 #include "CRadarSync.h"
 #include "COnscreenTimerSync.h"
@@ -99,6 +100,7 @@ PACKET_HANDLER(ePacketType::PLAYER_HANDSHAKE, Packets::System::PlayerHandshake* 
 
     CNetwork::m_bAuthenticated = true;
     CPatch::RevertTemporaryPatches();
+    CSkinManager::SendLocalSkin();
     logger::info("Authenticated, playerid %s", to_string(pPlayerHandshake->yourid).c_str());
 }
 

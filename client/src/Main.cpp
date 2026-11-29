@@ -10,6 +10,7 @@
 #include "network/packet.h"
 #include <CCarEnterExit.h>
 #include <CDiscordRPCMgr.h>
+#include "CSkinManager.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
 #include <CEntryExitTransitionSync.h>
@@ -79,6 +80,7 @@ public:
         Events::gameProcessEvent += []
         {
             CNetworkAnimQueue::Process();
+            CSkinManager::Process();
             CEntryExitTransitionSync::Process();
             CDiscordRPCMgr::Update();
             CDebugVehicleSpawner::Process();
