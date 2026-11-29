@@ -74,7 +74,7 @@ int main(int argc, char** argv)
         float x = 0, y = 0, z = 0;
         int model = 0;
         bool done = false;
-    } pickup, stunt;
+    } pickup, stunt, cheat;
     std::vector<Timed> tps;
     uint32_t otherPlayer = 0;
     for (int i = 1; i + 1 < argc; i++)
@@ -89,6 +89,8 @@ int main(int argc, char** argv)
             wantedAfterMs = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--tp-after") == 0 && i + 4 < argc)
             tps.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])});
+        if (strcmp(argv[i], "--cheat-after") == 0 && i + 3 < argc)
+            cheat = {atoi(argv[i + 1]), (float)atof(argv[i + 3]), 0, 0, atoi(argv[i + 2])};
         if (strcmp(argv[i], "--stunt-after") == 0 && i + 5 < argc)
             stunt = {atoi(argv[i + 1]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4]), (float)atof(argv[i + 5]),
                 atoi(argv[i + 2])};
@@ -192,6 +194,15 @@ int main(int argc, char** argv)
             printf("sent: landed stunt jump #%d\n", stunt.model);
             stunt.done = true;
         }
+        if (joined && cheat.atMs >= 0 && !cheat.done && since >= (DWORD)cheat.atMs)
+        {
+            Packets::World::CheatUsed cu{};
+            cu.index = (uint8_t)cheat.model;
+            cu.active = cheat.x != 0;
+            SendEvent(peer, cu);
+            printf("sent: cheat #%d %s\n", cheat.model, cu.active ? "on" : "");
+            cheat.done = true;
+        }
         for (auto& tp : tps)
         {
             if (!joined || tp.done || !otherPlayer || since < (DWORD)tp.atMs)
@@ -280,6 +291,15 @@ int main(int argc, char** argv)
             Packets::World::StuntJumpDone sj;
             if (static_cast<Packet&>(sj).SerializeRead(rs))
                 printf("player %u landed stunt jump #%u\n", (unsigned)sj.senderPlayerid.value.value(), sj.index);
+        }
+        else if (t == (uint32_t)ePacketType::CHEAT_USED)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::CheatUsed cu;
+            if (static_cast<Packet&>(cu).SerializeRead(rs))
+                printf("player %u used cheat #%u (%s)\n", (unsigned)cu.senderPlayerid.value.value(), cu.index,
+                    cu.active ? "on" : "off/once");
         }
         else if (t == (uint32_t)ePacketType::WANTED_LEVEL)
         {

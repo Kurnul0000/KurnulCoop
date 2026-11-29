@@ -267,4 +267,24 @@ private:
         return true;
     }
 };
+// Someone typed a cheat that changes the world (not just their own player).
+class CheatUsed : public Packet
+{
+    DEFINE_PACKET_TYPE(CheatUsed, ePacketType::CHEAT_USED, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    uint8_t index = 0;    // slot in CCheat::m_aCheatFunctions / m_aCheatsActive
+    bool active = false;  // the cheat's on/off state after it was used
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        serialize_int(stream, index, 0, 91);
+        serialize_bool(stream, active);
+        return true;
+    }
+};
 }  // namespace Packets::World

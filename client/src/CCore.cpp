@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CSkinManager.h"
 #include "CPickupSync.h"
+#include "CCheatSync.h"
 #include "CCrashLog.h"
 #include "Commands/CCustomCommandRegistrar.h"
 #include "CDiscordRPC.h"
@@ -76,6 +77,7 @@ void CCore::Init()
     CHook::Init();
     CSkinManager::InstallHooks();
     CPickupSync::InstallHooks();
+    CCheatSync::InstallHooks();
     CCustomCommandRegistrar::Register();
     CDXFont::Init();
     CDiscordRPC::Init();

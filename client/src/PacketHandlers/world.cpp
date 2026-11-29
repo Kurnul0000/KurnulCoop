@@ -1,3 +1,4 @@
+#include "CCheatSync.h"
 #include "CStuntJumpSync.h"
 #include "CPickupSync.h"
 #include "CWantedSync.h"
@@ -83,4 +84,9 @@ PACKET_HANDLER(ePacketType::PICKUP_COLLECTED, Packets::World::PickupCollected* p
 PACKET_HANDLER(ePacketType::STUNT_JUMP_DONE, Packets::World::StuntJumpDone* pJump)
 {
     CStuntJumpSync::HandlePacket(pJump);
+}
+
+PACKET_HANDLER(ePacketType::CHEAT_USED, Packets::World::CheatUsed* pCheat)
+{
+    CCheatSync::HandlePacket(pCheat);
 }

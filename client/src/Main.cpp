@@ -13,6 +13,7 @@
 #include "CSkinManager.h"
 #include "CWantedSync.h"
 #include "CStuntJumpSync.h"
+#include "CCheatSync.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
 #include <CEntryExitTransitionSync.h>
@@ -126,6 +127,7 @@ public:
                 CPassengerEnter::Process();
                 CWantedSync::Process();
                 CStuntJumpSync::Process();
+                CCheatSync::Process();
 
                 CPlayerPed* localPlayer = FindPlayerPed(0);
 

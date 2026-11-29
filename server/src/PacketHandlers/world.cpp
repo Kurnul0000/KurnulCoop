@@ -54,3 +54,9 @@ PACKET_HANDLER(ePacketType::STUNT_JUMP_DONE, Packets::World::StuntJumpDone* pJum
     pJump->senderPlayerid = pNetworkPlayer->m_playerId;
     GetPacketFactory().SendToAll(*pJump, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::CHEAT_USED, Packets::World::CheatUsed* pCheat, CNetworkPlayer* pNetworkPlayer)
+{
+    pCheat->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pCheat, pNetworkPlayer);
+}
