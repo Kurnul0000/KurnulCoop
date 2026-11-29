@@ -9,6 +9,8 @@
 #include "registry.h"
 #include "../../shared/player_code.h"
 #include "../../shared/config.h"
+#include "characters.h"
+#include "preview.h"
 
 #ifdef _MSC_VER
 #pragma comment(linker, \
@@ -16,6 +18,12 @@
 #endif
 
 static std::string g_playerCode;
+static gta::ImgArchive g_img;
+static gta::ImgArchive g_playerImg;
+static bool g_hasPlayerImg = false;
+static bool g_hasGameFiles = false;
+static std::vector<Character> g_characters;
+static SkinPreview g_preview;
 
 static std::string GetText(HWND hDlg, int id)
 {
@@ -137,6 +145,59 @@ static std::string Quote(const std::string& s)
     return out + "\"";
 }
 
+static void ShowCharacter(size_t index)
+{
+    if (!g_hasGameFiles || index >= g_characters.size())
+        return;
+    const Character& c = g_characters[index];
+    gta::Model model;
+    std::map<std::string, gta::Image> textures;
+    if (LoadCharacterModel(g_img, g_hasPlayerImg ? &g_playerImg : nullptr, c, model, textures))
+        g_preview.SetModel(std::move(model), std::move(textures));
+    else
+        g_preview.Clear("Couldn't read " + c.dff + ".dff");
+}
+
+static std::string SelectedSkin(HWND hDlg)
+{
+    LRESULT sel = SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_GETCURSEL, 0, 0);
+    if (sel == LB_ERR)
+        return "cj";
+    size_t index = (size_t)SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_GETITEMDATA, sel, 0);
+    return index < g_characters.size() ? g_characters[index].skin : "cj";
+}
+
+static void InitCharacters(HWND hDlg)
+{
+    RECT area;
+    GetWindowRect(GetDlgItem(hDlg, IDC_PREVIEW_AREA), &area);
+    MapWindowPoints(nullptr, hDlg, (POINT*)&area, 2);
+    g_preview.Create(hDlg, area.left, area.top, area.right - area.left, area.bottom - area.top);
+
+    g_hasGameFiles = g_img.Open("models\\gta3.img");
+    g_hasPlayerImg = g_playerImg.Open("models\\player.img");
+    if (!g_hasGameFiles)
+    {
+        SendDlgItemMessageA(hDlg, IDC_LIST_SKINS, LB_ADDSTRING, 0, (LPARAM) "CJ");
+        SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_SETCURSEL, 0, 0);
+        g_preview.Clear("Put the launcher in your GTA San Andreas folder to pick a character.");
+        return;
+    }
+
+    g_characters = BuildCharacterList(g_img, "data\\peds.ide");
+    std::string saved = LoadField("Skin");
+    int select = 0;
+    for (size_t i = 0; i < g_characters.size(); i++)
+    {
+        LRESULT row = SendDlgItemMessageA(hDlg, IDC_LIST_SKINS, LB_ADDSTRING, 0, (LPARAM)g_characters[i].label.c_str());
+        SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_SETITEMDATA, row, (LPARAM)i);
+        if (g_characters[i].skin == saved)
+            select = (int)row;
+    }
+    SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_SETCURSEL, select, 0);
+    ShowCharacter((size_t)SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_GETITEMDATA, select, 0));
+}
+
 static void OnPlay(HWND hDlg)
 {
     std::string name = GetText(hDlg, IDC_EDIT_NAME);
@@ -153,6 +214,8 @@ static void OnPlay(HWND hDlg)
     Registry::SetField(name.c_str(), "Nickname");
     Registry::SetField(server.c_str(), "Server");
     Registry::SetField(password.c_str(), "RoomPassword");
+    std::string skin = SelectedSkin(hDlg);
+    Registry::SetField(skin.c_str(), "Skin");
 
     std::string exe = FindGameExe();
     if (exe.empty())
@@ -166,7 +229,7 @@ static void OnPlay(HWND hDlg)
         return;
     }
 
-    std::string cmd = Quote(exe) + " --coop -name " + Quote(name) + " -code " + g_playerCode;
+    std::string cmd = Quote(exe) + " --coop -name " + Quote(name) + " -code " + g_playerCode + " -skin " + skin;
     if (!server.empty())
         cmd += " -server " + Quote(server);
     if (!password.empty())
@@ -197,6 +260,8 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
             SetDlgItemTextA(hDlg, IDC_EDIT_SERVER, LoadField("Server").c_str());
             SetDlgItemTextA(hDlg, IDC_EDIT_PASSWORD, LoadField("RoomPassword").c_str());
 
+            InitCharacters(hDlg);
+
             // the first time, this shows the "your player code is ..." message box
             ShowWindow(hDlg, SW_SHOW);
             g_playerCode = PlayerCode::GetOrCreate(hDlg);
@@ -205,7 +270,13 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
         }
         case WM_COMMAND:
         {
-            if (LOWORD(wParam) == IDC_BTN_COPYCODE)
+            if (LOWORD(wParam) == IDC_LIST_SKINS && HIWORD(wParam) == LBN_SELCHANGE)
+            {
+                LRESULT sel = SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_GETCURSEL, 0, 0);
+                if (sel != LB_ERR)
+                    ShowCharacter((size_t)SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_GETITEMDATA, sel, 0));
+            }
+            else if (LOWORD(wParam) == IDC_BTN_COPYCODE)
             {
                 Clipboard::CopyText(g_playerCode);
                 SetStatus(hDlg, "Player code copied.");
@@ -242,6 +313,38 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int)
 
     INITCOMMONCONTROLSEX icc{sizeof(icc), ICC_STANDARD_CLASSES};
     InitCommonControlsEx(&icc);
+
+    // developer check: LaunchCoopAndreas.exe --render-preview <skin> <out.bmp> [yaw]
+    int argc = 0;
+    LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (argv && argc >= 4 && wcscmp(argv[1], L"--render-preview") == 0)
+    {
+        char skin[64], out[MAX_PATH];
+        WideCharToMultiByte(CP_ACP, 0, argv[2], -1, skin, sizeof(skin), nullptr, nullptr);
+        WideCharToMultiByte(CP_ACP, 0, argv[3], -1, out, sizeof(out), nullptr, nullptr);
+        float yaw = argc >= 5 ? (float)_wtof(argv[4]) : 20.0f;
+        HWND host = CreateWindowExA(0, "STATIC", "preview", WS_POPUP | WS_VISIBLE, 0, 0, 300, 520, nullptr, nullptr, hInstance, nullptr);
+        g_preview.Create(host, 0, 0, 300, 520);
+        int rc = 1;
+        g_hasPlayerImg = g_playerImg.Open("models\\player.img");
+        if (g_img.Open("models\\gta3.img"))
+        {
+            for (auto& c : BuildCharacterList(g_img, "data\\peds.ide"))
+            {
+                gta::Model model;
+                std::map<std::string, gta::Image> textures;
+                if (c.skin == skin &&
+                    LoadCharacterModel(g_img, g_hasPlayerImg ? &g_playerImg : nullptr, c, model, textures))
+                {
+                    g_preview.SetModel(std::move(model), std::move(textures));
+                    rc = g_preview.RenderToBmp(out, yaw) ? 0 : 1;
+                }
+            }
+        }
+        return rc;
+    }
+    if (argv)
+        LocalFree(argv);
 
     DialogBoxParam(hInstance, MAKEINTRESOURCE(IDD_DIALOG1), nullptr, DialogProc, 0);
     return 0;
