@@ -127,15 +127,18 @@ public:
         outPort = ntohs(local.sin_port);
 
         m_running = true;
-        m_udpThread = std::thread(&Relay::UdpLoop, this);
-        m_wsThread = std::thread(&Relay::WebSocketLoop, this);
+        m_udpDone = m_wsDone = false;
+        m_udpThread = std::thread([this] { UdpLoop(); m_udpDone = true; });
+        m_wsThread = std::thread([this] { WebSocketLoop(); m_wsDone = true; });
         return true;
     }
 
-    void Stop()
+    // returns false if a worker thread didn't finish in time; the Relay must then be leaked,
+    // not deleted, since that thread still uses it
+    bool Stop()
     {
         if (!m_running.exchange(false))
-            return;
+            return true;
 
         CloseWebSocket();
         if (m_udp != INVALID_SOCKET)
@@ -143,10 +146,24 @@ public:
             closesocket(m_udp);
             m_udp = INVALID_SOCKET;
         }
-        if (m_udpThread.joinable())
+
+        // never hang the game on exit because of a stuck network call
+        DWORD start = GetTickCount();
+        while ((!m_udpDone || !m_wsDone) && GetTickCount() - start < 2000)
+            Sleep(10);
+
+        bool clean = m_udpDone && m_wsDone;
+        if (clean)
+        {
             m_udpThread.join();
-        if (m_wsThread.joinable())
             m_wsThread.join();
+        }
+        else
+        {
+            m_udpThread.detach();
+            m_wsThread.detach();
+        }
+        return clean;
     }
 
     bool IsRunning() const { return m_running; }
@@ -221,11 +238,12 @@ private:
     void CloseWebSocket()
     {
         std::lock_guard<std::mutex> lock(m_connectMutex);
-        if (m_ws)
+        // No WinHttpWebSocketClose here: it waits for the other side's close frame and deadlocks
+        // against a receive that's still pending on the other thread (seen under Wine). Closing the
+        // handle cancels that receive instead.
+        if (HINTERNET ws = m_ws.exchange(nullptr))
         {
-            WinHttpWebSocketClose(m_ws, WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS, nullptr, 0);
-            WinHttpCloseHandle(m_ws);
-            m_ws = nullptr;
+            WinHttpCloseHandle(ws);
         }
         if (m_connect)
         {
@@ -342,6 +360,7 @@ private:
     ParsedLink m_link;
     SOCKET m_udp = INVALID_SOCKET;
     std::atomic<bool> m_running{false};
+    std::atomic<bool> m_udpDone{true}, m_wsDone{true};
     std::thread m_udpThread, m_wsThread;
 
     std::mutex m_connectMutex;
@@ -394,8 +413,8 @@ void CTunnelClient::Stop()
 {
     if (g_pRelay)
     {
-        g_pRelay->Stop();
-        delete g_pRelay;
+        if (g_pRelay->Stop())
+            delete g_pRelay;
         g_pRelay = nullptr;
     }
 }
