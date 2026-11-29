@@ -470,6 +470,36 @@ private:
     }
 };
 
+// The character a player picked in the launcher, by model name. Kept by the server for late joiners.
+class PlayerSkin : public Packet
+{
+    DEFINE_PACKET_TYPE(PlayerSkin, ePacketType::PLAYER_SKIN, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    char skin[Config::MAX_SKIN_NAME_LENGTH + 1]{};
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        serialize_string(stream, skin, sizeof(skin));
+        if (Stream::IsReading)
+        {
+            // model names are plain lower-case words, anything else gets dropped
+            for (char& c : skin)
+            {
+                if (c == '\0')
+                    break;
+                if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_'))
+                    c = '_';
+            }
+        }
+        return true;
+    }
+};
+
 }  // namespace Packets::Players
 
 // NOLINTEND(readability-isolate-declaration)

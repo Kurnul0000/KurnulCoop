@@ -271,6 +271,14 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
             GetPacketFactory().Send(rebuildPacket, pNewNetworkPlayer);
         }
 
+        if (!i->m_sSkin.empty())
+        {
+            Packets::Players::PlayerSkin skinPacket{};
+            skinPacket.senderPlayerid = i->m_playerId;
+            strncpy(skinPacket.skin, i->m_sSkin.c_str(), Config::MAX_SKIN_NAME_LENGTH);
+            GetPacketFactory().Send(skinPacket, pNewNetworkPlayer);
+        }
+
         if (i->m_waypointState.place)
         {
             i->m_waypointState.senderPlayerid = i->m_playerId;

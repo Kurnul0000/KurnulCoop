@@ -83,3 +83,10 @@ PACKET_HANDLER(ePacketType::REBUILD_PLAYER, Packets::Players::RebuildPlayer* pRe
     GetPacketFactory().SendToAll(*pRebuildPlayer, pNetworkPlayer);
 }
 
+
+PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSkin, CNetworkPlayer* pNetworkPlayer)
+{
+    pNetworkPlayer->m_sSkin = pPlayerSkin->skin;
+    pPlayerSkin->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pPlayerSkin, pNetworkPlayer);
+}
