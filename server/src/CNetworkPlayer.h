@@ -19,6 +19,7 @@ public:
     ENetPeer* m_pPeer;
     playerid_t m_playerId;
     char m_Name[32 + 1] = {0};
+    std::string m_sCode;  // personal player code, empty for old clients
     bool m_bIsHost = false;
     int8_t m_nSeatId = -1;
     vehicleid_t m_vehicleId{};

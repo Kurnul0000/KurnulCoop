@@ -1,4 +1,7 @@
 #include "stdafx.h"
+#include "CAccessControl.h"
+#include "CConsole.h"
+#include "CTunnel.h"
 
 #if defined(_WIN32)
 #pragma comment(lib, "ws2_32.lib")
@@ -35,14 +38,36 @@ int main(int argc, char* argv[])
     SetConsoleTitleW(L"CoopAndreas Server");
 #endif
 
+    // show log lines right away, also when the output goes to a file or a pipe
+    setvbuf(stdout, nullptr, _IONBF, 0);
+
+    bool tunnelArg = false, noTunnelArg = false, bridgeOnly = false;
+    std::string passwordArg;
+    bool hasPasswordArg = false;
+    for (int i = 1; i < argc; i++)
+    {
+        std::string a = argv[i];
+        if (a == "--tunnel" || a == "-tunnel")
+            tunnelArg = true;
+        else if (a == "--no-tunnel")
+            noTunnelArg = true;
+        else if (a == "--bridge-only")  // WebSocket bridge without cloudflared, for testing / own reverse proxy
+            tunnelArg = bridgeOnly = true;
+        else if ((a == "--password" || a == "-password") && i + 1 < argc)
+        {
+            passwordArg = argv[++i];
+            hasPasswordArg = true;
+        }
+        else if (a == "--help" || a == "-h")
+        {
+            printf("usage: %s [--tunnel] [--no-tunnel] [--password <text>|auto|none] [--bridge-only]\n", argv[0]);
+            return 0;
+        }
+    }
+
     std::filesystem::path exeDir = GetExecutableDir();
     std::error_code ec;
     std::filesystem::current_path(exeDir, ec);
-
-    printf("[!] : Support:\n");
-    printf("- https://github.com/Tornamic/CoopAndreas\n");
-    printf("- https://discord.gg/TwQsR4qxVx\n");
-    printf("- coopandreasmod@gmail.com\n\n");
 
     printf("[!] : CoopAndreas Server \n");
 #ifdef _DEBUG
@@ -62,6 +87,24 @@ int main(int argc, char* argv[])
     CConfigManager::Init();
     CServerTime::Init();
 
+    CAccessControl::Init(hasPasswordArg ? passwordArg : CConfigManager::GetPassword());
+
+    bool useTunnel = (tunnelArg || CConfigManager::GetTunnelEnabled()) && !noTunnelArg;
+    if (useTunnel)
+    {
+        CTunnel::Start(CConfigManager::GetConfigPort(), CConfigManager::GetTunnelPort(),
+            CConfigManager::GetCloudflaredPath(), bridgeOnly);
+    }
+    if (!useTunnel || bridgeOnly)
+    {
+        printf("[!] : Room password: %s\n",
+            CAccessControl::HasPassword() ? CAccessControl::GetPassword().c_str() : "(none)");
+    }
+
+    CConsole::Start();
+    printf("[!] : Type `help` for host commands.\n");
+
     CNetwork::Init(CConfigManager::GetConfigPort());
+    CTunnel::Stop();
     return 0;
 }

@@ -6,6 +6,9 @@
 #include "network/packets/system.h"
 #include "serialize.h"
 #include "stdafx.h"
+#include "CAccessControl.h"
+#include "CConsole.h"
+#include "CTunnel.h"
 #include <network/packets/vehicles.h>
 #include <network/packets/peds.h>
 #include <network/packets/scripts.h>
@@ -36,10 +39,12 @@ bool CNetwork::Init(unsigned short port)
     printf("[!] : Server started on port %d\n", port);
 
     ENetEvent eNetEvent{};
-    while (true)  // waiting for event
+    while (!CConsole::ShouldQuit())  // waiting for event
     {
         CServerTime::Update();
         CRTTBroadcastManager::Update();
+        CConsole::Process();
+        CTunnel::Update();
 
         while (enet_host_service(pENetHost, &eNetEvent, 1) > 0)
         {
@@ -130,8 +135,52 @@ void CNetwork::HandlePlayerDisconnected(ENetEvent& event)
     CNetworkPlayerManager::AssignHostToFirstPlayer();
 }
 
+static void RejectPeer(ENetPeer* pENetPeer, uint8_t reason)
+{
+    Packets::System::PlayerDisconnected playerDisconnected{};
+    playerDisconnected.payload.playerid = -1;
+    playerDisconnected.payload.reason = reason;
+    playerDisconnected.payload.version = semver_parse(COOPANDREAS_VERSION, nullptr);
+    GetPacketFactory().SendPacketNoAuth_ENet(playerDisconnected, pENetPeer);
+    enet_peer_disconnect_later(pENetPeer, 0);
+}
+
 void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::PlayerConnected& playerConnected)
 {
+    std::string code = playerConnected.auth.present ? playerConnected.auth.code : "";
+
+    if (CAccessControl::IsBanned(code))
+    {
+        logger::info("rejected %s: code %s is banned", playerConnected.payload.name, code.c_str());
+        RejectPeer(pENetPeer, Packets::System::PlayerDisconnected::DISCONNECTION_REASON_BANNED);
+        return;
+    }
+
+    if (!CAccessControl::CheckPassword(playerConnected.auth.present ? playerConnected.auth.password : nullptr))
+    {
+        logger::info("rejected %s: wrong room password", playerConnected.payload.name);
+        RejectPeer(pENetPeer, Packets::System::PlayerDisconnected::DISCONNECTION_REASON_WRONG_PASSWORD);
+        return;
+    }
+
+    // Same code already in the game: that's the same person coming back (crash, alt-tab, network blip)
+    // while their old session hasn't timed out yet. Drop the stale one instead of saying "name taken".
+    if (!code.empty())
+    {
+        for (auto* pNetworkPlayer : CNetworkPlayerManager::m_pPlayers)
+        {
+            if (pNetworkPlayer->m_sCode == code && pNetworkPlayer->m_pPeer != pENetPeer)
+            {
+                logger::info("%s (%s) reconnected, dropping the old session", playerConnected.payload.name, code.c_str());
+                enet_peer_reset(pNetworkPlayer->m_pPeer);
+                ENetEvent fake{};
+                fake.peer = pNetworkPlayer->m_pPeer;
+                HandlePlayerDisconnected(fake);
+                break;
+            }
+        }
+    }
+
 #ifndef _DEBUG
     for (auto* pNetworkPlayer : CNetworkPlayerManager::m_pPlayers)
     {
@@ -168,9 +217,11 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
     playerid_t newPlayerId = CNetworkPlayerManager::AllocatePlayerId();
     CNetworkPlayer* pNewNetworkPlayer = new CNetworkPlayer(pENetPeer, newPlayerId);
     strcpy_s(pNewNetworkPlayer->m_Name, playerConnected.payload.name);
+    pNewNetworkPlayer->m_sCode = code;
     CNetworkPlayerManager::Add(pNewNetworkPlayer);
 
-    logger::info("playerid %s name %s version %s", to_string(newPlayerId).c_str(), playerConnected.payload.name, buffer);
+    logger::info("playerid %s name %s code %s version %s", to_string(newPlayerId).c_str(), playerConnected.payload.name,
+        code.empty() ? "-" : code.c_str(), buffer);
 
     // Send the NEW player TO OLD players
     playerConnected.payload.SetPlayerId(newPlayerId);

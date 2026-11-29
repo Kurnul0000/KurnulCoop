@@ -19,4 +19,9 @@ public:
     static void CreateConfig();
     static uint16_t GetConfigPort();
     static uint16_t GetConfigMaxPlayers();
+
+    static std::string GetPassword();
+    static bool GetTunnelEnabled();
+    static uint16_t GetTunnelPort();
+    static std::string GetCloudflaredPath();
 };
