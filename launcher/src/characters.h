@@ -89,55 +89,32 @@ inline std::vector<Character> BuildCharacterList(gta::ImgArchive& img, const std
     std::vector<Character> list;
     list.push_back({"cj", "CJ (your own clothes)", "player", "player", false});
 
-    static const char* story[][2] = {{"sweet", "Sweet"}, {"ryder", "Ryder"}, {"smoke", "Big Smoke"},
-        {"cesar", "Cesar"}, {"kendl", "Kendl"}, {"ogloc", "OG Loc"}, {"tenpen", "Officer Tenpenny"},
-        {"pulaski", "Officer Pulaski"}, {"hern", "Officer Hernandez"}, {"cat", "Catalina"}, {"wuzimu", "Woozie"},
-        {"truth", "The Truth"}, {"torino", "Mike Toreno"}, {"tbone", "T-Bone Mendez"}, {"zero", "Zero"},
-        {"maddogg", "Madd Dogg"}, {"jizzy", "Jizzy B"}, {"rose", "Rosie"}, {"maccer", "Maccer"}, {"paul", "Paul"},
-        {"jethro", "Jethro"}, {"dwayne", "Dwayne"}, {"emmet", "Emmet"}, {"andre", "Andre"}, {"claude", "Claude"},
-        {"forelli", "Forelli"}, {"sindaco", "Sindacco"}, {"suzie", "Su Xi Mu (Suzie)"}, {"smokev", "Big Smoke (vest)"},
-        {"ryder2", "Ryder (disguise)"}, {"ryder3", "Ryder (alt)"}, {"bbthin", "B Dup"}, {"janitor", "Janitor"}};
+    // Story characters only. "special" ones are loaded through a special character slot in game,
+    // the girlfriends are ordinary peds.ide models.
+    struct Story
+    {
+        const char* model;
+        const char* name;
+        bool special;
+    };
+    static const Story story[] = {{"sweet", "Sweet", true}, {"smoke", "Big Smoke", true}, {"ryder", "Ryder", true},
+        {"cesar", "Cesar Vialpando", true}, {"kendl", "Kendl", true}, {"cat", "Catalina", true},
+        {"ogloc", "OG Loc", true}, {"tenpen", "Officer Tenpenny", true}, {"pulaski", "Officer Pulaski", true},
+        {"hern", "Officer Hernandez", true}, {"wuzimu", "Woozie", true}, {"truth", "The Truth", true},
+        {"torino", "Mike Toreno", true}, {"tbone", "T-Bone Mendez", true}, {"zero", "Zero", true},
+        {"maddogg", "Madd Dogg", true}, {"jizzy", "Jizzy B", true}, {"bbthin", "Big Bear", true},
+        {"emmet", "Emmet", true}, {"rose", "Rosie", true}, {"maccer", "Maccer", true}, {"paul", "Paul", true},
+        {"jethro", "Jethro", true}, {"dwayne", "Dwayne", true}, {"suzie", "Su Xi Mu", true},
+        {"sindaco", "Johnny Sindacco", true}, {"forelli", "Forelli", true}, {"claude", "Claude", true},
+        {"andre", "Andre", true}, {"smokev", "Big Smoke (vest)", true}, {"ryder2", "Ryder (disguise)", true},
+        {"gangrl3", "Denise", false}, {"mecgrl3", "Michelle", false}, {"nurgrl3", "Katie", false},
+        {"crogrl3", "Helena", false}, {"copgrl3", "Barbara", false}, {"gungrl3", "Millie", false}};
+
     for (auto& s : story)
     {
-        if (img.Has(std::string(s[0]) + ".dff") && img.Has(std::string(s[0]) + ".txd"))
-            list.push_back({s[0], std::string(s[1]) + "  (story)", s[0], s[0], true});
+        if (img.Has(std::string(s.model) + ".dff") && img.Has(std::string(s.model) + ".txd"))
+            list.push_back({s.model, s.name, s.model, s.model, s.special});
     }
-
-    // a few well-known regulars get proper names, the rest show their model name
-    static const char* known[][2] = {{"fam1", "Grove Street member 1"}, {"fam2", "Grove Street member 2"},
-        {"fam3", "Grove Street member 3"}, {"ballas1", "Ballas member 1"}, {"ballas2", "Ballas member 2"},
-        {"ballas3", "Ballas member 3"}, {"lsv1", "Vagos member 1"}, {"lsv2", "Vagos member 2"},
-        {"lsv3", "Vagos member 3"}, {"vla1", "Aztecas member 1"}, {"vla2", "Aztecas member 2"},
-        {"vla3", "Aztecas member 3"}, {"lapd1", "LSPD officer"}, {"sfpd1", "SFPD officer"}, {"lvpd1", "LVPD officer"},
-        {"csher", "Sheriff"}, {"swat", "SWAT"}, {"fbi", "FBI agent"}, {"army", "Army soldier"},
-        {"lafd1", "Firefighter (LS)"}, {"medic", "Paramedic"}, {"triada", "Triad member"}, {"dnmylc", "Da Nang Boy"},
-        {"male01", "Civilian"}, {"bmybar", "Barber"}, {"wmybell", "Cluckin' Bell worker"}};
-
-    auto peds = gta::ReadPedsIde(pedsIdePath);
-    std::vector<Character> regular;
-    for (auto& p : peds)
-    {
-        if (p.id <= 0 || p.id >= 290 || p.model == "null" || !img.Has(p.model + ".dff"))
-            continue;
-        std::string label;
-        for (auto& k : known)
-            if (p.model == k[0])
-                label = k[1];
-        if (label.empty())
-        {
-            std::string type = p.pedType;
-            const char* group = type.find("GANG") != std::string::npos  ? "gang"
-                                : type.find("EMG") != std::string::npos ? "emergency"
-                                : type.find("GFD") != std::string::npos ? "girlfriend / special"
-                                : type.find("SPC") != std::string::npos ? "special"
-                                                                         : "civilian";
-            std::string upper = p.model;
-            for (char& c : upper)
-                c = (char)toupper((unsigned char)c);
-            label = upper + "  (" + group + ")";
-        }
-        regular.push_back({p.model, label, p.model, p.txd, false});
-    }
-    list.insert(list.end(), regular.begin(), regular.end());
+    (void)pedsIdePath;
     return list;
 }
