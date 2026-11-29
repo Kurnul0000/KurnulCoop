@@ -14,6 +14,11 @@ public:
 
     static bool IsUsingTunnel() { return ms_bUsingTunnel; }
 
+    // Started from the launcher with a server to join: "Start Game" goes straight into the game.
+    static bool IsQuickJoin() { return ms_bHasServer; }
+    // The host keeps the New Game / Load Game page to pick which story save to play.
+    static bool IsHosting() { return ms_bHost; }
+
     // Function-local statics on purpose: CollectCommandLineArgs runs from a global constructor,
     // before other files' global std::strings are built (which would wipe what we stored).
     static std::string& PlayerCode() { static std::string s; return s; }
@@ -24,4 +29,6 @@ private:
     static std::string& Server() { static std::string s; return s; }
     inline static int ms_nPort = 0;            // plain ints are set before any code runs
     inline static bool ms_bUsingTunnel = false;
+    inline static bool ms_bHasServer = false;
+    inline static bool ms_bHost = false;
 };

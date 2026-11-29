@@ -32,6 +32,8 @@ void CLaunchManager::CollectCommandLineArgs()
                 Name() = Narrow(argv[++i]);
             else if (arg == "-server" && hasValue)
                 Server() = Narrow(argv[++i]);
+            else if (arg == "-host")
+                ms_bHost = true;
             else if (arg == "-port" && hasValue)
                 ms_nPort = _wtoi(argv[++i]);
             else if (arg == "-password" && hasValue)
@@ -71,6 +73,7 @@ void CLaunchManager::ApplyToSession()
 
     if (Server().empty())
         return;
+    ms_bHasServer = true;
 
     if (CTunnelClient::LooksLikeTunnelLink(Server()))
     {

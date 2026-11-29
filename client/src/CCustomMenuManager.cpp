@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "CLaunchManager.h"
 #include "CCustomMenuManager.h"
 #include "CConfigLoader.h"
 #include <CCompatibilityChecker.h>
@@ -365,6 +366,22 @@ void __fastcall CMenuManager__SwitchToNewScreen_Hook(CMenuManager* This, SKIP_ED
 #if DEBUG
 	printf("page %d\n", page);
 #endif
+	if (page == 1 && This->m_nCurrentMenuPage == 34 && CLaunchManager::IsQuickJoin())
+	{
+		if (CLaunchManager::IsHosting())
+		{
+			// host: skip the address page, keep New Game / Load Game
+			This->SwitchToNewScreen(1);
+		}
+		else
+		{
+			// joining a friend: everything was set in the launcher, so go straight in.
+			// The world, story progress and missions come from the host.
+			This->DoSettingsBeforeStartingAGame();
+		}
+		return;
+	}
+
 	if (page == 1 && (This->m_nCurrentMenuPage == 34 || This->m_nCurrentMenuPage == 41))
 	{
 		This->m_nPreviousMenuPage = This->m_nCurrentMenuPage;
