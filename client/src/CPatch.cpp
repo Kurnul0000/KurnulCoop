@@ -98,19 +98,12 @@ void PatchConsole()
 }
 #endif
 
-void __declspec(naked) RsMouseSetPos_Reimpl(RwV2d* pos)
+void RsMouseSetPos_Reimpl(RwV2d* pos)
 {
+    // only move the OS cursor while the game window has focus and the chat/imgui is closed
     if (GetForegroundWindow() == RsGlobal.ps->window && !CImGui::ms_bActive)
     {
-        __asm
-        {
-            push 0x7453F0
-            ret
-        }
-    }
-    __asm
-    {
-        ret
+        plugin::Call<0x7453F0, RwV2d*>(pos);
     }
 }
 

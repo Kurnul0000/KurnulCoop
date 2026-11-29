@@ -9,7 +9,7 @@
 #if defined(GTA3) || defined(GTAVC) || defined(GTASA)
 #include "CPools.h"
 #include "Extender.h"
-#include "Events.h"
+#include "../Events.h"
 #include <vector>
 
 class CPed;

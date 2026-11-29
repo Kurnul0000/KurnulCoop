@@ -6,7 +6,7 @@
 static constexpr int MAX_TELEPORT_SLOTS = 3;
 static constexpr float MIN_DIST = 1.0f;
 static constexpr float MAX_DIST = 5.0f;
-static void CalculateSafePositions(CVector& targetPos, float targetHeading, int playerCount, CVector* out) 
+static void CalculateSafePositions(const CVector& targetPos, float targetHeading, int playerCount, CVector* out) 
 {
 	assert(playerCount <= MAX_TELEPORT_SLOTS);
 	
@@ -24,7 +24,7 @@ static void CalculateSafePositions(CVector& targetPos, float targetHeading, int 
 
 				if (CPedPlacement::FindZCoorForPed(&teleportPos))
 				{
-					if (!CWorld::TestSphereAgainstWorld(teleportPos, 0.35f, false, true, true, true, true, true, false)
+					if (!CWorld::TestSphereAgainstWorld(teleportPos, 0.35f, nullptr, true, true, true, true, true, false)
 						&& CWorld::GetIsLineOfSightClear(targetPos, teleportPos, true, true, false, true, true, false, false))
 					{
 						out[pedIndex++] = teleportPos;

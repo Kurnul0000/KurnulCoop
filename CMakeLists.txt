@@ -34,8 +34,8 @@ target_include_directories(server PRIVATE
     ${CMAKE_SOURCE_DIR}/third_party
 )
 
-if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
-    # 32-bit Windows can use the real plugin-sdk headers, same as the xmake build
+if(MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+    # 32-bit MSVC can use the real plugin-sdk headers, same as the xmake build
     target_include_directories(server PRIVATE
         ${CMAKE_SOURCE_DIR}/third_party/plugin-sdk/shared
         ${CMAKE_SOURCE_DIR}/third_party/plugin-sdk/shared/game
@@ -54,5 +54,95 @@ endif()
 
 target_precompile_headers(server PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/server/src/stdafx.h>")
 target_link_libraries(server PRIVATE coop_enet Threads::Threads)
+if(WIN32)
+    target_compile_definitions(server PRIVATE _CRT_SECURE_NO_WARNINGS WIN32 _CONSOLE)
+    if(MINGW)
+        target_link_options(server PRIVATE -static)
+    endif()
+endif()
 
 set_target_properties(server PROPERTIES OUTPUT_NAME "coopandreas-server")
+
+# ---------------------------------------------------------------------------------------------
+# Game-side parts: only for 32-bit Windows (native MSVC, or llvm-mingw cross builds from Linux)
+# ---------------------------------------------------------------------------------------------
+if(MINGW AND NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+    add_link_options(-s)
+endif()
+
+if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+    set(SDK ${CMAKE_SOURCE_DIR}/third_party/plugin-sdk)
+    set(SDK_INCLUDES
+        ${SDK}/shared ${SDK}/shared/game ${SDK}/shared/dxsdk
+        ${SDK}/plugin_sa ${SDK}/plugin_sa/game_sa ${SDK}/plugin_sa/game_sa/rw)
+    set(SDK_DEFINES GTASA PLUGIN_SGV_10US RW)
+
+    if(NOT MSVC)
+        # MSVC-isms used across the game code
+        set(GAME_CXX_FLAGS -fms-extensions -fasm-blocks -Wno-everything -ferror-limit=0)
+    endif()
+
+    file(GLOB_RECURSE SDK_SOURCES ${SDK}/plugin_sa/*.cpp ${SDK}/shared/*.cpp)
+    if(NOT MSVC)
+        # unused by the mod and lean on MSVC-only <codecvt> behaviour
+        list(FILTER SDK_SOURCES EXCLUDE REGEX "shared/(TextLoader|SpriteLoader)\\.cpp$")
+    endif()
+    add_library(plugin_sa STATIC ${SDK_SOURCES})
+    target_include_directories(plugin_sa PUBLIC ${SDK_INCLUDES})
+    target_compile_definitions(plugin_sa PUBLIC ${SDK_DEFINES})
+    target_compile_options(plugin_sa PRIVATE ${GAME_CXX_FLAGS})
+
+    file(GLOB DISCORD_SOURCES ${CMAKE_SOURCE_DIR}/third_party/DiscordRPC/SDK/src/*.cpp)
+    add_library(discordrpc STATIC ${DISCORD_SOURCES})
+    target_include_directories(discordrpc PUBLIC ${CMAKE_SOURCE_DIR}/third_party/DiscordRPC/SDK/include)
+    target_compile_options(discordrpc PRIVATE ${GAME_CXX_FLAGS})
+
+    file(GLOB CLIENT_SOURCES
+        ${CMAKE_SOURCE_DIR}/client/src/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/Commands/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/Commands/Commands/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/game_sa/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/Hooks/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/PacketHandlers/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/Debug/*.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/UI/*.cpp)
+    file(GLOB_RECURSE IMGUI_SOURCES ${CMAKE_SOURCE_DIR}/third_party/imgui/*.cpp)
+    add_library(client SHARED ${CLIENT_SOURCES} ${IMGUI_SOURCES} ${CMAKE_SOURCE_DIR}/client/version.rc)
+    set_target_properties(client PROPERTIES OUTPUT_NAME "CoopAndreasSA" PREFIX "")
+    target_include_directories(client PRIVATE
+        ${CMAKE_SOURCE_DIR}/client/src ${CMAKE_SOURCE_DIR}/client
+        ${CMAKE_SOURCE_DIR}/shared ${CMAKE_SOURCE_DIR}/third_party
+        ${CMAKE_SOURCE_DIR}/third_party/imgui)
+    target_compile_definitions(client PRIVATE COOP_CLIENT NOMINMAX _CRT_SECURE_NO_WARNINGS
+        _CRT_NON_CONFORMING_SWPRINTFS _USE_MATH_DEFINES _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING)
+    if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+        target_compile_definitions(client PRIVATE DEBUG)
+    endif()
+    target_compile_options(client PRIVATE ${GAME_CXX_FLAGS})
+    target_precompile_headers(client PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/client/src/stdafx.h>")
+    target_link_libraries(client PRIVATE plugin_sa coop_enet discordrpc
+        kernel32 user32 ws2_32 winmm advapi32 winhttp version d3d9 d3dx9 dbghelp shlwapi dwmapi imm32)
+    if(MINGW)
+        target_link_options(client PRIVATE -static -Wl,--enable-stdcall-fixup)
+    endif()
+
+    add_library(proxy SHARED ${CMAKE_SOURCE_DIR}/proxy/src/dllmain.cpp ${CMAKE_SOURCE_DIR}/proxy/version.rc)
+    set_target_properties(proxy PROPERTIES OUTPUT_NAME "eax" PREFIX "")
+    target_compile_definitions(proxy PRIVATE PROXY_EXPORTS _WINDOWS _USRDLL)
+    target_include_directories(proxy PRIVATE ${CMAKE_SOURCE_DIR}/proxy/src ${CMAKE_SOURCE_DIR}/proxy)
+    if(MINGW)
+        # MSVC uses #pragma comment(linker, "/export:...") forwards; mingw takes them from a .def file
+        target_sources(proxy PRIVATE ${CMAKE_SOURCE_DIR}/proxy/eax.def)
+        target_link_options(proxy PRIVATE -static)
+    endif()
+
+    file(GLOB LAUNCHER_SOURCES ${CMAKE_SOURCE_DIR}/launcher/src/*.cpp)
+    add_executable(launcher WIN32 ${LAUNCHER_SOURCES} ${CMAKE_SOURCE_DIR}/launcher/version.rc)
+    set_target_properties(launcher PROPERTIES OUTPUT_NAME "LaunchCoopAndreas")
+    target_include_directories(launcher PRIVATE ${CMAKE_SOURCE_DIR}/launcher/src ${CMAKE_SOURCE_DIR}/launcher)
+    target_compile_definitions(launcher PRIVATE _WINDOWS)
+    target_link_libraries(launcher PRIVATE comctl32 shell32 advapi32 user32 iphlpapi ole32)
+    if(MINGW)
+        target_link_options(launcher PRIVATE -static)
+    endif()
+endif()

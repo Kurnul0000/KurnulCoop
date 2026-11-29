@@ -1,6 +1,6 @@
 #include <windows.h>
 #include "../resource.h"
-#include <CommCtrl.h>
+#include <commctrl.h>
 #include "pcid.h"
 #include "clipboard.h"
 #include "launcher.h"

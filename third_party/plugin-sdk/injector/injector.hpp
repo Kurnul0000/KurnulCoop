@@ -26,6 +26,7 @@
 #pragma once
 #define INJECTOR_HAS_INJECTOR_HPP
 #include <windows.h>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include "gvm/gvm.hpp"

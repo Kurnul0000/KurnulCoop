@@ -12,36 +12,34 @@ static void __cdecl CPopulation__Update_Hook(bool generate)
 CPed* pPed = nullptr;
 CNetworkPed* _pNetworkPed = nullptr;
 eMoveState nMoveState = (eMoveState)0;
-static void __declspec(naked) CPed__SetMoveState_Hook()
+static void __cdecl CPed__SetMoveState_Impl(CPed* ped, int moveState)
 {
-    __asm
-    {
-        mov pPed, ecx
-        mov eax, [esp+4]
-        mov nMoveState, eax
-        pushad
-    }
- 
+    pPed = ped;
+    nMoveState = (eMoveState)moveState;
+
     if (CNetwork::m_bAuthenticated && !pPed->IsPlayer())
     {
         _pNetworkPed = CNetworkPedManager::GetPed(pPed);
         if (_pNetworkPed && !_pNetworkPed->m_bSyncing)
         {
-
             pPed->m_nMoveState = _pNetworkPed->m_nMoveState;
-            __asm
-            {
-                popad
-                mov eax, 0x5DEC0A
-                jmp eax
-            }
+            return;
         }
     }
 
     pPed->m_nMoveState = nMoveState;
+}
 
+static void __declspec(naked) CPed__SetMoveState_Hook()
+{
     __asm
     {
+        mov eax, [esp + 4]
+        pushad
+        push eax
+        push ecx
+        call CPed__SetMoveState_Impl
+        add esp, 8
         popad
         mov eax, 0x5DEC0A
         jmp eax

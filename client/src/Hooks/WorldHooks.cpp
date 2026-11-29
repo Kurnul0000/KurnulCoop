@@ -242,39 +242,32 @@ void CTagManager__SetAlpha_Hook(CEntity* entity, uint8_t alpha)
 }
 
 // disable paynspray if you are a passenger
+static bool __cdecl CGarage__Update_IsLocalPlayerDriving()
+{
+    CPlayerPed* pPlayerPed = FindPlayerPed(0);
+    CVehicle* pVehicle = pPlayerPed->m_pVehicle;
+    return pPlayerPed == pVehicle->m_pDriver;
+}
+
 static void __declspec(naked) CGarage__Update_Hook()
 {
-    static CPlayerPed* pPlayerPed;
-    static CVehicle* pVehicle;
-
+    // pure asm so it builds the same with MSVC and clang; the logic lives in the helper above
     __asm
-        {
+    {
         push esi
-        }
+        call CGarage__Update_IsLocalPlayerDriving
+        pop esi
+        test al, al
+        jz not_driver
 
-    pPlayerPed = FindPlayerPed(0);
-    pVehicle = pPlayerPed->m_pVehicle;
-    if (pPlayerPed == pVehicle->m_pDriver)
-    {
-        __asm
-        {
-            pop esi
+        mov al, [esi + 0x4E]  // 0x44B2DE
+        test al, al           // 0x44B2E1
+        push 0x44B2E3
+        retn
 
-            mov al, [esi + 0x4E]  // 0x44B2DE
-            test al, al  // 0x44B2E1
-
-            push 0x44B2E3
-            retn
-        }
-    }
-    else
-    {
-        __asm
-        {
-            pop esi
-            push 0x44B38D
-            retn
-        }
+    not_driver:
+        push 0x44B38D
+        retn
     }
 }
 void WorldHooks::InjectHooks()

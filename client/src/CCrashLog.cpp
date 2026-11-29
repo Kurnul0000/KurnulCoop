@@ -7,9 +7,9 @@
 #include <iostream>
 #include <chrono>
 #include "../resources.h"
-#include <Psapi.h>
+#include <psapi.h>
 #include <CCrashReporter.h>
-#pragma comment(lib, "Version.lib")
+#pragma comment(lib, "version.lib")
 #pragma comment(lib, "dbghelp.lib")
 
 static void WriteDumpf(const char* fmt, ...)

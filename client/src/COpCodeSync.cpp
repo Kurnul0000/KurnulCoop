@@ -1059,6 +1059,20 @@ static void CollectParamsProperly()
     scriptParamCount += argParamCount;
 }
 
+static void __cdecl CRunningScript__CollectParameters_GetSyncingParams_Impl()
+{
+    if (lastProcessedScript && (COpCodeSync::IsOpcodeSyncable(lastOpCodeProcessed) ||
+                                   CTaskSequenceSync::IsNeededToCollectParametes((eScriptCommands)lastOpCodeProcessed)))
+    {
+        CollectParamsProperly();
+    }
+    else
+    {
+        scriptParamCount = 0;
+        argParamCount = 0;
+    }
+}
+
 void __declspec(naked) CRunningScript__CollectParameters_Hook_GetSyncingParams()
 {
     __asm
@@ -1071,26 +1085,7 @@ void __declspec(naked) CRunningScript__CollectParameters_Hook_GetSyncingParams()
         add esp, 4
 
         pushad
-    }
-
-    if (lastProcessedScript && (COpCodeSync::IsOpcodeSyncable(lastOpCodeProcessed) ||
-                                   CTaskSequenceSync::IsNeededToCollectParametes((eScriptCommands)lastOpCodeProcessed)))
-    {
-        CollectParamsProperly();
-
-        /*if (lastOpCodeProcessed == 0x0605)
-        {
-            CChat::AddMessage("arg0 %d", scriptParamsBuffer[0].value);
-        }*/
-    }
-    else
-    {
-        scriptParamCount = 0;
-        argParamCount = 0;
-    }
-
-    __asm
-    {
+        call CRunningScript__CollectParameters_GetSyncingParams_Impl
         popad
         jmp eax
     }

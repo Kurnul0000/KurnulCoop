@@ -68,8 +68,8 @@ namespace hook
 		class basic_pattern_impl
 		{
 		protected:
-			std::basic_string<uint8_t> m_bytes;
-			std::basic_string<uint8_t> m_mask;
+			std::vector<uint8_t> m_bytes;
+			std::vector<uint8_t> m_mask;
 
 #if PATTERNS_USE_HINTS
 			uint64_t m_hash = 0;
@@ -125,12 +125,12 @@ namespace hook
 			}
 
 			// Pretransformed patterns
-			inline basic_pattern_impl(std::basic_string_view<uint8_t> bytes, std::basic_string_view<uint8_t> mask)
+			inline basic_pattern_impl(const std::vector<uint8_t>& bytes, const std::vector<uint8_t>& mask)
 				: basic_pattern_impl(get_process_base())
 			{
-				assert( bytes.length() == mask.length() );
-				m_bytes = std::move(bytes);
-				m_mask = std::move(mask);
+				assert( bytes.size() == mask.size() );
+				m_bytes.assign(bytes.begin(), bytes.end());
+				m_mask.assign(mask.begin(), mask.end());
 			}
 
 		protected:

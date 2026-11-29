@@ -10,11 +10,33 @@
 #include "../injector/injector.hpp"
 #include "DynAddress.h"
 #include <vector>
+#include <type_traits>
 
 namespace plugin {
 
 class patch {
 public:
+
+#if !defined(_MSC_VER)
+    // MSVC silently turns function pointers into void*, GCC/Clang don't.
+    // These overloads keep call sites like RedirectCall(addr, MyHook) working everywhere.
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void RedirectCall(int address, F func, bool vp = true) { RedirectCall(address, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void RedirectJump(int address, F func, bool vp = true) { RedirectJump(address, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void SetPointer(int address, F func, bool vp = true) { SetPointer(address, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void ReplaceFunction(int address, F func, bool vp = true) { ReplaceFunction(address, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void ReplaceFunctionCall(int address, F func, bool vp = true) { ReplaceFunctionCall(address, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void RedirectCall(std::vector<int> const& addresses, F func, bool vp = true) { RedirectCall(addresses, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void RedirectJump(std::vector<int> const& addresses, F func, bool vp = true) { RedirectJump(addresses, reinterpret_cast<void*>(func), vp); }
+    template <typename F, typename = std::enable_if_t<std::is_function_v<std::remove_pointer_t<F>>>>
+    static void SetPointer(std::vector<int> const& addresses, F func, bool vp = true) { SetPointer(addresses, reinterpret_cast<void*>(func), vp); }
+#endif
     static void Nop(int address, size_t size, bool vp = true);
     static void RedirectCall(int address, void *func, bool vp = true);
     static void RedirectJump(int address, void *func, bool vp = true);

@@ -22,31 +22,30 @@ void __fastcall CRealTimeShadowManager__ReturnRealTimeShadow_Reimpl(
     }
 }
 
-void __declspec(naked) CRealTimeShadowManager__GetRealTimeShadow_Hook()
+static CRealTimeShadow* __cdecl CRealTimeShadowManager__FindFreeShadow(CRealTimeShadowManager* pShadowMgr)
 {
-    static CRealTimeShadowManager* pShadowMgr;
-    static CRealTimeShadow* pShadow;
-    static int i;
-
-    __asm
-    {
-        mov pShadowMgr, ecx
-    }
-
-    pShadow = nullptr;
-
-    for (i = 0; i < ARRAY_SIZE(pShadowMgr->m_ShadowData); i++)
+    CRealTimeShadow* pShadow = nullptr;
+    for (int i = 0; i < ARRAY_SIZE(pShadowMgr->m_ShadowData); i++)
     {
         if (pShadowMgr->m_ShadowData[i] && pShadowMgr->m_ShadowData[i]->m_pOwner == nullptr)
         {
             pShadow = pShadowMgr->m_ShadowData[i];
         }
     }
+    return pShadow;
+}
 
+void __declspec(naked) CRealTimeShadowManager__GetRealTimeShadow_Hook()
+{
     __asm
     {
-        mov esi, pShadow
-        
+        push ecx
+        push ecx
+        call CRealTimeShadowManager__FindFreeShadow
+        add esp, 4
+        pop ecx
+        mov esi, eax
+
         push 0x706A3B
         retn
     }

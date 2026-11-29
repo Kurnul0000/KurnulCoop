@@ -20,11 +20,11 @@ public:
     template <typename Stream>
     bool Serialize(Stream& stream)
     {
-        for (size_t i = 0; i < ARRAY_SIZE(m_anModelKeys); i++)
+        for (size_t i = 0; i < (sizeof(m_anModelKeys) / sizeof(m_anModelKeys[0])); i++)
         {
             serialize_uint32(stream, m_anModelKeys[i]);
         }
-        for (size_t i = 0; i < ARRAY_SIZE(m_anTextureKeys); i++)
+        for (size_t i = 0; i < (sizeof(m_anTextureKeys) / sizeof(m_anTextureKeys[0])); i++)
         {
             serialize_uint32(stream, m_anTextureKeys[i]);
         }

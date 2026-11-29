@@ -10,5 +10,5 @@ public:
 	static inline std::thread ms_postThread;
 
 	static void FetchIP();
-	static void PostCrashLog(std::string& content);
+	static void PostCrashLog(const std::string& content);
 };

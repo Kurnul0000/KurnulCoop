@@ -1,0 +1,9 @@
+LIBRARY eax.dll
+EXPORTS
+    DllCanUnloadNow = eax_orig.DllCanUnloadNow @1
+    DllGetClassObject = eax_orig.DllGetClassObject @2
+    DllRegisterServer = eax_orig.DllRegisterServer @3
+    DllUnregisterServer = eax_orig.DllUnregisterServer @4
+    EAXDirectSoundCreate = eax_orig.EAXDirectSoundCreate @5
+    EAXDirectSoundCreate8 = eax_orig.EAXDirectSoundCreate8 @6
+    GetCurrentVersion = eax_orig.GetCurrentVersion @7

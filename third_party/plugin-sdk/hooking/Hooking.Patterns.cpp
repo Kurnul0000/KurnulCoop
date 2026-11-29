@@ -64,7 +64,7 @@ static auto& getHints()
 }
 #endif
 
-static void TransformPattern(std::string_view pattern, std::basic_string<uint8_t>& data, std::basic_string<uint8_t>& mask) 
+static void TransformPattern(std::string_view pattern, std::vector<uint8_t>& data, std::vector<uint8_t>& mask) 
 {
 	data.reserve(pattern.size() / 2);
 	mask.reserve(pattern.size() / 2);
@@ -244,7 +244,11 @@ void basic_pattern_impl::EnsureMatches(uint32_t maxCount)
 	const uint8_t* pattern = m_bytes.data();
 	const uint8_t* mask = m_mask.data();
 	const size_t maskSize = m_mask.size();
-	const size_t lastWild = m_mask.find_last_not_of(uint8_t(0xFF));
+	size_t lastWild = std::string::npos;
+	for (size_t k = maskSize; k-- > 0;)
+	{
+		if (m_mask[k] != 0xFF) { lastWild = k; break; }
+	}
 
 	ptrdiff_t Last[256];
 

@@ -321,8 +321,8 @@ struct GenericStringRef {
         : s(str), length(len) { RAPIDJSON_ASSERT(s != 0); }
 
     GenericStringRef(const GenericStringRef& rhs) : s(rhs.s), length(rhs.length) {}
-
-    GenericStringRef& operator=(const GenericStringRef& rhs) { s = rhs.s; length = rhs.length; }
+    //! Copy assignment operator not permitted - immutable type (same fix as upstream rapidjson)
+    GenericStringRef& operator=(const GenericStringRef& rhs) = delete;
 
     //! implicit conversion to plain CharType pointer
     operator const Ch *() const { return s; }

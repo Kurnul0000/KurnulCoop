@@ -5,7 +5,14 @@
     Do not delete this comment block. Respect others' work!
 */
 #pragma once
+#ifdef _MSC_VER
 #include <corecrt_math_defines.h>
+#else
+#ifndef _USE_MATH_DEFINES
+#define _USE_MATH_DEFINES
+#endif
+#include <cmath>
+#endif
 #include <string>
 #include <locale>
 #include <codecvt>

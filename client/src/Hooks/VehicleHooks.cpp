@@ -123,10 +123,11 @@ static bool __cdecl CTrain__CanDerail(CTrain* pEngine)
     return pNetworkVehicle == nullptr || pNetworkVehicle->m_bSyncing;
 }
 
+static bool bCanDerail;
+
 static void __declspec(naked) CTrain__ProcessControl_Derail_Hook()
 {
     // edi - the current carriage, esi - the engine
-    static bool bCanDerail;
 
     __asm
     {

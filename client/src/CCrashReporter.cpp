@@ -80,8 +80,9 @@ void AnonymizeCrashLog(std::string& content)
     }
 }
 
-void CCrashReporter::PostCrashLog(std::string& content)
+void CCrashReporter::PostCrashLog(const std::string& rawContent)
 {
+    std::string content = rawContent;
     if (!ms_bReportingEnabled)
     {
         logger::info("CCrashReporter::PostCrashLog - ms_bReportingEnabled is FALSE, crash logs won't be sent");
