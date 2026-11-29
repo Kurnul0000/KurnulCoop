@@ -1,6 +1,7 @@
 #include "CPacketFactory.h"
 #include "enet/enet.h"
 #include "stdafx.h"
+#include "CLaunchManager.h"
 #include "../shared/semver.h"
 #include <cassert>
 #include <windows.h>
@@ -146,6 +147,9 @@ void CNetwork::ProcessReceive()
         connectedPacket.payload.playerid = -1;
         connectedPacket.payload.version = semver_parse(COOPANDREAS_VERSION, nullptr);
         strcpy_s(connectedPacket.payload.name, CLocalPlayer::m_Name);
+        connectedPacket.auth.present = true;
+        strncpy(connectedPacket.auth.code, CLaunchManager::ms_sPlayerCode.c_str(), Config::PLAYER_CODE_LENGTH);
+        strncpy(connectedPacket.auth.password, CLaunchManager::ms_sRoomPassword.c_str(), Config::MAX_ROOM_PASSWORD_LENGTH);
         GetPacketFactory().Send(connectedPacket);
     }
 

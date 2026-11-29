@@ -53,6 +53,26 @@ PACKET_HANDLER(ePacketType::PLAYER_DISCONNECTED, Packets::System::PlayerDisconne
         {
             CChat::AddMessage("{63c7e8}[Network] {e8b86d}Nickname '%s' is already taken.", CLocalPlayer::m_Name);
         }
+        else if (pPlayerDisconnected->payload.reason ==
+                 Packets::System::PlayerDisconnected::DISCONNECTION_REASON_WRONG_PASSWORD)
+        {
+            CChat::AddMessage("{63c7e8}[Network] {e8b86d}Wrong room password. Ask the host for the one shown in their server window.");
+        }
+        else if (pPlayerDisconnected->payload.reason ==
+                 Packets::System::PlayerDisconnected::DISCONNECTION_REASON_BANNED)
+        {
+            CChat::AddMessage("{63c7e8}[Network] {e8b86d}You are banned from this server.");
+        }
+        else if (pPlayerDisconnected->payload.reason ==
+                 Packets::System::PlayerDisconnected::DISCONNECTION_REASON_KICKED)
+        {
+            CChat::AddMessage("{63c7e8}[Network] {e8b86d}You were kicked by the host.");
+        }
+        else if (pPlayerDisconnected->payload.reason ==
+                 Packets::System::PlayerDisconnected::DISCONNECTION_REASON_SERVER_FULL)
+        {
+            CChat::AddMessage("{63c7e8}[Network] {e8b86d}The server is full.");
+        }
         CNetwork::Disconnect();
         return;
     }

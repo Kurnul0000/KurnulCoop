@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CConfigLoader.h"
+#include "CLaunchManager.h"
 #include "CCustomMenuManager.h"
 #include <CCrashReporter.h>
 
@@ -82,6 +83,9 @@ void CConfigLoader::Load()
         CCrashReporter::ms_bReportingEnabled = _strnicmp(szReports, "true", 5) == 0;
     }
 
+    // values from the launcher override the saved ones for this session
+    CLaunchManager::ApplyToSession();
+
 #if DEBUG
     logger::info("CConfigLoader::Load - Name %s Address %s Port %d ReportCrashlogs %s\n", CLocalPlayer::m_Name,
         CNetwork::m_IpAddress, CNetwork::m_nPort, CCrashReporter::ms_bReportingEnabled ? "true" : "false");
@@ -93,9 +97,13 @@ void CConfigLoader::Save()
     EnsureCreated();
 
     WritePrivateProfileString(CONFIG_SECTION.c_str(), "nickname", CLocalPlayer::m_Name, ms_sDataPath.c_str());
-    WritePrivateProfileString(CONFIG_SECTION.c_str(), "ip", CNetwork::m_IpAddress, ms_sDataPath.c_str());
-    WritePrivateProfileString(
-        CONFIG_SECTION.c_str(), "port", std::to_string(CNetwork::m_nPort).c_str(), ms_sDataPath.c_str());
+    // when playing through a tunnel the address is our local relay, not worth remembering
+    if (!CLaunchManager::IsUsingTunnel())
+    {
+        WritePrivateProfileString(CONFIG_SECTION.c_str(), "ip", CNetwork::m_IpAddress, ms_sDataPath.c_str());
+        WritePrivateProfileString(
+            CONFIG_SECTION.c_str(), "port", std::to_string(CNetwork::m_nPort).c_str(), ms_sDataPath.c_str());
+    }
     WritePrivateProfileString(
         CONFIG_SECTION.c_str(), "report-crashlogs", CCrashReporter::ms_bReportingEnabled ? "true" : "false", ms_sDataPath.c_str());
 }
