@@ -99,7 +99,7 @@ CNetworkPed::~CNetworkPed()
             CWorld::Remove(m_pPed);
             //CWorld::RemoveReferencesToDeletedObject(m_pPed);
             m_pPed->Remove();
-            delete m_pPed;
+            DestroyGameEntity(m_pPed);
         }
     }
     m_pPed = nullptr;

@@ -64,7 +64,7 @@ void CNetworkPlayer::DestroyPed()
     if (m_pPed->IsVTableValid())
     {
         CWorld::Remove(m_pPed);
-        delete m_pPed;
+        DestroyGameEntity(m_pPed);
     }
     m_pPed = nullptr;
 }

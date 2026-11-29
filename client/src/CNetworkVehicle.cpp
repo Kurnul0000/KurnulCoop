@@ -8,7 +8,7 @@ CNetworkVehicle::CNetworkVehicle(vehicleid_t vehicleid, int modelid, CVector pos
         if (vehicle->m_pVehicle && vehicle->m_pVehicle->IsVTableValid())
         {
             CWorld::Remove(vehicle->m_pVehicle);
-            delete vehicle->m_pVehicle;
+            DestroyGameEntity(vehicle->m_pVehicle);
         }
         CNetworkVehicleManager::Remove(vehicle);
     }
@@ -107,7 +107,7 @@ CNetworkVehicle::~CNetworkVehicle()
             CUtil::WarpNetworkPlayersOutOfVehicle(m_pVehicle);
             CWorld::Remove(m_pVehicle);
             //CWorld::RemoveReferencesToDeletedObject(m_pVehicle); // ?
-            delete m_pVehicle;
+            DestroyGameEntity(m_pVehicle);
         }
     }
     m_pVehicle = nullptr;

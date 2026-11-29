@@ -1,5 +1,16 @@
 #pragma once
 
+// Destroys a game-created entity (ped, vehicle, object) the way the game itself does.
+// Don't use `delete` on these: the game's vtables follow MSVC, where the virtual destructor is
+// one "scalar deleting destructor" taking a flag. Clang/GCC (Itanium ABI) expect two destructor
+// slots and `delete` calls the second one, which on a game object is some other function.
+// Removing a player who left crashed exactly like that.
+inline void DestroyGameEntity(CPlaceable* entity)
+{
+    if (entity)
+        plugin::CallVirtualMethod<0, CPlaceable*, int>(entity, 1);  // flag 1 = destruct and free
+}
+
 class CUtil
 {
 public:

@@ -124,7 +124,8 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
     target_link_libraries(client PRIVATE plugin_sa coop_enet discordrpc
         bcrypt kernel32 user32 ws2_32 winmm advapi32 winhttp version d3d9 d3dx9 dbghelp shlwapi dwmapi imm32)
     if(MINGW)
-        target_link_options(client PRIVATE -static -Wl,--enable-stdcall-fixup)
+        # the map file turns crash-log addresses (rva) back into function names
+        target_link_options(client PRIVATE -static -Wl,--enable-stdcall-fixup -Wl,-Map=${CMAKE_BINARY_DIR}/KurnulCoopSA.map)
     endif()
 
     add_library(proxy SHARED ${CMAKE_SOURCE_DIR}/proxy/src/dllmain.cpp ${CMAKE_SOURCE_DIR}/proxy/version.rc)

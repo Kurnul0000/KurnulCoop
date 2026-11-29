@@ -7,7 +7,7 @@ CNetworkObject::CNetworkObject(const Packets::Objects::ObjectSpawn& packet)
     if (auto object = CNetworkObjectManager::GetObject(packet.objectid))
     {
         CNetworkObjectManager::Remove(object);
-        delete object;
+        delete object;  // our own CNetworkObject, a normal delete is right
     }
 
     m_objectId = packet.objectid;
@@ -91,7 +91,7 @@ CNetworkObject::~CNetworkObject()
         {
             CWorld::Remove(m_pObject);
             CWorld::RemoveReferencesToDeletedObject(m_pObject);
-            delete m_pObject;
+            DestroyGameEntity(m_pObject);
         }
     }
     m_pObject = nullptr;
