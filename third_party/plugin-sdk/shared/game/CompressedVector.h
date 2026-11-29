@@ -20,7 +20,11 @@ public:
 
     CompressedVector();
     CompressedVector(short X, short Y, short Z);
+#ifdef _MSC_VER
     CompressedVector(CompressedVector const &rhs);
+#else
+    CompressedVector(CompressedVector const &rhs) = default;
+#endif
     CompressedVector(CompressedVector2D const &rhs);
 
 #ifdef RW

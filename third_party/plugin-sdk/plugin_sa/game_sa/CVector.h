@@ -21,12 +21,18 @@ public:
         z = Z;
     }
 
+#ifdef _MSC_VER
     inline CVector(const CVector& src)
     {
         x = src.x;
         y = src.y;
         z = src.z;
     }
+#else
+    // Itanium C++ ABI (llvm-mingw/GCC) passes types with a hand-written copy constructor by hidden
+    // pointer, while the game expects them by value. Let the compiler generate trivial copies there.
+    CVector(const CVector& src) = default;
+#endif
 
     inline CVector(const RwV3d& right) { FromRwV3d(right); }
 
@@ -55,12 +61,16 @@ public:
     // Subtracts left - right and stores result
     void Difference(const CVector& left, const CVector& right);
 
+#ifdef _MSC_VER
     void operator=(const CVector& right)
     {
         x = right.x;
         y = right.y;
         z = right.z;
     }
+#else
+    CVector& operator=(const CVector& right) = default;
+#endif
     void operator+=(const CVector& right);
     void operator-=(const CVector& right);
     void operator*=(float multiplier);

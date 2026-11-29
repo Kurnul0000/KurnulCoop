@@ -21,9 +21,11 @@ CompressedVector::CompressedVector(short X, short Y, short Z) {
     Set(X, Y, Z);
 }
 
+#ifdef _MSC_VER
 CompressedVector::CompressedVector(CompressedVector const & rhs) {
     Set(rhs);
 }
+#endif
 
 CompressedVector::CompressedVector(CompressedVector2D const & rhs) {
     Set(rhs);

@@ -25,7 +25,13 @@ public:
 
     CRGBA(unsigned char red, unsigned char green, unsigned char blue);
     CRGBA(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha);
+#ifdef _MSC_VER
     CRGBA(CRGBA const &rhs);
+#else
+    // Itanium C++ ABI (llvm-mingw/GCC) passes types with a hand-written copy constructor by hidden
+    // pointer, while the game expects them by value. Let the compiler generate trivial copies there.
+    CRGBA(CRGBA const &rhs) = default;
+#endif
     CRGBA(unsigned int intValue);
 
 #ifdef RW
@@ -58,6 +64,10 @@ public:
     CRGBA Inverted() const;
 
     bool operator==(CRGBA const &rhs) const;
+#ifdef _MSC_VER
     CRGBA &operator=(CRGBA const &rhs);
+#else
+    CRGBA &operator=(CRGBA const &rhs) = default;
+#endif
 };
 #endif

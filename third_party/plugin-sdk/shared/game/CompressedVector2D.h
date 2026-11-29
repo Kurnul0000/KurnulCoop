@@ -19,7 +19,11 @@ public:
 
     CompressedVector2D();
     CompressedVector2D(short X, short Y);
+#ifdef _MSC_VER
     CompressedVector2D(CompressedVector2D const &rhs);
+#else
+    CompressedVector2D(CompressedVector2D const &rhs) = default;
+#endif
     CompressedVector2D(CompressedVector const &rhs);
 
 #ifdef RW

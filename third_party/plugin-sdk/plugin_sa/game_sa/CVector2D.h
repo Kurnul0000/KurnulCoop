@@ -28,6 +28,7 @@ public:
 	float Magnitude();
     float MagnitudeSqr() const { return x * x + y * y; }
 
+#ifdef _MSC_VER
     void operator=(const CVector2D& right)
     {
         x = right.x;
@@ -37,6 +38,12 @@ public:
     inline CVector2D(CVector2D const& src) {
         x = src.x; y = src.y;
     }
+#else
+    // Itanium C++ ABI (llvm-mingw/GCC) passes types with a hand-written copy constructor by hidden
+    // pointer, while the game expects them by value. Let the compiler generate trivial copies there.
+    CVector2D& operator=(const CVector2D& right) = default;
+    CVector2D(CVector2D const& src) = default;
+#endif
 
     inline void Sum(CVector2D &a, CVector2D &b) {
         this->x = a.x + b.x;

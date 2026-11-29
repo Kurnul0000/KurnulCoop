@@ -18,9 +18,11 @@ CRGBA::CRGBA(unsigned char red, unsigned char green, unsigned char blue, unsigne
     Set(red, green, blue, alpha);
 }
 
+#ifdef _MSC_VER
 CRGBA::CRGBA(CRGBA const &rhs) {
     Set(rhs);
 }
+#endif
 
 CRGBA::CRGBA(unsigned int intValue) {
     Set(intValue);
@@ -106,10 +108,12 @@ bool CRGBA::operator==(CRGBA const &rhs) const {
     return r == rhs.r && g == rhs.g && b == rhs.b && a == rhs.a;
 }
 
+#ifdef _MSC_VER
 CRGBA &CRGBA::operator=(CRGBA const &rhs) {
     Set(rhs);
     return *this;
 }
+#endif
 
 CRGBA CRGBA::ToRGB() const {
     return CRGBA(r, g, b, 255);
