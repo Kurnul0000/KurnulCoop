@@ -31,6 +31,15 @@ public:
         void SetPlayerId(playerid_t id) { playerid = static_cast<int>(id.value()); }
     } payload;
 
+    // Optional trailer, appended after the legacy layout above so older builds still reach
+    // the version check. Only filled in by the client when it connects.
+    struct Auth
+    {
+        bool present = false;
+        char code[Config::PLAYER_CODE_LENGTH + 1]{};
+        char password[Config::MAX_ROOM_PASSWORD_LENGTH + 1]{};
+    } auth;
+
 private:
     template <typename Stream>
     bool Serialize(Stream& stream)
@@ -39,6 +48,28 @@ private:
         serialize_uint8(stream, payload.isAlreadyConnected);
         serialize_bytes(stream, (uint8_t*)payload.name, Config::MAX_NICKNAME_LENGTH + 1);
         serialize_uint32(stream, payload.version);
+
+        bool hasAuth = auth.present;
+        if constexpr (Stream::IsReading)
+        {
+            // a packet from an older build simply ends here
+            hasAuth = stream.GetBitsRemaining() >= 8;
+        }
+        if (hasAuth)
+        {
+            serialize_bool(stream, auth.present);
+            if (auth.present)
+            {
+                serialize_bytes(stream, (uint8_t*)auth.code, sizeof(auth.code));
+                serialize_bytes(stream, (uint8_t*)auth.password, sizeof(auth.password));
+                auth.code[Config::PLAYER_CODE_LENGTH] = '\0';
+                auth.password[Config::MAX_ROOM_PASSWORD_LENGTH] = '\0';
+            }
+        }
+        else
+        {
+            auth.present = false;
+        }
 
         if (Stream::IsReading)
         {
@@ -97,7 +128,11 @@ public:
     {
         DISCONNECTION_REASON_NOTHING = 0,           // >=v0.3.0-alpha
         DISCONNECTION_REASON_VERSION_MISMATCH = 1,  // MUST be 1 (thx EOS)
-        DISCONNECTION_REASON_NAME_TAKEN
+        DISCONNECTION_REASON_NAME_TAKEN,
+        DISCONNECTION_REASON_WRONG_PASSWORD,
+        DISCONNECTION_REASON_BANNED,
+        DISCONNECTION_REASON_KICKED,
+        DISCONNECTION_REASON_SERVER_FULL
     };
 
     struct Payload
@@ -126,8 +161,7 @@ private:
         }
         if (payload.playerid == -1)
         {
-            if (payload.reason != DISCONNECTION_REASON_VERSION_MISMATCH &&
-                payload.reason != DISCONNECTION_REASON_NAME_TAKEN && payload.reason != DISCONNECTION_REASON_NOTHING)
+            if (payload.reason > DISCONNECTION_REASON_SERVER_FULL)
             {
                 payload.reason = DISCONNECTION_REASON_NOTHING;
             }

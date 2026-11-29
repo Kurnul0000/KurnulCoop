@@ -1140,6 +1140,12 @@ namespace serialize
             return ( m_reader.GetBitsRead() + 7 ) / 8;
         }
 
+        /// How many bits are left to read (used for optional trailing fields).
+        int GetBitsRemaining() const
+        {
+            return m_reader.GetBitsRemaining();
+        }
+
     private:
 
         BitReader m_reader;             ///< The bit reader used for all bitpacked read operations.
