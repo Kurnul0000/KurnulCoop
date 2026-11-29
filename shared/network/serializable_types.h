@@ -3,6 +3,7 @@
 #include "CPad.h"
 #include "CVector.h"
 #include "math_utils.h"
+#include <algorithm>
 #include "network/ids.h"
 #define serialize_vector(stream, vec)   \
     do                                  \

@@ -147,3 +147,17 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
         target_link_options(launcher PRIVATE -static)
     endif()
 endif()
+
+# headless join test (Windows / Wine): tools/tunnel-test
+if(WIN32)
+    add_executable(tunnel-test
+        ${CMAKE_SOURCE_DIR}/tools/tunnel-test/main.cpp
+        ${CMAKE_SOURCE_DIR}/client/src/CTunnelClient.cpp)
+    target_include_directories(tunnel-test PRIVATE
+        ${CMAKE_SOURCE_DIR}/shared ${CMAKE_SOURCE_DIR}/third_party ${CMAKE_SOURCE_DIR}/server/compat)
+    target_compile_definitions(tunnel-test PRIVATE COOP_CLIENT NOMINMAX _CRT_SECURE_NO_WARNINGS)
+    target_link_libraries(tunnel-test PRIVATE coop_enet winhttp ws2_32 winmm)
+    if(MINGW)
+        target_link_options(tunnel-test PRIVATE -static)
+    endif()
+endif()
