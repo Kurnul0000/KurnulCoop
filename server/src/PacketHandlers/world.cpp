@@ -60,3 +60,9 @@ PACKET_HANDLER(ePacketType::CHEAT_USED, Packets::World::CheatUsed* pCheat, CNetw
     pCheat->senderPlayerid = pNetworkPlayer->m_playerId;
     GetPacketFactory().SendToAll(*pCheat, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::FIRE_UPDATE, Packets::World::FireUpdate* pFire, CNetworkPlayer* pNetworkPlayer)
+{
+    pFire->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pFire, pNetworkPlayer);
+}

@@ -1,3 +1,4 @@
+#include "CFireSync.h"
 #include "CCheatSync.h"
 #include "CStuntJumpSync.h"
 #include "CPickupSync.h"
@@ -89,4 +90,9 @@ PACKET_HANDLER(ePacketType::STUNT_JUMP_DONE, Packets::World::StuntJumpDone* pJum
 PACKET_HANDLER(ePacketType::CHEAT_USED, Packets::World::CheatUsed* pCheat)
 {
     CCheatSync::HandlePacket(pCheat);
+}
+
+PACKET_HANDLER(ePacketType::FIRE_UPDATE, Packets::World::FireUpdate* pFire)
+{
+    CFireSync::HandlePacket(pFire);
 }

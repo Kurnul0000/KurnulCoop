@@ -74,7 +74,7 @@ int main(int argc, char** argv)
         float x = 0, y = 0, z = 0;
         int model = 0;
         bool done = false;
-    } pickup, stunt, cheat;
+    } pickup, stunt, cheat, fire;
     std::vector<Timed> tps;
     uint32_t otherPlayer = 0;
     for (int i = 1; i + 1 < argc; i++)
@@ -89,6 +89,8 @@ int main(int argc, char** argv)
             wantedAfterMs = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--tp-after") == 0 && i + 4 < argc)
             tps.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])});
+        if (strcmp(argv[i], "--fire-after") == 0 && i + 4 < argc)
+            fire = {atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])};
         if (strcmp(argv[i], "--cheat-after") == 0 && i + 3 < argc)
             cheat = {atoi(argv[i + 1]), (float)atof(argv[i + 3]), 0, 0, atoi(argv[i + 2])};
         if (strcmp(argv[i], "--stunt-after") == 0 && i + 5 < argc)
@@ -203,6 +205,17 @@ int main(int argc, char** argv)
             printf("sent: cheat #%d %s\n", cheat.model, cu.active ? "on" : "");
             cheat.done = true;
         }
+        if (joined && fire.atMs >= 0 && !fire.done && since >= (DWORD)fire.atMs)
+        {
+            Packets::World::FireUpdate fu{};
+            fu.x = fire.x, fu.y = fire.y, fu.z = fire.z;
+            fu.size = 1.0f;
+            fu.lifeMs = 20000;
+            fu.generations = 2;
+            SendEvent(peer, fu);
+            printf("sent: fire at %.1f %.1f %.1f\n", fire.x, fire.y, fire.z);
+            fire.done = true;
+        }
         for (auto& tp : tps)
         {
             if (!joined || tp.done || !otherPlayer || since < (DWORD)tp.atMs)
@@ -300,6 +313,15 @@ int main(int argc, char** argv)
             if (static_cast<Packet&>(cu).SerializeRead(rs))
                 printf("player %u used cheat #%u (%s)\n", (unsigned)cu.senderPlayerid.value.value(), cu.index,
                     cu.active ? "on" : "off/once");
+        }
+        else if (t == (uint32_t)ePacketType::FIRE_UPDATE)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::FireUpdate fu;
+            if (static_cast<Packet&>(fu).SerializeRead(rs))
+                printf("player %u %s at %.1f %.1f %.1f\n", (unsigned)fu.senderPlayerid.value.value(),
+                    fu.extinguish ? "sprayed water" : "started a fire", fu.x, fu.y, fu.z);
         }
         else if (t == (uint32_t)ePacketType::WANTED_LEVEL)
         {

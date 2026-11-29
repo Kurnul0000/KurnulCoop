@@ -287,4 +287,40 @@ private:
         return true;
     }
 };
+// A player set something on fire (flamethrower, molotov) or sprayed water on it.
+class FireUpdate : public Packet
+{
+    DEFINE_PACKET_TYPE(FireUpdate, ePacketType::FIRE_UPDATE, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    bool extinguish = false;
+    float x = 0, y = 0, z = 0;
+    float size = 1.0f;       // fire size, or the water's range when extinguishing
+    float strength = 1.0f;   // extinguish only: how strong the water is
+    uint32_t lifeMs = 0;     // start only
+    int8_t generations = 0;  // start only: how far it may spread
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        serialize_bool(stream, extinguish);
+        serialize_float(stream, x);
+        serialize_float(stream, y);
+        serialize_float(stream, z);
+        serialize_float(stream, size);
+        if (extinguish)
+        {
+            serialize_float(stream, strength);
+        }
+        else
+        {
+            serialize_uint32(stream, lifeMs);
+            serialize_int(stream, generations, -1, 100);
+        }
+        return true;
+    }
+};
 }  // namespace Packets::World
