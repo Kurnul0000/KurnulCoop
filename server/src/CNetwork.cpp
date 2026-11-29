@@ -6,6 +6,9 @@
 #include "network/packets/system.h"
 #include "serialize.h"
 #include "stdafx.h"
+#ifndef _WIN32
+#include <arpa/inet.h>
+#endif
 #include "CAccessControl.h"
 #include "CConsole.h"
 #include "CTunnel.h"
@@ -156,7 +159,11 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
         return;
     }
 
-    if (!CAccessControl::CheckPassword(playerConnected.auth.present ? playerConnected.auth.password : nullptr))
+    // the host playing on the server's own PC doesn't need the room password
+    bool isLocalHost = pENetPeer->address.host == htonl(0x7F000001);
+
+    if (!isLocalHost &&
+        !CAccessControl::CheckPassword(playerConnected.auth.present ? playerConnected.auth.password : nullptr))
     {
         logger::info("rejected %s: wrong room password", playerConnected.payload.name);
         RejectPeer(pENetPeer, Packets::System::PlayerDisconnected::DISCONNECTION_REASON_WRONG_PASSWORD);

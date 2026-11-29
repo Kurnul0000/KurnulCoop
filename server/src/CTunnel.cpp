@@ -226,6 +226,15 @@ void HandleConnection(socket_t client)
 
     // ---- our own UDP socket towards the real game server
     socket_t udp = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+
+    // send from 127.0.0.2 so the server can tell tunnelled players apart from the host's own game
+    // on 127.0.0.1 (the whole 127/8 range is loopback on Linux and Windows)
+    sockaddr_in from{};
+    from.sin_family = AF_INET;
+    from.sin_addr.s_addr = htonl(0x7F000002);
+    from.sin_port = 0;
+    bind(udp, (sockaddr*)&from, sizeof(from));
+
     sockaddr_in server{};
     server.sin_family = AF_INET;
     server.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
