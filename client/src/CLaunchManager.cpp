@@ -29,13 +29,13 @@ void CLaunchManager::CollectCommandLineArgs()
             bool hasValue = i + 1 < argc;
 
             if (arg == "-name" && hasValue)
-                ms_sName = Narrow(argv[++i]);
+                Name() = Narrow(argv[++i]);
             else if (arg == "-server" && hasValue)
-                ms_sServer = Narrow(argv[++i]);
+                Server() = Narrow(argv[++i]);
             else if (arg == "-port" && hasValue)
                 ms_nPort = _wtoi(argv[++i]);
             else if (arg == "-password" && hasValue)
-                ms_sRoomPassword = Narrow(argv[++i]);
+                RoomPassword() = Narrow(argv[++i]);
             else if (arg == "-skin" && hasValue)
             {
                 std::string skin = Narrow(argv[++i]);
@@ -46,36 +46,36 @@ void CLaunchManager::CollectCommandLineArgs()
                     CSkinManager::SetLocalSkin(skin);
             }
             else if (arg == "-code" && hasValue)
-                ms_sPlayerCode = PlayerCode::Normalize(Narrow(argv[++i]));
+                PlayerCode() = PlayerCode::Normalize(Narrow(argv[++i]));
         }
         LocalFree(argv);
     }
 
     // started without the launcher (or an old launcher): use / create the code saved on this PC
-    if (ms_sPlayerCode.empty())
+    if (PlayerCode().empty())
     {
-        ms_sPlayerCode = PlayerCode::GetOrCreate(nullptr);
+        PlayerCode() = PlayerCode::GetOrCreate(nullptr);
     }
 
-    if (ms_sRoomPassword.size() > Config::MAX_ROOM_PASSWORD_LENGTH)
-        ms_sRoomPassword.resize(Config::MAX_ROOM_PASSWORD_LENGTH);
+    if (RoomPassword().size() > Config::MAX_ROOM_PASSWORD_LENGTH)
+        RoomPassword().resize(Config::MAX_ROOM_PASSWORD_LENGTH);
 }
 
 void CLaunchManager::ApplyToSession()
 {
-    if (!ms_sName.empty())
+    if (!Name().empty())
     {
-        strncpy(CLocalPlayer::m_Name, ms_sName.c_str(), Config::MAX_NICKNAME_LENGTH);
+        strncpy(CLocalPlayer::m_Name, Name().c_str(), Config::MAX_NICKNAME_LENGTH);
         CLocalPlayer::m_Name[Config::MAX_NICKNAME_LENGTH] = '\0';
     }
 
-    if (ms_sServer.empty())
+    if (Server().empty())
         return;
 
-    if (CTunnelClient::LooksLikeTunnelLink(ms_sServer))
+    if (CTunnelClient::LooksLikeTunnelLink(Server()))
     {
         std::string error;
-        uint16_t localPort = CTunnelClient::Start(ms_sServer, error);
+        uint16_t localPort = CTunnelClient::Start(Server(), error);
         if (localPort == 0)
         {
             MessageBoxA(nullptr, ("Couldn't set up the connection to the server link:\n" + error).c_str(),
@@ -87,11 +87,11 @@ void CLaunchManager::ApplyToSession()
         ms_bUsingTunnel = true;
         strcpy_s(CNetwork::m_IpAddress, "127.0.0.1");
         CNetwork::m_nPort = localPort;
-        logger::info("Using tunnel %s via 127.0.0.1:%d", ms_sServer.c_str(), localPort);
+        logger::info("Using tunnel %s via 127.0.0.1:%d", Server().c_str(), localPort);
     }
     else
     {
-        std::string address = ms_sServer;
+        std::string address = Server();
         int port = ms_nPort;
 
         // allow "1.2.3.4:6767" in the address field

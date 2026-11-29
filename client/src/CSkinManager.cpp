@@ -20,13 +20,13 @@ static std::string Upper(std::string s)
 
 void CSkinManager::SetLocalSkin(const std::string& skin)
 {
-    ms_sLocalSkin = skin.empty() ? "cj" : skin;
+    LocalSkin() = skin.empty() ? "cj" : skin;
 }
 
 void CSkinManager::SendLocalSkin()
 {
     Packets::Players::PlayerSkin packet{};
-    strncpy(packet.skin, ms_sLocalSkin.c_str(), Config::MAX_SKIN_NAME_LENGTH);
+    strncpy(packet.skin, LocalSkin().c_str(), Config::MAX_SKIN_NAME_LENGTH);
     GetPacketFactory().Send(packet);
 }
 
@@ -108,7 +108,7 @@ void CSkinManager::Process()
     lastCheck = GetTickCount();
 
     if (CPlayerPed* local = FindPlayerPed(0))
-        Apply(local, 0, ms_sLocalSkin);
+        Apply(local, 0, LocalSkin());
 
     for (auto* player : CNetworkPlayerManager::m_pPlayers)
     {
@@ -121,7 +121,7 @@ void CSkinManager::Process()
     {
         if (g_specialSlotSkin[slot].empty())
             continue;
-        bool used = g_specialSlotSkin[slot] == ms_sLocalSkin;
+        bool used = g_specialSlotSkin[slot] == LocalSkin();
         for (auto* player : CNetworkPlayerManager::m_pPlayers)
             used = used || g_specialSlotSkin[slot] == player->m_sSkin;
         if (!used)

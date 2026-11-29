@@ -10,7 +10,7 @@ class CSkinManager
 {
 public:
     static void SetLocalSkin(const std::string& skin);
-    static const std::string& GetLocalSkin() { return ms_sLocalSkin; }
+    static const std::string& GetLocalSkin() { return LocalSkin(); }
 
     // call once connected (and again after reconnecting) so the others see our pick
     static void SendLocalSkin();
@@ -24,5 +24,10 @@ public:
 private:
     static int ResolveModel(const std::string& skin);
 
-    inline static std::string ms_sLocalSkin = "cj";
+    // set from a global constructor (launch args), so not a global std::string itself
+    static std::string& LocalSkin()
+    {
+        static std::string s = "cj";
+        return s;
+    }
 };

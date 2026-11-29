@@ -14,12 +14,14 @@ public:
 
     static bool IsUsingTunnel() { return ms_bUsingTunnel; }
 
-    inline static std::string ms_sPlayerCode;
-    inline static std::string ms_sRoomPassword;
+    // Function-local statics on purpose: CollectCommandLineArgs runs from a global constructor,
+    // before other files' global std::strings are built (which would wipe what we stored).
+    static std::string& PlayerCode() { static std::string s; return s; }
+    static std::string& RoomPassword() { static std::string s; return s; }
 
 private:
-    inline static std::string ms_sName;
-    inline static std::string ms_sServer;
-    inline static int ms_nPort = 0;
+    static std::string& Name() { static std::string s; return s; }
+    static std::string& Server() { static std::string s; return s; }
+    inline static int ms_nPort = 0;            // plain ints are set before any code runs
     inline static bool ms_bUsingTunnel = false;
 };
