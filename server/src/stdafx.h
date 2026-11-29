@@ -13,6 +13,15 @@
 #define strcasecmp  _stricmp
 #else
 #include <strings.h>
+#include <cstring>
+// MSVC's bounded strcpy, for the array overload the server uses
+template <size_t N>
+inline int strcpy_s(char (&dest)[N], const char* src)
+{
+    std::strncpy(dest, src, N - 1);
+    dest[N - 1] = '\0';
+    return 0;
+}
 #endif
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(a[0]))

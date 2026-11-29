@@ -88,3 +88,8 @@ void CPacketFactory::RegisterPacket(Packet* pPacket)
 
     m_map[pPacket->GetType()] = pPacket;
 }
+
+void RegisterPacketWithFactory(Packet* pPacket)
+{
+    GetPacketFactory().RegisterPacket(pPacket);
+}

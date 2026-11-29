@@ -32,11 +32,17 @@ constexpr ePacketReliability GetChannelReliability(ePacketChannel channel)
     return aChannelReliability[static_cast<uint8_t>(channel)];
 }
 
+class Packet;
+
+// Defined next to each side's CPacketFactory (client and server). Going through a plain
+// function keeps this template free of names that are only visible after this header.
+void RegisterPacketWithFactory(Packet* pPacket);
+
 template <typename PacketT>
 class PacketRegistrar
 {
 public:
-    PacketRegistrar() { GetPacketFactory().RegisterPacket(new PacketT); }
+    PacketRegistrar() { RegisterPacketWithFactory(new PacketT); }
 };
 
 #define DEFINE_PACKET_TYPE(packet_class, type, channel)              \

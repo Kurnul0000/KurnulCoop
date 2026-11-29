@@ -1,4 +1,6 @@
 #pragma once
+#include <cstdio>
+#include <cstdarg>
 
 class logger
 {
