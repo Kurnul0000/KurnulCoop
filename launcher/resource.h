@@ -1255,6 +1255,12 @@
 #define WM_PENWINLAST                   0x038F
 #define WM_DDE_FIRST                    0x03E0
 #define ID_BTNLAUNCH                    1002
+#define IDC_EDIT_NAME                   1101
+#define IDC_EDIT_SERVER                 1102
+#define IDC_EDIT_PASSWORD               1103
+#define IDC_EDIT_CODE                   1104
+#define IDC_BTN_COPYCODE                1105
+#define IDC_LABEL_STATUS                1106
 #define ID_TEXTSERIALPC                 1003
 #define IDC_LINKDISCORDSERVER           1004
 #define ID_BTNCOPYSERIAL                1005

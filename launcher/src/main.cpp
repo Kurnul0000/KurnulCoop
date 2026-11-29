@@ -1,16 +1,180 @@
 #include <windows.h>
 #include "../resource.h"
 #include <commctrl.h>
-#include "pcid.h"
+#include <cstdint>
+#include <cstdio>
+#include <string>
 #include "clipboard.h"
 #include "launcher.h"
 #include "registry.h"
+#include "../../shared/player_code.h"
+#include "../../shared/config.h"
 
+#ifdef _MSC_VER
 #pragma comment(linker, \
     "\"/manifestdependency:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
+#endif
 
-std::string sSerial;
-std::string sSerialCommand;
+static std::string g_playerCode;
+
+static std::string GetText(HWND hDlg, int id)
+{
+    char buffer[512]{};
+    GetDlgItemTextA(hDlg, id, buffer, sizeof(buffer));
+    std::string s = buffer;
+    size_t b = s.find_first_not_of(" \t\r\n");
+    size_t e = s.find_last_not_of(" \t\r\n");
+    return b == std::string::npos ? "" : s.substr(b, e - b + 1);
+}
+
+static std::string LoadField(const char* field)
+{
+    char buffer[512]{};
+    return Registry::GetField(buffer, sizeof(buffer), field) ? std::string(buffer) : std::string();
+}
+
+static void SetStatus(HWND hDlg, const std::string& text)
+{
+    SetDlgItemTextA(hDlg, IDC_LABEL_STATUS, text.c_str());
+}
+
+// same rules the server applies to nicknames
+static bool IsValidNickname(const std::string& name, std::string& why)
+{
+    if (name.empty())
+    {
+        why = "Pick a nickname first.";
+        return false;
+    }
+    if (name.size() > Config::MAX_NICKNAME_LENGTH)
+    {
+        why = "Nickname is too long (max " + std::to_string(Config::MAX_NICKNAME_LENGTH) + " characters).";
+        return false;
+    }
+    for (char c : name)
+    {
+        bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' ||
+                  c == '[' || c == ']';
+        if (!ok)
+        {
+            why = "Nicknames can only use letters, numbers, _ [ and ].";
+            return false;
+        }
+    }
+    return true;
+}
+
+// The mod needs GTA:SA v1.0 US. Some folders have more than one exe (e.g. GTA_SA.EXE next to a
+// newer gta_sa.exe), and on Wine those are two different files, so check what each one really is.
+static bool IsGameV10US(const char* path)
+{
+    FILE* f = fopen(path, "rb");
+    if (!f)
+        return false;
+
+    bool result = false;
+    IMAGE_DOS_HEADER dos{};
+    IMAGE_NT_HEADERS32 nt{};
+    if (fread(&dos, sizeof(dos), 1, f) == 1 && dos.e_magic == IMAGE_DOS_SIGNATURE &&
+        fseek(f, dos.e_lfanew, SEEK_SET) == 0 && fread(&nt, sizeof(nt), 1, f) == 1 && nt.Signature == IMAGE_NT_SIGNATURE)
+    {
+        const uint32_t va = 0x82457C;  // holds 0x94BF only in v1.0 US
+        uint32_t rva = va - nt.OptionalHeader.ImageBase;
+        long sectionsAt = dos.e_lfanew + offsetof(IMAGE_NT_HEADERS32, OptionalHeader) + nt.FileHeader.SizeOfOptionalHeader;
+        for (int i = 0; i < nt.FileHeader.NumberOfSections; i++)
+        {
+            IMAGE_SECTION_HEADER sec{};
+            fseek(f, sectionsAt + i * (long)sizeof(sec), SEEK_SET);
+            if (fread(&sec, sizeof(sec), 1, f) != 1)
+                break;
+            if (rva >= sec.VirtualAddress && rva + 4 <= sec.VirtualAddress + sec.SizeOfRawData)
+            {
+                uint32_t value = 0;
+                fseek(f, sec.PointerToRawData + (rva - sec.VirtualAddress), SEEK_SET);
+                if (fread(&value, 4, 1, f) == 1)
+                    result = value == 0x94BF;
+                break;
+            }
+        }
+    }
+    fclose(f);
+    return result;
+}
+
+static std::string FindGameExe()
+{
+    const char* candidates[] = {"gta_sa.exe", "GTA_SA.EXE", "gta_sa_1.0.exe", "gta_sa_compact.exe"};
+    for (const char* c : candidates)
+    {
+        if (IsGameV10US(c))
+            return c;
+    }
+
+    WIN32_FIND_DATAA fd;
+    HANDLE h = FindFirstFileA("*.exe", &fd);
+    if (h != INVALID_HANDLE_VALUE)
+    {
+        do
+        {
+            if (IsGameV10US(fd.cFileName))
+            {
+                FindClose(h);
+                return fd.cFileName;
+            }
+        } while (FindNextFileA(h, &fd));
+        FindClose(h);
+    }
+    return "";
+}
+
+static std::string Quote(const std::string& s)
+{
+    // passwords and links never contain quotes in practice, strip them just in case
+    std::string out = "\"";
+    for (char c : s)
+        if (c != '"')
+            out += c;
+    return out + "\"";
+}
+
+static void OnPlay(HWND hDlg)
+{
+    std::string name = GetText(hDlg, IDC_EDIT_NAME);
+    std::string server = GetText(hDlg, IDC_EDIT_SERVER);
+    std::string password = GetText(hDlg, IDC_EDIT_PASSWORD);
+
+    std::string why;
+    if (!IsValidNickname(name, why))
+    {
+        SetStatus(hDlg, why);
+        return;
+    }
+
+    Registry::SetField(name.c_str(), "Nickname");
+    Registry::SetField(server.c_str(), "Server");
+    Registry::SetField(password.c_str(), "RoomPassword");
+
+    std::string exe = FindGameExe();
+    if (exe.empty())
+    {
+        SetStatus(hDlg, "");
+        MessageBoxA(hDlg,
+            "Couldn't find GTA San Andreas v1.0 US in this folder.\n\n"
+            "Put the launcher in your game folder. The mod only works with the v1.0 US exe; "
+            "Steam/Rockstar Launcher versions need a downgrader first.",
+            "CoopAndreas Launcher", MB_ICONERROR | MB_OK);
+        return;
+    }
+
+    std::string cmd = Quote(exe) + " --coop -name " + Quote(name) + " -code " + g_playerCode;
+    if (!server.empty())
+        cmd += " -server " + Quote(server);
+    if (!password.empty())
+        cmd += " -password " + Quote(password);
+
+    SetStatus(hDlg, "Starting " + exe + "...\r\nIn the game: Start Game, then Connect (your details are filled in).");
+    Launcher::LaunchProcess(cmd);
+}
 
 INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -18,76 +182,47 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
     {
         case WM_INITDIALOG:
         {
-            SetDlgItemText(hDlg, ID_LABELSERIALTUTORIAL,
-                "IMPORTANT: You are playing the alpha/beta version\r\n"
-                "of CoopAndreas, this version needs a beta test serial key."
-                "\r\nDon't worry, the mod as well as the serial key are completely free.\r\n"
-                "Go to our Discord server, and type in the command below into any"
-                "channel. Note: serial keys are unique for everyone.");
-
             HINSTANCE hInstance = GetModuleHandle(NULL);
-
             HICON hIconSmall = (HICON)LoadImage(hInstance, MAKEINTRESOURCE(IDI_ICON1), IMAGE_ICON,
                 GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
-
             HICON hIconBig = (HICON)LoadImage(hInstance, MAKEINTRESOURCE(IDI_ICON1), IMAGE_ICON,
                 GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_DEFAULTCOLOR);
-
             SendMessage(hDlg, WM_SETICON, ICON_SMALL, (LPARAM)hIconSmall);
             SendMessage(hDlg, WM_SETICON, ICON_BIG, (LPARAM)hIconBig);
 
-            SetDlgItemText(hDlg, ID_TEXTSERIALPC, sSerialCommand.c_str());
+            SendDlgItemMessage(hDlg, IDC_EDIT_NAME, EM_LIMITTEXT, Config::MAX_NICKNAME_LENGTH, 0);
+            SendDlgItemMessage(hDlg, IDC_EDIT_PASSWORD, EM_LIMITTEXT, Config::MAX_ROOM_PASSWORD_LENGTH, 0);
 
-            char szSerial[64] = "";
+            SetDlgItemTextA(hDlg, IDC_EDIT_NAME, LoadField("Nickname").c_str());
+            SetDlgItemTextA(hDlg, IDC_EDIT_SERVER, LoadField("Server").c_str());
+            SetDlgItemTextA(hDlg, IDC_EDIT_PASSWORD, LoadField("RoomPassword").c_str());
 
-            if (Registry::GetField(szSerial, sizeof(szSerial), "Serialkey"))
-            {
-                SetDlgItemText(hDlg, ID_EDITSERIALGENERATED, szSerial);
-            }
-
+            // the first time, this shows the "your player code is ..." message box
+            ShowWindow(hDlg, SW_SHOW);
+            g_playerCode = PlayerCode::GetOrCreate(hDlg);
+            SetDlgItemTextA(hDlg, IDC_EDIT_CODE, g_playerCode.c_str());
             return (INT_PTR)TRUE;
         }
         case WM_COMMAND:
         {
-            if (LOWORD(wParam) == ID_BTNCOPYSERIAL)
+            if (LOWORD(wParam) == IDC_BTN_COPYCODE)
             {
-                Clipboard::CopyText(sSerialCommand);
+                Clipboard::CopyText(g_playerCode);
+                SetStatus(hDlg, "Player code copied.");
             }
-            else if (LOWORD(wParam) == ID_BTNLAUNCH)
+            else if (LOWORD(wParam) == ID_BTNLAUNCH || LOWORD(wParam) == IDOK)
             {
-                char szSerialGenerated[64];
-                GetDlgItemText(hDlg, ID_EDITSERIALGENERATED, szSerialGenerated, 64);
-                std::string cmd = "\"gta_sa.exe\" --coop -id " + sSerial + " -serial " + std::string(szSerialGenerated);
-                Launcher::LaunchProcess(cmd);
+                OnPlay(hDlg);
             }
-            else if (LOWORD(wParam) == ID_EDITSERIALGENERATED)
+            else if (LOWORD(wParam) == IDCANCEL)
             {
-                if (HIWORD(wParam) == EN_CHANGE)
-                {
-                    char szSerialGenerated[64];
-                    GetDlgItemTextA(hDlg, ID_EDITSERIALGENERATED, szSerialGenerated, sizeof(szSerialGenerated));
-                    Registry::SetField(szSerialGenerated, "Serialkey");
-                }
-            }
-            break;
-        }
-        case WM_NOTIFY:
-        {
-            PNMLINK pNMLink = (PNMLINK)lParam;
-            if (pNMLink->hdr.idFrom == IDC_LINKDISCORDSERVER)
-            {
-                if (pNMLink->hdr.code == NM_CLICK || pNMLink->hdr.code == NM_RETURN)
-                {
-                    ShellExecuteW(NULL, L"open", L"https://discord.gg/Z3ugSgFJMU", NULL, NULL, SW_SHOWNORMAL);
-                    return (INT_PTR)TRUE;
-                }
+                EndDialog(hDlg, 0);
             }
             break;
         }
         case WM_CLOSE:
         {
             EndDialog(hDlg, 0);
-            _exit(0);
             return (INT_PTR)TRUE;
         }
     }
@@ -96,22 +231,17 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int)
 {
-    wchar_t path[MAX_PATH];
-    GetModuleFileNameW(NULL, path, MAX_PATH);
-    wcscat_s(path, MAX_PATH, L".manifest");
-
-    if (GetFileAttributesW(path) == INVALID_FILE_ATTRIBUTES)
+    // work from the launcher's folder so the game exe is found however we were started
+    char path[MAX_PATH];
+    GetModuleFileNameA(NULL, path, MAX_PATH);
+    if (char* slash = strrchr(path, '\\'))
     {
-        wchar_t buffer[128 + MAX_PATH];
-        wsprintfW(buffer,
-            L"Could not find %s.\n\nCoopAndreas Launcher won't run.\n\nReinstall the mod to play CoopAndreas.", path);
-        MessageBoxW(NULL, buffer, L"CoopAndreas Launcher Error", MB_ICONERROR | MB_OK);
-        return 1;
+        *slash = '\0';
+        SetCurrentDirectoryA(path);
     }
 
-    ComputerID serialPC{};
-    sSerial = serialPC.GetUniqueSystemId();
-    sSerialCommand = "/gen " + sSerial;
+    INITCOMMONCONTROLSEX icc{sizeof(icc), ICC_STANDARD_CLASSES};
+    InitCommonControlsEx(&icc);
 
     DialogBoxParam(hInstance, MAKEINTRESOURCE(IDD_DIALOG1), nullptr, DialogProc, 0);
     return 0;

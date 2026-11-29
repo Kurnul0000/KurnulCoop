@@ -11,10 +11,9 @@ public:
         STARTUPINFO si = {sizeof(si)};
         PROCESS_INFORMATION pi = {0};
         
-        char args[512];
-        strcpy_s(args, sizeof(args), cmdLine.c_str());
+        std::string args = cmdLine;  // CreateProcess wants a writable buffer
 
-        BOOL success = CreateProcessA(nullptr, args, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi);
+        BOOL success = CreateProcessA(nullptr, args.data(), NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi);
 
         if (success)
         {
@@ -69,7 +68,7 @@ public:
                 default:
                     outErrorMessage = "Failed to launch GTA San Andreas (Error Code: " + std::to_string(err) +
                                       ").\n\n"
-                                      "If this keeps happening, ask for help in our Discord server!";
+                                      "If this keeps happening, open an issue on the project page.";
                     break;
             }
             MessageBox(NULL, outErrorMessage.c_str(), "CoopAndreas Launcher Error", MB_ICONERROR | MB_OK);

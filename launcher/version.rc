@@ -39,18 +39,24 @@ END
 // Dialog
 //
 
-IDD_DIALOG1 DIALOGEX 0, 0, 233, 137
+IDD_DIALOG1 DIALOGEX 0, 0, 260, 186
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "CoopAndreas Launcher"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    PUSHBUTTON      "Launch CoopAndreas",ID_BTNLAUNCH,7,92,219,38
-    LTEXT           "set manually from src/main.cpp",ID_LABELSERIALTUTORIAL,7,28,219,44
-    EDITTEXT        ID_TEXTSERIALPC,7,76,88,14,ES_AUTOHSCROLL | WS_DISABLED
-    PUSHBUTTON      "Copy",ID_BTNCOPYSERIAL,96,76,78,14
-    LTEXT           "Serial key:",ID_LABELSERIALSTATIC,7,9,34,8
-    EDITTEXT        ID_EDITSERIALGENERATED,43,7,183,14,ES_AUTOHSCROLL
-    CONTROL         "<a>Discord Server</a>",IDC_LINKDISCORDSERVER,"SysLink",WS_TABSTOP,176,79,49,10
+    LTEXT           "Nickname",IDC_STATIC,8,10,60,8
+    EDITTEXT        IDC_EDIT_NAME,72,8,180,14,ES_AUTOHSCROLL
+    LTEXT           "Server",IDC_STATIC,8,30,60,8
+    EDITTEXT        IDC_EDIT_SERVER,72,28,180,14,ES_AUTOHSCROLL
+    LTEXT           "Paste the link the host sent you (https://....trycloudflare.com), or an IP like 192.168.1.5:6767",IDC_STATIC,72,44,180,18
+    LTEXT           "Room password",IDC_STATIC,8,68,60,8
+    EDITTEXT        IDC_EDIT_PASSWORD,72,66,180,14,ES_AUTOHSCROLL
+    LTEXT           "Your player code",IDC_STATIC,8,90,60,8
+    EDITTEXT        IDC_EDIT_CODE,72,88,120,14,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Copy",IDC_BTN_COPYCODE,196,88,56,14
+    LTEXT           "Sent to the server so the host knows it's you. Nothing to type in.",IDC_STATIC,72,104,180,10
+    DEFPUSHBUTTON   "Play",ID_BTNLAUNCH,8,122,244,34
+    LTEXT           "",IDC_LABEL_STATUS,8,162,244,18
 END
 
 
@@ -131,6 +137,11 @@ END
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 IDI_ICON1               ICON                    "icon.ico"
+
+#ifdef COOP_EMBED_MANIFEST
+// MSVC adds the common-controls manifest from a #pragma in main.cpp; the mingw build embeds it here
+1 24 "launcher.manifest"
+#endif
 
 #endif    // English (United States) resources
 /////////////////////////////////////////////////////////////////////////////
