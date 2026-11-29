@@ -2,6 +2,7 @@
 #include "CSkinManager.h"
 #include "CPickupSync.h"
 #include "CCheatSync.h"
+#include "CFireSync.h"
 #include "CCrashLog.h"
 #include "Commands/CCustomCommandRegistrar.h"
 #include "CDiscordRPC.h"
@@ -48,8 +49,34 @@ void WinMain_AfterWindowInit()
     plugin::CallDyn(WinMain_AfterWindowInit_ptr);
 }
 
+// GTA SA's streaming thread (the one reading gta3.img) has a race with the main thread: when a read
+// finishes at the wrong moment the main thread waits forever, usually seen as a freeze on a full
+// loading bar. It needs the two threads running on separate cores at the same instant, so keep the
+// game on one core. The game barely uses more than one anyway. KURNULCOOP_ALL_CORES=1 turns it off.
+static void PinToOneCore()
+{
+    if (const char* all = getenv("KURNULCOOP_ALL_CORES"); all && all[0] == '1')
+        return;
+
+    DWORD_PTR processMask = 0, systemMask = 0;
+    if (!GetProcessAffinityMask(GetCurrentProcess(), &processMask, &systemMask) || !processMask)
+        return;
+
+    // prefer the second core if there is one, the first tends to be busiest
+    DWORD_PTR chosen = 0;
+    for (int bit = 1; bit < (int)(sizeof(DWORD_PTR) * 8) && !chosen; bit++)
+        if (processMask & ((DWORD_PTR)1 << bit))
+            chosen = (DWORD_PTR)1 << bit;
+    if (!chosen)
+        chosen = processMask & (~processMask + 1);  // lowest available
+
+    SetProcessAffinityMask(GetCurrentProcess(), chosen);
+}
+
 void CCore::Init()
 {
+    PinToOneCore();
+
     CCrashLog::ms_lpPreviousFilter = SetUnhandledExceptionFilter(CCrashLog::ExceptionHandler);
 
     LPTSTR cmd = GetCommandLine();
@@ -78,6 +105,7 @@ void CCore::Init()
     CSkinManager::InstallHooks();
     CPickupSync::InstallHooks();
     CCheatSync::InstallHooks();
+    CFireSync::InstallHooks();
     CCustomCommandRegistrar::Register();
     CDXFont::Init();
     CDiscordRPC::Init();
