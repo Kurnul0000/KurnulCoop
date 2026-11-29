@@ -3,7 +3,7 @@
 
 #pragma comment(lib, "winhttp.lib")
 
-#define HTTPS_AGENT (L"CoopAndreasHTTPS/1.0")
+#define HTTPS_AGENT (L"KurnulCoopHTTPS/1.0")
 
 static std::string Request(const wchar_t* method, const wchar_t* host, const wchar_t* path, const std::string& data)
 {

@@ -9,7 +9,8 @@ public:
         HKEY hKey;
         DWORD type = REG_SZ;
 
-        if (RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\CoopAndreas", 0, KEY_READ, &hKey) != ERROR_SUCCESS)
+        if (RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\KurnulCoop", 0, KEY_READ, &hKey) != ERROR_SUCCESS &&
+            RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\CoopAndreas", 0, KEY_READ, &hKey) != ERROR_SUCCESS)
             return false;
 
         LONG result = RegQueryValueExA(hKey, field, NULL, &type, reinterpret_cast<LPBYTE>(buffer), &size);
@@ -23,7 +24,7 @@ public:
     {
         HKEY hKey;
 
-        if (RegCreateKeyExA(HKEY_CURRENT_USER, "Software\\CoopAndreas", 0, NULL, REG_OPTION_NON_VOLATILE, KEY_WRITE,
+        if (RegCreateKeyExA(HKEY_CURRENT_USER, "Software\\KurnulCoop", 0, NULL, REG_OPTION_NON_VOLATILE, KEY_WRITE,
                 NULL, &hKey, NULL) == ERROR_SUCCESS)
         {
             RegSetValueExA(hKey, field, 0, REG_SZ, (const BYTE*)value, (DWORD)strlen(value) + 1);

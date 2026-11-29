@@ -82,7 +82,7 @@ void CLaunchManager::ApplyToSession()
         if (localPort == 0)
         {
             MessageBoxA(nullptr, ("Couldn't set up the connection to the server link:\n" + error).c_str(),
-                "CoopAndreas", MB_OK | MB_ICONWARNING);
+                "KurnulCoop", MB_OK | MB_ICONWARNING);
             return;
         }
 

@@ -182,7 +182,7 @@ static INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARA
         if (CCrashLog::ms_bSuccessSavedLog)
         {
             char filename[260+20] = "Crash log saved to ";
-            sprintf_s(filename, "%sCoopAndreas_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.log", filename,
+            sprintf_s(filename, "%sKurnulCoop_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.log", filename,
                 CCrashLog::ms_exceptionTime.tm_year + 1900, CCrashLog::ms_exceptionTime.tm_mon + 1, CCrashLog::ms_exceptionTime.tm_mday,
                 CCrashLog::ms_exceptionTime.tm_hour, CCrashLog::ms_exceptionTime.tm_min, CCrashLog::ms_exceptionTime.tm_sec);
             SetDlgItemText(hDlg, IDC_SAVEDTO, filename);
@@ -211,10 +211,10 @@ static INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARA
         }
         else if (LOWORD(wParam) == IDC_SAVEDUMP)
         {
-            CreateDirectoryA("CoopAndreas_crashes", NULL);
+            CreateDirectoryA("KurnulCoop_crashes", NULL);
 
             char filename[260];
-            sprintf_s(filename, "CoopAndreas_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.dmp",
+            sprintf_s(filename, "KurnulCoop_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.dmp",
                 CCrashLog::ms_exceptionTime.tm_year + 1900, CCrashLog::ms_exceptionTime.tm_mon + 1, CCrashLog::ms_exceptionTime.tm_mday,
                 CCrashLog::ms_exceptionTime.tm_hour, CCrashLog::ms_exceptionTime.tm_min, CCrashLog::ms_exceptionTime.tm_sec);
 
@@ -278,7 +278,7 @@ LONG __stdcall CCrashLog::ExceptionHandler(_EXCEPTION_POINTERS* exceptionInfo) {
 
     CCore::gvm.Detect();
     CCore::gvm.GetVersionText(ms_szCrashMessage);
-    WriteDumpf(", CoopAndreas v%s %s %s", COOPANDREAS_VERSION, __DATE__, __TIME__);
+    WriteDumpf(", KurnulCoop v%s %s %s", COOPANDREAS_VERSION, __DATE__, __TIME__);
 
     WriteDumpf("\r\nUnhandled exception at 0x%p in %s", (void*)exceptionAddress, moduleName);
     if (baseAddress)
@@ -478,10 +478,10 @@ LONG __stdcall CCrashLog::ExceptionHandler(_EXCEPTION_POINTERS* exceptionInfo) {
     }
 
 
-    CreateDirectoryA("CoopAndreas_crashes", NULL);
+    CreateDirectoryA("KurnulCoop_crashes", NULL);
 
     char filename[260];
-    sprintf_s(filename, "CoopAndreas_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.log",
+    sprintf_s(filename, "KurnulCoop_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.log",
         CCrashLog::ms_exceptionTime.tm_year + 1900, CCrashLog::ms_exceptionTime.tm_mon + 1, CCrashLog::ms_exceptionTime.tm_mday,
         CCrashLog::ms_exceptionTime.tm_hour, CCrashLog::ms_exceptionTime.tm_min, CCrashLog::ms_exceptionTime.tm_sec);
 
@@ -493,7 +493,7 @@ LONG __stdcall CCrashLog::ExceptionHandler(_EXCEPTION_POINTERS* exceptionInfo) {
         ms_bSuccessSavedLog = true;
     }
 
-    HMODULE instance = GetModuleHandle("CoopAndreasSA.dll");
+    HMODULE instance = GetModuleHandle("KurnulCoopSA.dll");
     if (instance)
     {
         DialogBoxParam(instance, MAKEINTRESOURCE(IDD_CRASHREPORT), 0, DialogProc, 0);

@@ -26,14 +26,14 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 IDD_CRASHREPORT DIALOGEX 0, 0, 375, 356
 STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 EXSTYLE WS_EX_TOPMOST
-CAPTION "Mission failed: CoopAndreas crashed ;("
+CAPTION "Mission failed: KurnulCoop crashed"
 FONT 8, "Consolas", 400, 0, 0x1
 BEGIN
     PUSHBUTTON      "Exit",IDC_EXIT,148,324,78,24
     EDITTEXT        IDC_CRASHLOG,6,18,360,288,ES_MULTILINE | ES_AUTOHSCROLL | ES_READONLY | WS_VSCROLL | WS_HSCROLL
     CTEXT           "Static",IDC_SAVEDTO,12,312,354,8
     PUSHBUTTON      "Save Dump (~100 MB)",IDC_SAVEDUMP,6,324,84,24
-    CTEXT           "PLEASE! share this log via a GitHub issue or on the Discord server to help improve the mod",IDC_STATIC,6,6,360,8
+    CTEXT           "If you can, open an issue on github.com/Kurnul0000/KurnulCoop and attach this log",IDC_STATIC,6,6,360,8
 END
 
 
@@ -132,13 +132,13 @@ BEGIN
     BEGIN
         BLOCK "040004b0"
         BEGIN
-            VALUE "CompanyName", "Tornamic"
+            VALUE "CompanyName", "Kurnul0000 (based on CoopAndreas by Tornamic)"
             VALUE "FileDescription", "Cooperative Multiplayer for GTA:SA"
             VALUE "FileVersion", "0.3.0-alpha"
-            VALUE "InternalName", "CoopAndreas"
-            VALUE "LegalCopyright", "Tornamic (C) 2026"
-            VALUE "OriginalFilename", "CoopAndreasSA.dll"
-            VALUE "ProductName", "CoopAndreas"
+            VALUE "InternalName", "KurnulCoop"
+            VALUE "LegalCopyright", "GPLv3. CoopAndreas (C) Tornamic, KurnulCoop changes (C) Kurnul0000"
+            VALUE "OriginalFilename", "KurnulCoopSA.dll"
+            VALUE "ProductName", "KurnulCoop"
             VALUE "ProductVersion", "0.3.0-alpha"
         END
     END

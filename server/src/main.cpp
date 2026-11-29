@@ -35,7 +35,7 @@ std::filesystem::path GetExecutableDir()
 int main(int argc, char* argv[])
 {
 #if defined(_WIN32)
-    SetConsoleTitleW(L"CoopAndreas Server");
+    SetConsoleTitleW(L"KurnulCoop Server");
 #endif
 
     // show log lines right away, also when the output goes to a file or a pipe
@@ -69,7 +69,7 @@ int main(int argc, char* argv[])
     std::error_code ec;
     std::filesystem::current_path(exeDir, ec);
 
-    printf("[!] : CoopAndreas Server \n");
+    printf("[!] : KurnulCoop Server \n");
 #ifdef _DEBUG
     char config[] = "Debug";
 #else

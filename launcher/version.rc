@@ -41,7 +41,7 @@ END
 
 IDD_DIALOG1 DIALOGEX 0, 0, 470, 196
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "CoopAndreas Launcher"
+CAPTION "KurnulCoop"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
     AUTOCHECKBOX    "I'm hosting (the server runs on this PC)",IDC_CHECK_HOST,72,108,180,10
@@ -115,13 +115,13 @@ BEGIN
     BEGIN
         BLOCK "040004b0"
         BEGIN
-            VALUE "CompanyName", "Tornamic"
-            VALUE "FileDescription", "Cooperative Multiplayer for GTA:SA"
+            VALUE "CompanyName", "Kurnul0000 (based on CoopAndreas by Tornamic)"
+            VALUE "FileDescription", "KurnulCoop launcher"
             VALUE "FileVersion", "0.3.0-alpha"
-            VALUE "InternalName", "CoopAndreas"
-            VALUE "LegalCopyright", "Tornamic (C) 2026"
-            VALUE "OriginalFilename", "LaunchCoopAndreas.exe"
-            VALUE "ProductName", "CoopAndreas"
+            VALUE "InternalName", "KurnulCoop"
+            VALUE "LegalCopyright", "GPLv3. CoopAndreas (C) Tornamic, KurnulCoop changes (C) Kurnul0000"
+            VALUE "OriginalFilename", "KurnulCoop.exe"
+            VALUE "ProductName", "KurnulCoop"
             VALUE "ProductVersion", "0.3.0-alpha"
         END
     END

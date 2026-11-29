@@ -25,14 +25,14 @@ void CCompatibilityChecker::Process()
             static char buffer[512 + MAX_PATH];
             sprintf(buffer,
                 "Incompatible modification detected: CLEO+ (CLEO+.cleo)\n\n"
-                "This module conflicts with CoopAndreas.\n\n"
+                "This module conflicts with KurnulCoop.\n\n"
                 "Side effect: other players will not see your weapon shots.\n\n"
                 "Please remove CLEO+ (%s) and restart the game.\n\n"
                 "Do you want to continue anyway? (You will be playing a buggy game)",
                 cleoPlusPath);
 
             ShowCursor(true);
-            if (MessageBoxA(nullptr, buffer, "CoopAndreas Compatibility Warning", MB_ICONWARNING | MB_YESNO) == IDNO)
+            if (MessageBoxA(nullptr, buffer, "KurnulCoop Compatibility Warning", MB_ICONWARNING | MB_YESNO) == IDNO)
             {
                 ExitProcess(0);
             }
@@ -71,14 +71,14 @@ void CCompatibilityChecker::Process()
                     static char buffer[512 + MAX_PATH];
                     sprintf(buffer,
                         "Incompatible modification detected: CLEO5 v%s (CLEO.asi)\n\n"
-                        "CLEO5 conflicts with CoopAndreas.\n\n"
+                        "CLEO5 conflicts with KurnulCoop.\n\n"
                         "Side effect: most missions will be unplayable.\n\n"
                         "Please remove CLEO (%s) or downgrade to CLEO 4, then restart the game.\n\n"
                         "Do you want to continue anyway? (You will be playing a buggy game)",
                         cleoVerStr, cleoPath);
 
                     ShowCursor(true);
-                    if (MessageBoxA(nullptr, buffer, "CoopAndreas Compatibility Warning", MB_ICONWARNING | MB_YESNO) ==
+                    if (MessageBoxA(nullptr, buffer, "KurnulCoop Compatibility Warning", MB_ICONWARNING | MB_YESNO) ==
                         IDNO)
                     {
                         ExitProcess(0);

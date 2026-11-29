@@ -175,7 +175,7 @@ public:
             return true;
 
         HINTERNET session = WinHttpOpen(
-            L"CoopAndreas", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+            L"KurnulCoop", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
         if (!session)
         {
             error = "WinHttpOpen failed (" + std::to_string(GetLastError()) + ")";

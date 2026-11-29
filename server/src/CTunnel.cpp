@@ -169,10 +169,10 @@ const char* kInfoPage =
     "HTTP/1.1 200 OK\r\n"
     "Content-Type: text/html; charset=utf-8\r\n"
     "Connection: close\r\n\r\n"
-    "<!doctype html><meta charset=utf-8><title>CoopAndreas server</title>"
+    "<!doctype html><meta charset=utf-8><title>KurnulCoop server</title>"
     "<body style=\"font-family:sans-serif;max-width:40em;margin:4em auto;line-height:1.5\">"
-    "<h1>This is a CoopAndreas server link</h1>"
-    "<p>There's nothing to see in the browser. Copy this page's address, open <b>LaunchCoopAndreas</b>, "
+    "<h1>This is a KurnulCoop server link</h1>"
+    "<p>There's nothing to see in the browser. Copy this page's address, open <b>KurnulCoop.exe</b>, "
     "paste it into <i>Server</i>, add the room password the host gave you and press <b>Play</b>.</p></body>";
 
 void HandleConnection(socket_t client)
@@ -655,7 +655,7 @@ void CTunnel::Update()
     else
         printf("     Password:  (none - anyone with the link can join)\n");
     printf("\n");
-    printf("   They paste them into LaunchCoopAndreas and press Play.\n");
+    printf("   They paste them into KurnulCoop.exe and press Play.\n");
     printf("   The link changes every time the server starts.\n");
     printf("   Type `help` here for host commands (list, kick, ban...).\n");
     printf("  ==============================================================\n\n");

@@ -1,4 +1,4 @@
-set_project("CoopAndreas")
+set_project("KurnulCoop")
 
 set_languages("cxx17")
 set_arch("x86")
@@ -19,7 +19,7 @@ target("client", function()
 
     set_toolchains("msvc")
 
-    set_basename("CoopAndreasSA")
+    set_basename("KurnulCoopSA")
     set_arch("x86")
     set_plat("windows")
 
@@ -247,7 +247,7 @@ target("launcher", function ()
     set_languages("c++17")
     set_arch("x86")
     set_plat("windows")
-    set_basename("LaunchCoopAndreas") 
+    set_basename("KurnulCoop") 
 
     set_toolchains("msvc")
 

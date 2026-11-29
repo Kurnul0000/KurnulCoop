@@ -21,7 +21,7 @@ private:
 	
 public:
 	static inline const std::string CONFIG_SECTION = "config";
-	static inline const std::string CONFIG_FILE_NAME = "coopandreas.ini";
+	static inline const std::string CONFIG_FILE_NAME = "kurnulcoop.ini";
 
 	static void Init();
 	static void Save();

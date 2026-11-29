@@ -26,7 +26,7 @@ void CConfigManager::CreateConfig()
 		return;
 	}
 
-	file << "; CoopAndreas server settings\n\n";
+	file << "; KurnulCoop server settings\n\n";
 	file << "port = " << Config::DEFAULT_PORT << "\n";
 	file << "maxplayers = " << Config::MAX_SERVER_PLAYERS << "\n\n";
 	file << "; room password players must enter: auto = new random one each start, none = no password\n";

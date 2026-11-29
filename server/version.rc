@@ -31,13 +31,13 @@ BEGIN
     BEGIN
         BLOCK "040004b0"
         BEGIN
-            VALUE "CompanyName", "Tornamic"
+            VALUE "CompanyName", "Kurnul0000 (based on CoopAndreas by Tornamic)"
             VALUE "FileDescription", "Cooperative Multiplayer for GTA:SA"
             VALUE "FileVersion", "0.3.0-alpha"
-            VALUE "InternalName", "CoopAndreas"
-            VALUE "LegalCopyright", "Tornamic (C) 206"
+            VALUE "InternalName", "KurnulCoop"
+            VALUE "LegalCopyright", "GPLv3. CoopAndreas (C) Tornamic, KurnulCoop changes (C) Kurnul0000"
             VALUE "OriginalFilename", "server.exe"
-            VALUE "ProductName", "CoopAndreas"
+            VALUE "ProductName", "KurnulCoop"
             VALUE "ProductVersion", "0.3.0-alpha"
         END
     END

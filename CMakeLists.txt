@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(CoopAndreasServer C CXX)
+project(KurnulCoop C CXX)
 
 # Native build of the dedicated server (Linux / BSD / Windows).
 # The game client DLLs are built with the llvm-mingw toolchain, see linux/build-client.sh.
@@ -62,7 +62,7 @@ if(WIN32)
     endif()
 endif()
 
-set_target_properties(server PROPERTIES OUTPUT_NAME "coopandreas-server")
+set_target_properties(server PROPERTIES OUTPUT_NAME "kurnulcoop-server")
 
 # ---------------------------------------------------------------------------------------------
 # Game-side parts: only for 32-bit Windows (native MSVC, or llvm-mingw cross builds from Linux)
@@ -109,7 +109,7 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
         ${CMAKE_SOURCE_DIR}/client/src/UI/*.cpp)
     file(GLOB_RECURSE IMGUI_SOURCES ${CMAKE_SOURCE_DIR}/third_party/imgui/*.cpp)
     add_library(client SHARED ${CLIENT_SOURCES} ${IMGUI_SOURCES} ${CMAKE_SOURCE_DIR}/client/version.rc)
-    set_target_properties(client PROPERTIES OUTPUT_NAME "CoopAndreasSA" PREFIX "")
+    set_target_properties(client PROPERTIES OUTPUT_NAME "KurnulCoopSA" PREFIX "")
     target_include_directories(client PRIVATE
         ${CMAKE_SOURCE_DIR}/client/src ${CMAKE_SOURCE_DIR}/client
         ${CMAKE_SOURCE_DIR}/shared ${CMAKE_SOURCE_DIR}/third_party
@@ -139,7 +139,7 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
 
     file(GLOB LAUNCHER_SOURCES ${CMAKE_SOURCE_DIR}/launcher/src/*.cpp)
     add_executable(launcher WIN32 ${LAUNCHER_SOURCES} ${CMAKE_SOURCE_DIR}/launcher/version.rc)
-    set_target_properties(launcher PROPERTIES OUTPUT_NAME "LaunchCoopAndreas")
+    set_target_properties(launcher PROPERTIES OUTPUT_NAME "KurnulCoop")
     target_include_directories(launcher PRIVATE ${CMAKE_SOURCE_DIR}/launcher/src ${CMAKE_SOURCE_DIR}/launcher)
     target_compile_definitions(launcher PRIVATE _WINDOWS)
     target_link_libraries(launcher PRIVATE comctl32 shell32 advapi32 user32 ole32 bcrypt opengl32 gdi32)

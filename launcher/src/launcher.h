@@ -71,7 +71,7 @@ public:
                                       "If this keeps happening, open an issue on the project page.";
                     break;
             }
-            MessageBox(NULL, outErrorMessage.c_str(), "CoopAndreas Launcher Error", MB_ICONERROR | MB_OK);
+            MessageBox(NULL, outErrorMessage.c_str(), "KurnulCoop", MB_ICONERROR | MB_OK);
         }
     }
 };

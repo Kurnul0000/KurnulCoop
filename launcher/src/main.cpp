@@ -233,7 +233,7 @@ static void OnPlay(HWND hDlg)
             "Couldn't find GTA San Andreas v1.0 US in this folder.\n\n"
             "Put the launcher in your game folder. The mod only works with the v1.0 US exe; "
             "Steam/Rockstar Launcher versions need a downgrader first.",
-            "CoopAndreas Launcher", MB_ICONERROR | MB_OK);
+            "KurnulCoop", MB_ICONERROR | MB_OK);
         return;
     }
 
@@ -339,7 +339,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int)
     INITCOMMONCONTROLSEX icc{sizeof(icc), ICC_STANDARD_CLASSES};
     InitCommonControlsEx(&icc);
 
-    // developer check: LaunchCoopAndreas.exe --render-preview <skin> <out.bmp> [yaw]
+    // developer check: KurnulCoop.exe --render-preview <skin> <out.bmp> [yaw]
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     if (argv && argc >= 4 && wcscmp(argv[1], L"--render-preview") == 0)

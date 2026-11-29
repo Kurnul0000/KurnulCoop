@@ -12,7 +12,7 @@ void CDiscordRPC::Init()
 	presence.details = details.c_str();
 	presence.startTimestamp = std::time(nullptr);
 	presence.largeImageKey = "icon";
-	presence.largeImageText = "CoopAndreas";
+	presence.largeImageText = "KurnulCoop";
 
 	Discord_Initialize("1324128258672951317", &handlers, 1, NULL);
 	Discord_UpdatePresence(&presence);

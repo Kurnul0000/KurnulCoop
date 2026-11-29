@@ -2,7 +2,7 @@
 
 // Personal player code ("ABCD-EFGH").
 //
-// Made once per Windows user / Wine prefix, kept in HKCU\Software\CoopAndreas\playercode and
+// Made once per Windows user / Wine prefix, kept in HKCU\Software\KurnulCoop\playercode and
 // sent to the server when connecting, so a host can recognise a returning player and
 // kick or ban by code instead of by nickname. It is random, not tied to the hardware.
 
@@ -82,8 +82,10 @@ inline std::string Generate()
 
 inline bool Load(std::string& out)
 {
+    // KurnulCoop key first, then the CoopAndreas one so a code made before the rename carries over
     HKEY key;
-    if (RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\CoopAndreas", 0, KEY_READ, &key) != ERROR_SUCCESS)
+    if (RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\KurnulCoop", 0, KEY_READ, &key) != ERROR_SUCCESS &&
+        RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\CoopAndreas", 0, KEY_READ, &key) != ERROR_SUCCESS)
         return false;
 
     char buffer[32]{};
@@ -102,7 +104,7 @@ inline bool Load(std::string& out)
 inline void Save(const std::string& code)
 {
     HKEY key;
-    if (RegCreateKeyExA(HKEY_CURRENT_USER, "Software\\CoopAndreas", 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE,
+    if (RegCreateKeyExA(HKEY_CURRENT_USER, "Software\\KurnulCoop", 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_WRITE,
             nullptr, &key, nullptr) == ERROR_SUCCESS)
     {
         RegSetValueExA(key, "playercode", 0, REG_SZ, (const BYTE*)code.c_str(), (DWORD)code.size() + 1);
@@ -119,7 +121,7 @@ inline void ShowFirstTimeMessage(HWND owner, const std::string& code)
         "You don't need to type it anywhere; it is saved on this PC.\n\n"
         "If a host asks for your code (for a whitelist or to unban you), give them this one. "
         "You can see it again any time in the launcher.";
-    MessageBoxA(owner, text.c_str(), "CoopAndreas - your player code", MB_OK | MB_ICONINFORMATION);
+    MessageBoxA(owner, text.c_str(), "KurnulCoop - your player code", MB_OK | MB_ICONINFORMATION);
 }
 
 // returns the saved code, creating (and announcing) one the first time
