@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "CSkinManager.h"
 #include "CCrashLog.h"
 #include "Commands/CCustomCommandRegistrar.h"
 #include "CDiscordRPC.h"
@@ -72,6 +73,7 @@ void CCore::Init()
     CCustomMenuManager::Init();
     CPatch::ApplyPatches();
     CHook::Init();
+    CSkinManager::InstallHooks();
     CCustomCommandRegistrar::Register();
     CDXFont::Init();
     CDiscordRPC::Init();

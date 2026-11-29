@@ -18,6 +18,40 @@ static std::string Upper(std::string s)
     return s;
 }
 
+// CJ's look is built from clothing pieces. If the game rebuilds that onto a player who wears another
+// model, CJ's clothes end up on the other skeleton and the body gets torn apart, so only let it
+// run for players that are actually CJ.
+static bool __cdecl CClothes_ShouldRebuildPlayer(CPlayerPed* player)
+{
+    return player && player->m_nModelIndex == 0;
+}
+
+static void __declspec(naked) CClothes__RebuildPlayer_Hook()
+{
+    __asm
+    {
+        mov eax, [esp + 4]
+        push eax
+        call CClothes_ShouldRebuildPlayer
+        add esp, 4
+        test al, al
+        jz skip
+
+        push esi            // the 5 bytes we overwrote at 0x5A82C0
+        mov esi, [esp + 8]
+        push 0x5A82C5
+        ret
+
+    skip:
+        ret
+    }
+}
+
+void CSkinManager::InstallHooks()
+{
+    patch::RedirectJump(0x5A82C0, CClothes__RebuildPlayer_Hook);  // CClothes::RebuildPlayer
+}
+
 void CSkinManager::SetLocalSkin(const std::string& skin)
 {
     LocalSkin() = skin.empty() ? "cj" : skin;

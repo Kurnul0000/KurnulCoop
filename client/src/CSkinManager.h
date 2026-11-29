@@ -9,6 +9,7 @@ class CPlayerPed;
 class CSkinManager
 {
 public:
+    static void InstallHooks();
     static void SetLocalSkin(const std::string& skin);
     static const std::string& GetLocalSkin() { return LocalSkin(); }
 
