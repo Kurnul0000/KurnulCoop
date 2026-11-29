@@ -245,4 +245,26 @@ private:
         return true;
     }
 };
+// A unique stunt jump was completed: it counts as done for the whole crew.
+class StuntJumpDone : public Packet
+{
+    DEFINE_PACKET_TYPE(StuntJumpDone, ePacketType::STUNT_JUMP_DONE, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    uint16_t index = 0;           // slot in the stunt jump pool
+    float x = 0, y = 0, z = 0;    // corner of its start area, to make sure it's the same jump
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        serialize_int(stream, index, 0, 255);
+        serialize_float(stream, x);
+        serialize_float(stream, y);
+        serialize_float(stream, z);
+        return true;
+    }
+};
 }  // namespace Packets::World

@@ -48,3 +48,9 @@ PACKET_HANDLER(ePacketType::PICKUP_COLLECTED, Packets::World::PickupCollected* p
 {
     GetPacketFactory().SendToAll(*pPickup, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::STUNT_JUMP_DONE, Packets::World::StuntJumpDone* pJump, CNetworkPlayer* pNetworkPlayer)
+{
+    pJump->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pJump, pNetworkPlayer);
+}

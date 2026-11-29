@@ -74,7 +74,7 @@ int main(int argc, char** argv)
         float x = 0, y = 0, z = 0;
         int model = 0;
         bool done = false;
-    } pickup;
+    } pickup, stunt;
     std::vector<Timed> tps;
     uint32_t otherPlayer = 0;
     for (int i = 1; i + 1 < argc; i++)
@@ -89,6 +89,9 @@ int main(int argc, char** argv)
             wantedAfterMs = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--tp-after") == 0 && i + 4 < argc)
             tps.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])});
+        if (strcmp(argv[i], "--stunt-after") == 0 && i + 5 < argc)
+            stunt = {atoi(argv[i + 1]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4]), (float)atof(argv[i + 5]),
+                atoi(argv[i + 2])};
         if (strcmp(argv[i], "--pickup-after") == 0 && i + 5 < argc)
             pickup = {atoi(argv[i + 1]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4]), (float)atof(argv[i + 5]),
                 atoi(argv[i + 2])};
@@ -180,6 +183,15 @@ int main(int argc, char** argv)
             printf("sent: took pickup model %d at %.1f %.1f %.1f\n", pickup.model, pickup.x, pickup.y, pickup.z);
             pickup.done = true;
         }
+        if (joined && stunt.atMs >= 0 && !stunt.done && since >= (DWORD)stunt.atMs)
+        {
+            Packets::World::StuntJumpDone sj{};
+            sj.index = (uint16_t)stunt.model;
+            sj.x = stunt.x, sj.y = stunt.y, sj.z = stunt.z;
+            SendEvent(peer, sj);
+            printf("sent: landed stunt jump #%d\n", stunt.model);
+            stunt.done = true;
+        }
         for (auto& tp : tps)
         {
             if (!joined || tp.done || !otherPlayer || since < (DWORD)tp.atMs)
@@ -260,6 +272,14 @@ int main(int argc, char** argv)
             if (static_cast<Packet&>(pc).SerializeRead(rs))
                 printf("other player took pickup #%u model %d at %.1f %.1f %.1f (%s)\n", pc.index, pc.model, pc.x, pc.y,
                     pc.z, pc.removed ? "gone" : "respawns");
+        }
+        else if (t == (uint32_t)ePacketType::STUNT_JUMP_DONE)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::StuntJumpDone sj;
+            if (static_cast<Packet&>(sj).SerializeRead(rs))
+                printf("player %u landed stunt jump #%u\n", (unsigned)sj.senderPlayerid.value.value(), sj.index);
         }
         else if (t == (uint32_t)ePacketType::WANTED_LEVEL)
         {

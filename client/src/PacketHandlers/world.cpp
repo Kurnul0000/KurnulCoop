@@ -1,3 +1,4 @@
+#include "CStuntJumpSync.h"
 #include "CPickupSync.h"
 #include "CWantedSync.h"
 #include "network/packets/world.h"
@@ -77,4 +78,9 @@ PACKET_HANDLER(ePacketType::WANTED_LEVEL, Packets::World::WantedLevel* pWantedLe
 PACKET_HANDLER(ePacketType::PICKUP_COLLECTED, Packets::World::PickupCollected* pPickup)
 {
     CPickupSync::HandlePacket(pPickup);
+}
+
+PACKET_HANDLER(ePacketType::STUNT_JUMP_DONE, Packets::World::StuntJumpDone* pJump)
+{
+    CStuntJumpSync::HandlePacket(pJump);
 }

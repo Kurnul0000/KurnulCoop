@@ -12,6 +12,7 @@
 #include <CDiscordRPCMgr.h>
 #include "CSkinManager.h"
 #include "CWantedSync.h"
+#include "CStuntJumpSync.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
 #include <CEntryExitTransitionSync.h>
@@ -124,6 +125,7 @@ public:
 
                 CPassengerEnter::Process();
                 CWantedSync::Process();
+                CStuntJumpSync::Process();
 
                 CPlayerPed* localPlayer = FindPlayerPed(0);
 
