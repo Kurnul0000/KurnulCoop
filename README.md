@@ -105,14 +105,25 @@ Playing on the same network or with an open port? Skip the tunnel: run the serve
 ## What works and what doesn't
 
 Synced: players, cars, peds, weapons, damage, the map and radar, interiors, weather and time, chat,
-and the character everyone picked.
+and the character everyone picked. On top of that:
+
+- **Wanted level** is shared. If one of you gets stars, everyone has them, and losing the cops
+  clears them for everyone.
+- **Pickups.** When someone grabs a weapon, health or armour, it's gone for everyone until it
+  respawns. Horseshoes and oysters count for the whole crew.
+- **Unique stunt jumps** count for everyone. The money goes to whoever landed it.
+- **Cheats that change the world** happen for everyone: weather, game speed, riots, pink traffic,
+  blow up all cars and so on. Cheats for your own player (weapons, health, jetpack, car spawns)
+  stay yours.
+- **Fire.** Fires you start and fires you put out show up for everyone.
+- **Health bars** above other players use their real max health, and you can see their breath
+  when they're underwater.
 
 Missions that work in co-op right now: Big Smoke, Ryder, Tagging Up Turf, Cleaning The Hood,
 Drive-Thru, Nines And AK's, Drive-By, Sweet's Girl, OG Loc and Running Dog. The rest of the story
 is next.
 
-Not synced yet: wanted level, pickups, fire, stats like max health and breath, cheat codes, stunt
-jumps, gang wars and radio.
+Not synced yet: gang wars, radio, parachute jumps and hydraulics.
 
 About characters:
 
@@ -127,6 +138,9 @@ On Linux:
   around this already.
 - If the game crashes on the intro videos, you're missing 32-bit GStreamer codecs. KurnulCoop skips
   those videos anyway, so this only matters for the plain game.
+
+On any system: the game runs on a single CPU core. Plain GTA SA sometimes freezes on a full loading
+bar on multi-core CPUs, and one core avoids that. If you'd rather not, set `KURNULCOOP_ALL_CORES=1`.
 
 ## Building
 
