@@ -15,6 +15,7 @@
 #include <network/packets/vehicles.h>
 #include <network/packets/peds.h>
 #include <network/packets/scripts.h>
+#include <network/packets/world.h>
 
 bool CNetwork::Init(unsigned short port)
 {
@@ -252,6 +253,14 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
         oldPlayerConnected.payload.SetPlayerId(pNetworkPlayer->m_playerId);
         strcpy_s(oldPlayerConnected.payload.name, pNetworkPlayer->m_Name);
         GetPacketFactory().Send(oldPlayerConnected, pNewNetworkPlayer);
+    }
+
+    extern uint8_t g_nCrewWantedLevel;
+    if (g_nCrewWantedLevel > 0)
+    {
+        Packets::World::WantedLevel wanted{};
+        wanted.level = g_nCrewWantedLevel;
+        GetPacketFactory().Send(wanted, pNewNetworkPlayer);
     }
 
     for (auto i : CNetworkPlayerManager::m_pPlayers)

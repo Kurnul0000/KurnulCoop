@@ -1,3 +1,4 @@
+#include "CWantedSync.h"
 #include "network/packets/world.h"
 #include "network/packet_types.h"
 #include "stdafx.h"
@@ -66,4 +67,8 @@ PACKET_HANDLER(ePacketType::UPDATE_ALL_TAGS, Packets::World::UpdateAllTags* pUpd
 PACKET_HANDLER(ePacketType::UPDATE_MOON_SIZE, Packets::World::UpdateMoonSize* pUpdateMoonSize)
 {
 	CMoonSync::HandlePacket(pUpdateMoonSize);
+}
+PACKET_HANDLER(ePacketType::WANTED_LEVEL, Packets::World::WantedLevel* pWantedLevel)
+{
+    CWantedSync::HandlePacket(pWantedLevel->level);
 }

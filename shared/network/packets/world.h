@@ -202,4 +202,20 @@ private:
     }
 };
 
+// The crew shares one wanted level: when it changes for anyone, it changes for everyone.
+class WantedLevel : public Packet
+{
+    DEFINE_PACKET_TYPE(WantedLevel, ePacketType::WANTED_LEVEL, ePacketChannel::EVENT);
+
+public:
+    uint8_t level = 0;  // stars, 0-6
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_int(stream, level, 0, 6);
+        return true;
+    }
+};
 }  // namespace Packets::World

@@ -36,3 +36,10 @@ PACKET_HANDLER(ePacketType::UPDATE_MOON_SIZE, Packets::World::UpdateMoonSize* pU
 {
 	GetPacketFactory().SendToAll(*pUpdateMoonSize, pNetworkPlayer);
 }
+uint8_t g_nCrewWantedLevel = 0;
+
+PACKET_HANDLER(ePacketType::WANTED_LEVEL, Packets::World::WantedLevel* pWantedLevel, CNetworkPlayer* pNetworkPlayer)
+{
+    g_nCrewWantedLevel = pWantedLevel->level;
+    GetPacketFactory().SendToAll(*pWantedLevel, pNetworkPlayer);
+}

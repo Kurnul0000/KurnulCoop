@@ -16,10 +16,25 @@
 class CEntity;
 #include "network/packets/system.h"
 #include "network/packets/players.h"
+#include "network/packets/world.h"
 #include "../../client/src/CTunnelClient.h"
 #include "../../shared/semver.h"
 
 void RegisterPacketWithFactory(Packet*) {}  // no factory needed here
+
+// non-SYSTEM packets carry a server-time field after the type
+static void SendEvent(ENetPeer* peer, Packet& p)
+{
+    uint8_t buffer[512]{};
+    serialize::WriteStream ws(buffer, sizeof(buffer));
+    uint16_t type = (uint16_t)p.GetType();
+    uint32_t serverTime = 0;
+    ws.SerializeBits(type, 16);
+    ws.SerializeBits(serverTime, 32);
+    p.SerializeWrite(ws);
+    ws.Flush();
+    enet_peer_send(peer, (uint8_t)p.GetChannel(), enet_packet_create(buffer, ws.GetBytesProcessed(), ENET_PACKET_FLAG_RELIABLE));
+}
 
 static const char* ReasonName(int r)
 {
@@ -49,12 +64,17 @@ int main(int argc, char** argv)
     std::string code = argc > 4 ? argv[4] : "TEST-2345";
     int holdSeconds = 0;
     std::string skin;
+    int wantedToSend = -1, wantedAfterMs = 0;
     for (int i = 1; i + 1 < argc; i++)
     {
         if (strcmp(argv[i], "--hold") == 0)
             holdSeconds = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--skin") == 0)
             skin = argv[i + 1];
+        if (strcmp(argv[i], "--wanted") == 0)
+            wantedToSend = atoi(argv[i + 1]);
+        if (strcmp(argv[i], "--wanted-after") == 0)
+            wantedAfterMs = atoi(argv[i + 1]);
     }
 
     std::string host = address;
@@ -122,6 +142,14 @@ int main(int argc, char** argv)
     bool joined = false;
     while (GetTickCount() - start < (DWORD)(joined ? holdSeconds * 1000 : 15000))
     {
+        if (joined && wantedToSend >= 0 && GetTickCount() - start >= (DWORD)wantedAfterMs)
+        {
+            Packets::World::WantedLevel wl{};
+            wl.level = (uint8_t)wantedToSend;
+            SendEvent(peer, wl);
+            printf("sent wanted level %d\n", wantedToSend);
+            wantedToSend = -1;
+        }
         if (enet_host_service(client, &ev, 100) <= 0)
             continue;
         if (ev.type == ENET_EVENT_TYPE_DISCONNECT)
@@ -173,6 +201,14 @@ int main(int argc, char** argv)
             Packets::Players::PlayerSkin sp;
             if (static_cast<Packet&>(sp).SerializeRead(rs))
                 printf("player %u uses skin %s\n", (unsigned)sp.senderPlayerid.value.value(), sp.skin);
+        }
+        else if (t == (uint32_t)ePacketType::WANTED_LEVEL)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::WantedLevel wl;
+            if (static_cast<Packet&>(wl).SerializeRead(rs))
+                printf("crew wanted level is now %u\n", (unsigned)wl.level);
         }
         else if (t == (uint32_t)ePacketType::PLAYER_DISCONNECTED)
         {

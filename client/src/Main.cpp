@@ -11,6 +11,7 @@
 #include <CCarEnterExit.h>
 #include <CDiscordRPCMgr.h>
 #include "CSkinManager.h"
+#include "CWantedSync.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
 #include <CEntryExitTransitionSync.h>
@@ -122,6 +123,7 @@ public:
                 unsigned int tickCount = GetTickCount();
 
                 CPassengerEnter::Process();
+                CWantedSync::Process();
 
                 CPlayerPed* localPlayer = FindPlayerPed(0);
 
