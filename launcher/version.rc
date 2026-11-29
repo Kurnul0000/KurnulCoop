@@ -44,6 +44,7 @@ STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_MINIMIZEBOX | WS
 CAPTION "CoopAndreas Launcher"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
+    AUTOCHECKBOX    "I'm hosting (the server runs on this PC)",IDC_CHECK_HOST,72,108,180,10
     LTEXT           "Nickname",IDC_STATIC,8,10,60,8
     EDITTEXT        IDC_EDIT_NAME,72,8,180,14,ES_AUTOHSCROLL
     LTEXT           "Server",IDC_STATIC,8,30,60,8
@@ -51,11 +52,10 @@ BEGIN
     LTEXT           "Paste the link the host sent you (https://....trycloudflare.com), or an IP like 192.168.1.5:6767",IDC_STATIC,72,44,180,18
     LTEXT           "Room password",IDC_STATIC,8,68,60,8
     EDITTEXT        IDC_EDIT_PASSWORD,72,66,180,14,ES_AUTOHSCROLL
-    LTEXT           "Your player code",IDC_STATIC,8,90,60,8
+    LTEXT           "Your code",IDC_STATIC,8,90,60,8
     EDITTEXT        IDC_EDIT_CODE,72,88,120,14,ES_AUTOHSCROLL | ES_READONLY
     PUSHBUTTON      "Copy",IDC_BTN_COPYCODE,196,88,56,14
-    LTEXT           "Sent to the server so the host knows it's you. Nothing to type in.",IDC_STATIC,72,104,180,10
-    DEFPUSHBUTTON   "Play",ID_BTNLAUNCH,8,122,244,34
+    DEFPUSHBUTTON   "Play",ID_BTNLAUNCH,8,124,244,34
     LTEXT           "",IDC_LABEL_STATUS,8,162,244,28
     LTEXT           "Character",IDC_STATIC,262,10,60,8
     LISTBOX         IDC_LIST_SKINS,262,22,100,166,LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP

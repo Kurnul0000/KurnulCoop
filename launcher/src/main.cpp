@@ -203,6 +203,7 @@ static void OnPlay(HWND hDlg)
     std::string name = GetText(hDlg, IDC_EDIT_NAME);
     std::string server = GetText(hDlg, IDC_EDIT_SERVER);
     std::string password = GetText(hDlg, IDC_EDIT_PASSWORD);
+    bool hosting = IsDlgButtonChecked(hDlg, IDC_CHECK_HOST) == BST_CHECKED;
 
     std::string why;
     if (!IsValidNickname(name, why))
@@ -214,6 +215,13 @@ static void OnPlay(HWND hDlg)
     Registry::SetField(name.c_str(), "Nickname");
     Registry::SetField(server.c_str(), "Server");
     Registry::SetField(password.c_str(), "RoomPassword");
+    Registry::SetField(hosting ? "1" : "0", "Hosting");
+
+    if (!hosting && server.empty())
+    {
+        SetStatus(hDlg, "Paste the link (or IP) the host sent you, or tick \"I'm hosting\".");
+        return;
+    }
     std::string skin = SelectedSkin(hDlg);
     Registry::SetField(skin.c_str(), "Skin");
 
@@ -230,12 +238,17 @@ static void OnPlay(HWND hDlg)
     }
 
     std::string cmd = Quote(exe) + " --coop -name " + Quote(name) + " -code " + g_playerCode + " -skin " + skin;
-    if (!server.empty())
+    if (hosting)
+        cmd += " -host -server 127.0.0.1";  // our own server, no password needed from this PC
+    else
+    {
         cmd += " -server " + Quote(server);
-    if (!password.empty())
-        cmd += " -password " + Quote(password);
+        if (!password.empty())
+            cmd += " -password " + Quote(password);
+    }
 
-    SetStatus(hDlg, "Starting " + exe + "...\r\nIn the game: Start Game, then Connect (your details are filled in).");
+    SetStatus(hDlg, hosting ? "Starting the game... press Start Game, then pick New Game or Load Game."
+                            : "Starting the game... press Start Game and you'll join right away.");
     Launcher::LaunchProcess(cmd);
 }
 
@@ -259,6 +272,12 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
             SetDlgItemTextA(hDlg, IDC_EDIT_NAME, LoadField("Nickname").c_str());
             SetDlgItemTextA(hDlg, IDC_EDIT_SERVER, LoadField("Server").c_str());
             SetDlgItemTextA(hDlg, IDC_EDIT_PASSWORD, LoadField("RoomPassword").c_str());
+            if (LoadField("Hosting") == "1")
+            {
+                CheckDlgButton(hDlg, IDC_CHECK_HOST, BST_CHECKED);
+                EnableWindow(GetDlgItem(hDlg, IDC_EDIT_SERVER), FALSE);
+                EnableWindow(GetDlgItem(hDlg, IDC_EDIT_PASSWORD), FALSE);
+            }
 
             InitCharacters(hDlg);
 
@@ -270,7 +289,13 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
         }
         case WM_COMMAND:
         {
-            if (LOWORD(wParam) == IDC_LIST_SKINS && HIWORD(wParam) == LBN_SELCHANGE)
+            if (LOWORD(wParam) == IDC_CHECK_HOST)
+            {
+                BOOL hosting = IsDlgButtonChecked(hDlg, IDC_CHECK_HOST) == BST_CHECKED;
+                EnableWindow(GetDlgItem(hDlg, IDC_EDIT_SERVER), !hosting);
+                EnableWindow(GetDlgItem(hDlg, IDC_EDIT_PASSWORD), !hosting);
+            }
+            else if (LOWORD(wParam) == IDC_LIST_SKINS && HIWORD(wParam) == LBN_SELCHANGE)
             {
                 LRESULT sel = SendDlgItemMessage(hDlg, IDC_LIST_SKINS, LB_GETCURSEL, 0, 0);
                 if (sel != LB_ERR)

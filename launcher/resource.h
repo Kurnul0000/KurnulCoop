@@ -1263,6 +1263,7 @@
 #define IDC_LABEL_STATUS                1106
 #define IDC_LIST_SKINS                  1107
 #define IDC_PREVIEW_AREA                1108
+#define IDC_CHECK_HOST                  1109
 #define ID_TEXTSERIALPC                 1003
 #define IDC_LINKDISCORDSERVER           1004
 #define ID_BTNCOPYSERIAL                1005
