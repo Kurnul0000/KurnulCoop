@@ -1,274 +1,163 @@
-# CoopAndreas
-[![Made in Ukraine](https://img.shields.io/badge/made_in-ukraine-ffd700.svg?labelColor=0057b7)](https://stand-with-ukraine.pp.ua)
+# KurnulCoop
 
-Videos, pictures, news, suggestions, and communication can be found here:
+Play the GTA San Andreas story with your friends.
 
-[![Discord](https://img.shields.io/badge/Discord%20Server%20(27,000+%20members)-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Z3ugSgFJMU)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@CoopAndreas)
+KurnulCoop is a fork of [CoopAndreas](https://github.com/Tornamic/CoopAndreas) by Tornamic. All the co-op
+syncing comes from there. What this fork adds:
 
-## Disclaimer
-This mod is an unofficial modification for **Grand Theft Auto: San Andreas** and requires a legitimate copy of the game to function. No original game files or assets from Rockstar Games are included in this repository, and all content provided is independently developed. The project is not affiliated with Rockstar Games or Take-Two Interactive. All rights to the original game, its assets, and intellectual property belong to Rockstar Games and Take-Two Interactive. This mod is created solely for educational and non-commercial purposes. Users must comply with the terms of service and license agreements of Rockstar Games.
+- It runs on Linux (through Wine) and the whole thing builds on Linux.
+- Hosting gives you a link to send to your friends. No port forwarding, no Discord serial keys.
+- A launcher where you type your name, paste the link and pick who you want to play as,
+  with a 3D preview of the character.
+- Story characters (Sweet, Smoke, Ryder, Cesar, Catalina, the girlfriends and so on) keep their
+  own voice lines and pain sounds, and Big Smoke walks like Big Smoke.
 
+It's still early. Expect bugs, and expect some missions not to work in co-op yet (see below).
 
-## Building (Windows)
+## What you need
 
-### Client & Server
+- GTA San Andreas **v1.0 US**. Steam and Rockstar Launcher versions need a downgrader first.
+- Windows, or Linux with Wine (tested with Wine 9).
 
-1. Make sure you have the **C++ package** installed in **Visual Studio 2022** and **[xmake](https://xmake.io/)** (needed to build the project).
+## How it works
 
-2. Open a terminal in the repository root and build the projects:
+One person hosts. Their PC runs the server and plays the story; their save decides where everyone is
+in the story. Everyone else joins their game.
 
-```bash
-# Build client DLL
-xmake --build client
+When the host starts the server with the tunnel on, it uses a free Cloudflare quick tunnel and prints
+something like this:
 
-# Build server binary
-xmake --build server
 ```
-If `GTA_SA_DIR` is set, the client DLL (`CoopAndreasSA.dll`) will automatically be placed in your game directory.
-
----
-
-### Proxy (DLL Loader)
-
-The proxy is required to load (inject) the main DLL (`CoopAndreasSA.dll`) into the game executable.
-
-1. Go to your game directory and rename `eax.dll` to `eax_orig.dll`.
-
-2. Build the **Proxy** project:
-
-```bash
-xmake --build proxy
+   Link:      https://some-random-words.trycloudflare.com
+   Password:  grove-42
 ```
 
-3. Rename the output DLL to `eax.dll` and copy it to your game folder.
+Friends paste both into the launcher and press Play, then Start Game in the menu, and they're in.
+The link is new every time the server starts. The password is too, unless you set your own in
+`server-config.ini`.
 
----
+Under the hood the game still talks UDP. Cloudflare only carries web traffic, so the launcher side
+wraps the game's packets in a WebSocket and the server unwraps them again. You don't have to set
+anything up for that, it just adds a little delay compared to a direct connection.
 
-### Launcher
+Everyone gets a personal **player code** the first time they open the launcher. It's saved on your
+PC and sent to the server, so the host can tell who's who and ban someone by code instead of by
+nickname. You never have to type it.
 
-The launcher is required to start the game's executable and pass the needed cmd args.
+## Installing
 
-1. Build the **Launcher** project:
+Grab a release (or build it yourself, see below) and copy these into your GTA San Andreas folder:
+
+| File | What it is |
+| --- | --- |
+| `KurnulCoop.exe` | the launcher |
+| `KurnulCoopSA.dll` | the mod itself |
+| `eax.dll` | loads the mod. Rename the game's own `eax.dll` to `eax_orig.dll` first |
+| `KurnulCoop/main.scm`, `KurnulCoop/script.img` | the co-op version of the story scripts |
+| `kurnulcoop-server` / `kurnulcoop-server.exe` | the server, only the host needs it |
+| `play.sh`, `host.sh`, `host.bat` | helper scripts |
+
+On Linux the install script does the copying and the `eax.dll` rename for you:
 
 ```bash
-xmake --build launcher
+./linux/install.sh "/path/to/GTA San Andreas"
 ```
 
-2. Copy both `LaunchCoopAndreas.exe` and `LaunchCoopAndreas.exe.manifest` to your game folder.
+## Joining a game
 
----
+Windows: open `KurnulCoop.exe`.
 
-### `main.scm`
+Linux: run `play.sh` from the game folder. It makes its own Wine prefix the first time, so it won't
+touch your other Wine stuff.
 
-1. Download and install **[Sanny Builder 4](https://github.com/sannybuilder/dev/releases)**.
+In the launcher:
 
-2. Copy all files from the `sdk/Sanny Builder 4/` directory to the **Sanny Builder 4 installation folder**.  
-   This will add **CoopAndreas opcodes** to the compiler.
+1. Type a nickname.
+2. Paste the link (or IP) and the password your host gave you.
+3. Pick a character.
+4. Press Play. In the game, press Start Game. That's it.
 
-3. Open `scm/main.txt` in **Sanny Builder 4**, compile it, and copy all generated files to  
-   `${GTA_SA_DIR}/CoopAndreas/`.
+## Hosting a game
 
----
+1. Download `cloudflared` from [Cloudflare's releases](https://github.com/cloudflare/cloudflared/releases)
+   (`cloudflared-linux-amd64` or `cloudflared-windows-amd64.exe`), rename it to `cloudflared`
+   (or `cloudflared.exe`) and put it in the game folder.
+2. Start the server: `host.sh` on Linux, `host.bat` on Windows. Leave that window open.
+3. Send the link and password it prints to your friends.
+4. Open the launcher, tick **I'm hosting** and press Play. You pick New Game or Load Game as usual.
+   The host doesn't need the password.
 
-### Running CoopAndreas
+You can type commands into the server window:
 
-1. Run `server.exe` it will start accepting client connections.
-2. Run `LaunchCoopAndreas.exe`, and follow the serial key instructions, then click "Launch CoopAndreas".
-3. (in-game) press **Start Game**, enter your nickname, then provide the server IP and port.
-   - If the server is running on the same machine, use `127.0.0.1`
-   - Default port: `6767`
+```
+list                       who's online, with their codes
+kick <name|id|code>        kick someone
+ban <name|id|code>         ban their code (saved in bans.txt)
+unban <code>
+password                   show the password, or "password <new>" / "password none"
+link                       show the link again
+quit
+```
 
+Playing on the same network or with an open port? Skip the tunnel: run the server without
+`--tunnel` and have friends put your IP in the Server box (default port 6767).
 
-## Building Server on GNU/Linux
+## What works and what doesn't
 
-TODO
+Synced: players, cars, peds, weapons, damage, the map and radar, interiors, weather and time, chat,
+and the character everyone picked.
 
-## Donate
+Missions that work in co-op right now: Big Smoke, Ryder, Tagging Up Turf, Cleaning The Hood,
+Drive-Thru, Nines And AK's, Drive-By, Sweet's Girl, OG Loc and Running Dog. The rest of the story
+is next.
 
-Ko-fi: https://ko-fi.com/tornamic
+Not synced yet: wanted level, pickups, fire, stats like max health and breath, cheat codes, stunt
+jumps, gang wars and radio.
 
-PayPal: https://www.paypal.com/donate/?hosted_button_id=PSL39QT3X22LA
+About characters:
 
-USDT TRC20: `TNdTwiy9JM2zUe8qgBoMJoAExKf4gs5vGA`
+- Women and most characters still use CJ's walk. The game crashes if a player uses a normal
+  pedestrian walk. Big Smoke (fat walk) and T-Bone (muscular walk) are the exceptions for now.
+- Story characters are loaded into the game's spare "special character" slots. If a mission needs
+  all of those slots, a character can show up as someone else until the mission ends.
 
-BTC: `bc1qwsl8jv2gyvry75j727qkktr5vgcmqm5e69qt2t`
+On Linux:
 
-ETH: `0xE7aE0448A147844208C9D51b0Ac673Bafbe2a35c`
+- The game crashes if its folder path is too long (over roughly 100 characters). `play.sh` works
+  around this already.
+- If the game crashes on the intro videos, you're missing 32-bit GStreamer codecs. KurnulCoop skips
+  those videos anyway, so this only matters for the plain game.
 
-monobank: https://send.monobank.ua/jar/8wPrs73MBa
+## Building
 
+Everything builds on Linux, including the Windows files. You need CMake, a normal C++ compiler and
+[llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) for the Windows parts:
 
-## TODO list:
-If you are looking for something to contribute, also check the Issues tab.
+```bash
+LLVM_MINGW=/path/to/llvm-mingw ./linux/build.sh
+```
 
-- [ ] fix proportion of the player radar blips
-- [ ] stats sync
-  - [ ] breath level bar
-  - [ ] max hp sync
-- [ ] cheat code sync
-- [ ] idle player anim sync
-- [ ] vehicle sync
-  - [ ] proper hydraulics sync
-- [ ] radio sync/fix
-- [ ] gang wars sync
-- [ ] proper parachute jump sync
-- [ ] stunt jumps collecting sync
-- [ ] chat gamepad support with on-screen keyboard
-- [ ] fire sync
-- [ ] pickup sync
-- [ ] wanted level sync
+Everything ends up in `dist/`. Without `LLVM_MINGW` it only builds the Linux server.
 
-## TODO Missions
-- [X] Big Smoke
-- [X] Ryder
-- [X] Tagging Up Turf
-- [X] Cleaning The Hood
-- [X] Drive-Thru
-- [X] Nines And AK's
-- [X] Drive-By
-- [X] Sweet's Girl
-- [ ] Cesar Vialpando
-- [X] OG Loc
-- [X] Running Dog
-- [ ] Wrong Side Of The Tracks
-- [ ] Just Business
-- [ ] Home Invasion
-- [ ] Catalyst
-- [ ] Robbing Uncle Sam
-- [ ] Life's A Beach
-- [ ] Madd Dogg's Rhymes
-- [ ] Management Issues
-- [ ] House Party
-- [ ] High Stakes, Low Rider
-- [ ] Burning Desire
-- [ ] Gray Imports
-- [ ] Doberman
-- [ ] Los Sepulcros
-- [ ] Reuniting The Families
-- [ ] The Green Sabre
-- [ ] Badlands
-- [ ] Tanker Commander
-- [ ] Body Harvest
-- [ ] Local Liquor Store
-- [ ] Against All Odds
-- [ ] Small Town Bank
-- [ ] Wu Zi Mu
-- [ ] Farewell, My Love...
-- [ ] Are You Going To San Fierro?
-- [ ] Wear Flowers In Your Hair
-- [ ] 555 WE TIP
-- [ ] Deconstruction
-- [ ] Air Raid
-- [ ] Supply Lines...
-- [ ] New Model Army
-- [ ] Photo Opportunity
-- [ ] Jizzy
-- [ ] T-Bone Mendez
-- [ ] Mike Toreno
-- [ ] Outrider
-- [ ] Snail Trail
-- [ ] Ice Cold Killa
-- [ ] Pier 69
-- [ ] Toreno's Last Flight
-- [ ] Mountain Cloud Boys
-- [ ] Ran Fa Li
-- [ ] Lure
-- [ ] Amphibious Assault
-- [ ] The Da Nang Thang
-- [ ] Yay Ka-Boom-Boom
-- [ ] Zeroing In
-- [ ] Test Drive
-- [ ] Customs Fast Track
-- [ ] Puncture Wounds
-- [ ] Monster
-- [ ] Highjack
-- [ ] Interdiction
-- [ ] Verdant Meadows
-- [ ] N.O.E.
-- [ ] Stowaway
-- [ ] Black Project
-- [ ] Green Goo
-- [ ] Fender Ketchup
-- [ ] Explosive Situation
-- [ ] You've Had Your Chips
-- [ ] Don Peyote
-- [ ] Architectural Espionage
-- [ ] Key To Her Heart
-- [ ] Dam And Blast
-- [ ] Cop Wheels
-- [ ] Up, Up And Away!
-- [ ] Intensive Care
-- [ ] The Meat Business
-- [ ] Fish In A Barrel
-- [ ] Misappropriation
-- [ ] Madd Dogg
-- [ ] Freefall
-- [ ] High Noon
-- [ ] Saint Mark's Bistro
-- [ ] A Home In The Hills
-- [ ] Vertical Bird
-- [ ] Home Coming
-- [ ] Beat Down On B Dup
-- [ ] Grove 4 Life
-- [ ] Cut Throat Business
-- [ ] Riot
-- [ ] Los Desperados
-- [ ] End Of The Line
+On Windows the original xmake setup from CoopAndreas still works (`xmake --build client` and so on),
+or use CMake with Visual Studio.
 
-## TODO Other Scripts
-- [ ] Property purchase sync
-- [ ] Submissions
-  - [ ] Taxi driver
-  - [ ] Firefighter
-  - [ ] Vigilante
-  - [ ] Paramedic
-  - [ ] Pimp
-  - [ ] Freight Train Missions
-- [ ] Hiden races
-  - [ ] BMX
-  - [ ] NRG-500
-  - [ ] The Chiliad Challenge 
-- [ ] Stadions
-  - [ ] 8-Track
-  - [ ] Blood Bowl
-  - [ ] Dirt Track
-  - [ ] Kick Start
-- [ ] Ammu-nation challenge
-- [ ] Schools
-  - [ ] Driving school
-  - [ ] Flight school
-  - [ ] Bike school
-  - [ ] Boat school
-- [ ] Asset Missions
-  - [ ] Trucker (8 missions)
-  - [ ] Valet (5 missions)
-  - [ ] Career (7 missions)
-- [ ] Courier
-  - [ ] Los Santos - Roboi's Food Mart
-  - [ ] San Fierro - Hippy Shopper
-  - [ ] Las Venturas - Burger Shot
-- [ ] Street Racing (22)
-  - [ ] Little Loop
-  - [ ] Backroad Wanderer
-  - [ ] City Circuit
-  - [ ] Vinewood
-  - [ ] Freeway
-  - [ ] Into The Country
-  - [ ] Dirtbike Danger
-  - [ ] Bandito Country
-  - [ ] Go-Go Karting
-  - [ ] San Fierro Fastlane
-  - [ ] San Fierro Hills
-  - [ ] Country Endurance
-  - [ ] SF To LV
-  - [ ] Dam Rider
-  - [ ] Desert Tricks
-  - [ ] LV Ringroad
-  - [ ] World War Ace
-  - [ ] Barnstorming
-  - [ ] Win Military Service
-  - [ ] Chopper Checkpoint
-  - [ ] Whirly Bird Waypoint
-  - [ ] Heli Hell
-- [ ] Import / Export
+There are a couple of test tools too:
+
+- `tools/tunnel-test`: joins a server through an address or a tunnel link and tells you if it got
+  in, or why not.
+- `tools/model-test`: checks that every character in the launcher loads from your game files.
+
+## Credits
+
+- [CoopAndreas](https://github.com/Tornamic/CoopAndreas) by Tornamic and its contributors. This fork
+  is built on their work, go give them a star.
+- [plugin-sdk](https://github.com/DK22Pac/plugin-sdk), [ENet](http://enet.bespin.org/),
+  [gta-reversed](https://github.com/gta-reversed/gta-reversed) for function names and addresses.
+
+Not affiliated with Rockstar Games or Take-Two. You need your own copy of the game. No game files
+are included here.
+
+## License
+
+GPLv3, same as CoopAndreas. See [LICENSE](LICENSE).
