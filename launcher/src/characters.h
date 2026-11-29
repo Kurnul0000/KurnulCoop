@@ -115,6 +115,46 @@ inline std::vector<Character> BuildCharacterList(gta::ImgArchive& img, const std
         if (img.Has(std::string(s.model) + ".dff") && img.Has(std::string(s.model) + ".txd"))
             list.push_back({s.model, s.name, s.model, s.model, s.special});
     }
-    (void)pedsIdePath;
+    // Everyone else from peds.ide: gangs, cops, civilians. In game they keep their own voice and walk.
+    static const char* known[][2] = {{"fam1", "Grove Street member 1"}, {"fam2", "Grove Street member 2"},
+        {"fam3", "Grove Street member 3"}, {"ballas1", "Ballas member 1"}, {"ballas2", "Ballas member 2"},
+        {"ballas3", "Ballas member 3"}, {"lsv1", "Vagos member 1"}, {"lsv2", "Vagos member 2"},
+        {"lsv3", "Vagos member 3"}, {"vla1", "Aztecas member 1"}, {"vla2", "Aztecas member 2"},
+        {"vla3", "Aztecas member 3"}, {"triada", "Triad member"}, {"dnmylc", "Da Nang Boy"},
+        {"lapd1", "LSPD officer"}, {"sfpd1", "SFPD officer"}, {"lvpd1", "LVPD officer"}, {"csher", "Sheriff"},
+        {"swat", "SWAT"}, {"fbi", "FBI agent"}, {"army", "Army soldier"}, {"lafd1", "Firefighter"},
+        {"lvemt1", "Paramedic"}, {"male01", "Civilian"}};
+
+    std::vector<Character> others;
+    for (auto& p : gta::ReadPedsIde(pedsIdePath))
+    {
+        if (p.id <= 0 || p.id >= 290 || p.model == "null" || !img.Has(p.model + ".dff"))
+            continue;
+        bool already = false;
+        for (auto& c : list)
+            already = already || c.skin == p.model;
+        if (already)
+            continue;
+
+        std::string label;
+        for (auto& k : known)
+            if (p.model == k[0])
+                label = k[1];
+        if (label.empty())
+        {
+            const std::string& t = p.pedType;
+            const char* group = t.find("GANG") != std::string::npos  ? "gang"
+                                : t.find("EMG") != std::string::npos ? "emergency"
+                                : t.find("GFD") != std::string::npos ? "special"
+                                : t.find("SPC") != std::string::npos ? "special"
+                                                                     : "civilian";
+            std::string upper = p.model;
+            for (char& ch : upper)
+                ch = (char)toupper((unsigned char)ch);
+            label = upper + "  (" + group + ")";
+        }
+        others.push_back({p.model, "  " + label, p.model, p.txd, false});
+    }
+    list.insert(list.end(), others.begin(), others.end());
     return list;
 }
