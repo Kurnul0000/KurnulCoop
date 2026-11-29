@@ -1,6 +1,7 @@
-// Parses every character the launcher can show, straight from the game folder.
-//   model-test <game folder> [model to dump as .ppm texture atlas check]
-#include "../../launcher/src/gtamodel.h"
+// Loads every character the launcher lists, straight from a game folder, the same way the
+// launcher's preview does. Exit code 0 = all of them parsed.
+//   model-test "/path/to/GTA San Andreas"
+#include "../../launcher/src/characters.h"
 #include <cstdio>
 
 int main(int argc, char** argv)
@@ -11,47 +12,31 @@ int main(int argc, char** argv)
         return 2;
     }
     std::string dir = argv[1];
-    gta::ImgArchive img;
-    if (!img.Open(dir + "/models/gta3.img"))
+    gta::ImgArchive gta3, player;
+    if (!gta3.Open(dir + "/models/gta3.img"))
     {
-        printf("can't open gta3.img\n");
+        printf("can't open models/gta3.img\n");
         return 1;
     }
-    auto peds = gta::ReadPedsIde(dir + "/data/peds.ide");
-    const char* specials[] = {"sweet", "ryder", "smoke", "cesar", "ogloc", "tenpen", "pulaski", "hern", "kendl",
-        "catalina", "wuzimu", "truth", "toreno", "maccer", "rose", "paul", "jethro", "dwayne", "zero", "woozie"};
-    for (auto s : specials)
-        peds.push_back({-1, s, s, "SPECIAL"});
+    bool hasPlayer = player.Open(dir + "/models/player.img");
 
-    int ok = 0, fail = 0, missingTex = 0;
-    for (auto& p : peds)
+    auto list = BuildCharacterList(gta3, dir + "/data/peds.ide");
+    int ok = 0, fail = 0;
+    for (auto& c : list)
     {
-        if (p.model == "null" || p.id >= 290)
-            continue;
-        std::vector<uint8_t> dff, txd;
         gta::Model model;
         std::map<std::string, gta::Image> textures;
-        bool good = img.Read(p.model + ".dff", dff) && gta::ReadDff(dff, model) && img.Read(p.txd + ".txd", txd) &&
-                    gta::ReadTxd(txd, textures);
-        if (!good)
+        if (!LoadCharacterModel(gta3, hasPlayer ? &player : nullptr, c, model, textures) || textures.empty())
         {
-            printf("FAIL %4d %s\n", p.id, p.model.c_str());
+            printf("FAIL %s\n", c.skin.c_str());
             fail++;
             continue;
         }
-        size_t tris = 0;
-        for (auto& m : model.meshes)
-        {
-            tris += m.triangles.size();
-            for (auto& t : m.materialTextures)
-                if (!t.empty() && !textures.count(t))
-                    missingTex++;
-        }
-        if (p.id < 0 || p.id % 40 == 0)
-            printf("ok   %4d %-10s meshes %zu tris %5zu textures %zu height %.2f\n", p.id, p.model.c_str(),
-                model.meshes.size(), tris, textures.size(), model.maxZ - model.minZ);
+        float height = model.maxY - model.minY;
+        if (height < 1.0f || height > 3.0f)
+            printf("odd height %.2f for %s\n", height, c.skin.c_str());
         ok++;
     }
-    printf("\n%d parsed, %d failed, %d material textures not found in their txd\n", ok, fail, missingTex);
+    printf("%zu characters: %d ok, %d failed\n", list.size(), ok, fail);
     return fail ? 1 : 0;
 }
