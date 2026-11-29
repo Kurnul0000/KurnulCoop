@@ -218,4 +218,31 @@ private:
         return true;
     }
 };
+// Someone picked something up: the same pickup goes away (or starts its respawn timer) for everyone.
+class PickupCollected : public Packet
+{
+    DEFINE_PACKET_TYPE(PickupCollected, ePacketType::PICKUP_COLLECTED, ePacketChannel::EVENT);
+
+public:
+    uint16_t index = 0;      // slot in CPickups::aPickUps, checked against model + position
+    int16_t model = 0;
+    float x = 0.0f, y = 0.0f, z = 0.0f;
+    bool removed = false;    // gone for good (one-time pickups, collectibles)
+    uint32_t regenMs = 0;    // otherwise: comes back after this long
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_int(stream, index, 0, 1023);
+        serialize_int(stream, model, -1, 20000);
+        serialize_float(stream, x);
+        serialize_float(stream, y);
+        serialize_float(stream, z);
+        serialize_bool(stream, removed);
+        if (!removed)
+            serialize_uint32(stream, regenMs);
+        return true;
+    }
+};
 }  // namespace Packets::World

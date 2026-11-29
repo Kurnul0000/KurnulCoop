@@ -1,3 +1,4 @@
+#include "CPickupSync.h"
 #include "CWantedSync.h"
 #include "network/packets/world.h"
 #include "network/packet_types.h"
@@ -71,4 +72,9 @@ PACKET_HANDLER(ePacketType::UPDATE_MOON_SIZE, Packets::World::UpdateMoonSize* pU
 PACKET_HANDLER(ePacketType::WANTED_LEVEL, Packets::World::WantedLevel* pWantedLevel)
 {
     CWantedSync::HandlePacket(pWantedLevel->level);
+}
+
+PACKET_HANDLER(ePacketType::PICKUP_COLLECTED, Packets::World::PickupCollected* pPickup)
+{
+    CPickupSync::HandlePacket(pPickup);
 }

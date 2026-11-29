@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <vector>
 
 #include "enet/enet.h"
 
@@ -17,6 +18,7 @@ class CEntity;
 #include "network/packets/system.h"
 #include "network/packets/players.h"
 #include "network/packets/world.h"
+#include "network/packets/scripts.h"
 #include "../../client/src/CTunnelClient.h"
 #include "../../shared/semver.h"
 
@@ -65,6 +67,16 @@ int main(int argc, char** argv)
     int holdSeconds = 0;
     std::string skin;
     int wantedToSend = -1, wantedAfterMs = 0;
+    // scripted actions for sync tests (needs this client to be the host, i.e. joined first)
+    struct Timed
+    {
+        int atMs = -1;
+        float x = 0, y = 0, z = 0;
+        int model = 0;
+        bool done = false;
+    } pickup;
+    std::vector<Timed> tps;
+    uint32_t otherPlayer = 0;
     for (int i = 1; i + 1 < argc; i++)
     {
         if (strcmp(argv[i], "--hold") == 0)
@@ -75,6 +87,11 @@ int main(int argc, char** argv)
             wantedToSend = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--wanted-after") == 0)
             wantedAfterMs = atoi(argv[i + 1]);
+        if (strcmp(argv[i], "--tp-after") == 0 && i + 4 < argc)
+            tps.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])});
+        if (strcmp(argv[i], "--pickup-after") == 0 && i + 5 < argc)
+            pickup = {atoi(argv[i + 1]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4]), (float)atof(argv[i + 5]),
+                atoi(argv[i + 2])};
     }
 
     std::string host = address;
@@ -150,6 +167,30 @@ int main(int argc, char** argv)
             printf("sent wanted level %d\n", wantedToSend);
             wantedToSend = -1;
         }
+        DWORD since = GetTickCount() - start;
+        if (joined && pickup.atMs >= 0 && !pickup.done && since >= (DWORD)pickup.atMs)
+        {
+            Packets::World::PickupCollected pc{};
+            pc.index = 1023;  // unknown slot: the receiver matches by model + position
+            pc.model = (int16_t)pickup.model;
+            pc.x = pickup.x, pc.y = pickup.y, pc.z = pickup.z;
+            pc.removed = false;
+            pc.regenMs = 60000;
+            SendEvent(peer, pc);
+            printf("sent: took pickup model %d at %.1f %.1f %.1f\n", pickup.model, pickup.x, pickup.y, pickup.z);
+            pickup.done = true;
+        }
+        for (auto& tp : tps)
+        {
+            if (!joined || tp.done || !otherPlayer || since < (DWORD)tp.atMs)
+                continue;
+            Packets::Scripts::TeleportPlayerScripted t{};
+            t.playerid = playerid_t(otherPlayer);
+            t.pos.x = tp.x, t.pos.y = tp.y, t.pos.z = tp.z;
+            SendEvent(peer, t);
+            printf("sent: teleport player %u to %.1f %.1f %.1f\n", otherPlayer, tp.x, tp.y, tp.z);
+            tp.done = true;
+        }
         if (enet_host_service(client, &ev, 100) <= 0)
             continue;
         if (ev.type == ENET_EVENT_TYPE_DISCONNECT)
@@ -201,6 +242,24 @@ int main(int argc, char** argv)
             Packets::Players::PlayerSkin sp;
             if (static_cast<Packet&>(sp).SerializeRead(rs))
                 printf("player %u uses skin %s\n", (unsigned)sp.senderPlayerid.value.value(), sp.skin);
+        }
+        else if (t == (uint32_t)ePacketType::PLAYER_CONNECTED)
+        {
+            Packets::System::PlayerConnected pc;
+            if (static_cast<Packet&>(pc).SerializeRead(rs))
+            {
+                otherPlayer = pc.payload.GetPlayerId().value();
+                printf("player %u (%s) joined\n", otherPlayer, pc.payload.name);
+            }
+        }
+        else if (t == (uint32_t)ePacketType::PICKUP_COLLECTED)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::PickupCollected pc;
+            if (static_cast<Packet&>(pc).SerializeRead(rs))
+                printf("other player took pickup #%u model %d at %.1f %.1f %.1f (%s)\n", pc.index, pc.model, pc.x, pc.y,
+                    pc.z, pc.removed ? "gone" : "respawns");
         }
         else if (t == (uint32_t)ePacketType::WANTED_LEVEL)
         {

@@ -43,3 +43,8 @@ PACKET_HANDLER(ePacketType::WANTED_LEVEL, Packets::World::WantedLevel* pWantedLe
     g_nCrewWantedLevel = pWantedLevel->level;
     GetPacketFactory().SendToAll(*pWantedLevel, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::PICKUP_COLLECTED, Packets::World::PickupCollected* pPickup, CNetworkPlayer* pNetworkPlayer)
+{
+    GetPacketFactory().SendToAll(*pPickup, pNetworkPlayer);
+}
