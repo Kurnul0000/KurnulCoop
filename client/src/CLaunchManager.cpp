@@ -32,6 +32,12 @@ void CLaunchManager::CollectCommandLineArgs()
                 Name() = Narrow(argv[++i]);
             else if (arg == "-server" && hasValue)
                 Server() = Narrow(argv[++i]);
+            else if (arg == "-devtp" && i + 3 < argc)
+            {
+                for (int k = 0; k < 3; k++)
+                    ms_afDevTeleport[k] = (float)_wtof(argv[++i]);
+                ms_bDevTeleport = true;
+            }
             else if (arg == "-host")
                 ms_bHost = true;
             else if (arg == "-port" && hasValue)
@@ -109,4 +115,16 @@ void CLaunchManager::ApplyToSession()
         if (port > 0 && port <= 65535)
             CNetwork::m_nPort = (unsigned short)port;
     }
+}
+
+void CLaunchManager::ProcessDevTeleport()
+{
+    if (!ms_bDevTeleport || !CNetwork::m_bAuthenticated)
+        return;
+    CPlayerPed* player = FindPlayerPed(0);
+    if (!player || player->m_pVehicle)
+        return;
+    ms_bDevTeleport = false;
+    player->Teleport(CVector(ms_afDevTeleport[0], ms_afDevTeleport[1], ms_afDevTeleport[2]), false);
+    logger::info("dev teleport to %.1f %.1f %.1f", ms_afDevTeleport[0], ms_afDevTeleport[1], ms_afDevTeleport[2]);
 }

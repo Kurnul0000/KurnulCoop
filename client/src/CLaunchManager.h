@@ -19,6 +19,9 @@ public:
     // The host keeps the New Game / Load Game page to pick which story save to play.
     static bool IsHosting() { return ms_bHost; }
 
+    // testing aid: -devtp x y z puts the player there once, right after joining
+    static void ProcessDevTeleport();
+
     // Function-local statics on purpose: CollectCommandLineArgs runs from a global constructor,
     // before other files' global std::strings are built (which would wipe what we stored).
     static std::string& PlayerCode() { static std::string s; return s; }
@@ -31,4 +34,6 @@ private:
     inline static bool ms_bUsingTunnel = false;
     inline static bool ms_bHasServer = false;
     inline static bool ms_bHost = false;
+    inline static bool ms_bDevTeleport = false;
+    inline static float ms_afDevTeleport[3] = {};
 };

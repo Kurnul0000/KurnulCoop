@@ -6,6 +6,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
+#include <climits>
 
 static WORD VkFor(const std::string& k)
 {
@@ -38,6 +40,43 @@ static void Tap(WORD vk, int holdMs = 120)
     SendInput(1, &in[1], sizeof(INPUT));
 }
 
+static std::vector<HWND> g_windows;
+
+static BOOL CALLBACK Collect(HWND hwnd, LPARAM)
+{
+    char title[64]{};
+    GetWindowTextA(hwnd, title, sizeof(title));
+    if (IsWindowVisible(hwnd) && (strcmp(title, "KurnulCoop") == 0 || strcmp(title, "GTA: San Andreas") == 0))
+        g_windows.push_back(hwnd);
+    return TRUE;
+}
+
+// pick:left / pick:right focuses one of two game windows (two-instance tests)
+static void Pick(bool right)
+{
+    g_windows.clear();
+    EnumWindows(Collect, 0);
+    HWND best = nullptr;
+    LONG bestX = right ? LONG_MIN : LONG_MAX;
+    for (HWND h : g_windows)
+    {
+        RECT rc;
+        GetWindowRect(h, &rc);
+        if (right ? rc.left > bestX : rc.left < bestX)
+            bestX = rc.left, best = h;
+    }
+    if (best)
+    {
+        if (IsIconic(best))
+            ShowWindow(best, SW_RESTORE);
+        SetForegroundWindow(best);
+        SetActiveWindow(best);
+        SetFocus(best);
+        Sleep(300);
+    }
+    printf("picked %s window at x=%ld (%zu found)\n", right ? "right" : "left", bestX, g_windows.size());
+}
+
 int main(int argc, char** argv)
 {
     HWND game = FindWindowA(nullptr, "GTA: San Andreas");
@@ -46,6 +85,16 @@ int main(int argc, char** argv)
     for (int i = 1; i < argc; i++)
     {
         std::string a = argv[i];
+        if (a == "front")  // restore + focus the (only) game window in this desktop
+        {
+            Pick(false);
+            continue;
+        }
+        if (a == "pick:left" || a == "pick:right")
+        {
+            Pick(a == "pick:right");
+            continue;
+        }
         if (isdigit((unsigned char)a[0]))
         {
             Sleep(atoi(a.c_str()));

@@ -26,7 +26,15 @@ public:
 	void *operator new(unsigned int size);
 	void operator delete(void *object);
 
+#ifdef _MSC_VER
     virtual ~CTask() {}
+#else
+    // MSVC (the game) puts one "scalar deleting destructor" in this vtable slot; the Itanium ABI
+    // would put two destructor slots here and shift every virtual below by one, so GetTaskType()
+    // would call the game's MakeAbortable. Keep the slot count the same as the game's.
+    virtual void ScalarDeletingDestructorSlot(unsigned int flags) {}
+    ~CTask() {}
+#endif
 	virtual class CTask *Clone();//=0
 	virtual class CTask *GetSubTask();//=0
 	virtual bool IsSimple();//=0

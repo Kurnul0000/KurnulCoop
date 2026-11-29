@@ -15,6 +15,7 @@
 #include "CStuntJumpSync.h"
 #include "CCheatSync.h"
 #include "CCutsceneRoam.h"
+#include "CLaunchManager.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
 #include <CEntryExitTransitionSync.h>
@@ -130,6 +131,7 @@ public:
                 CStuntJumpSync::Process();
                 CCheatSync::Process();
                 CCutsceneRoam::Process();
+                CLaunchManager::ProcessDevTeleport();
 
                 CPlayerPed* localPlayer = FindPlayerPed(0);
 
