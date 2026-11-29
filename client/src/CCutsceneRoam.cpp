@@ -1,0 +1,209 @@
+#include "stdafx.h"
+#include "CCutsceneRoam.h"
+#include <CCutsceneMgr.h>
+#include <CCamera.h>
+#include <CGame.h>
+#include <CPedPlacement.h>
+#include <CSprite2d.h>
+#include <CStreaming.h>
+
+namespace
+{
+using Scene = Packets::World::SceneState;
+
+// host side
+uint8_t g_sentKind = Scene::NONE;
+uint8_t g_pendingKind = Scene::NONE;
+unsigned int g_pendingSince = 0;
+CVector g_sentPos;
+
+uint8_t CurrentHostKind()
+{
+    if (CCutsceneMgr::ms_running)
+        return Scene::CUTSCENE;
+    if (TheCamera.m_bWideScreenOn)
+        return Scene::SCRIPTED;
+    return Scene::NONE;
+}
+
+void SendState(uint8_t kind)
+{
+    Scene packet{};
+    packet.kind = kind;
+    // always the host (CJ) himself, never the cutscene's own origin: that can still be 0,0,0
+    // when the cutscene starts, which is how players end up under the map in other versions
+    CVector pos = FindPlayerCoors(0);
+    packet.x = pos.x, packet.y = pos.y, packet.z = pos.z;
+    packet.area = (uint8_t)CGame::currArea;
+    GetPacketFactory().Send(packet);
+    g_sentKind = kind;
+    g_sentPos = pos;
+}
+
+// a free spot a few metres from `target` where a ped can stand
+CVector FindSpotNear(const CVector& target)
+{
+    for (float dist = 2.0f; dist <= 8.0f; dist += 1.5f)
+    {
+        for (float angle = 0.0f; angle < 6.28f; angle += 0.6f)
+        {
+            CVector pos = target + CVector(cosf(angle) * dist, sinf(angle) * dist, 1.0f);
+            if (CPedPlacement::FindZCoorForPed(&pos) && fabsf(pos.z - target.z) < 4.0f &&
+                !CWorld::TestSphereAgainstWorld(pos, 0.35f, nullptr, true, true, true, true, true, false))
+            {
+                return pos;
+            }
+        }
+    }
+    return target + CVector(0.0f, 0.0f, 1.0f);
+}
+
+void MoveLocalPlayerNear(const CVector& target, uint8_t area, float onlyIfFurtherThan)
+{
+    CPlayerPed* player = FindPlayerPed(0);
+    if (!player)
+        return;
+
+    // never send anyone to the middle of nowhere: a position at the map origin means the host's
+    // own position wasn't valid yet
+    if (fabsf(target.x) < 5.0f && fabsf(target.y) < 5.0f)
+        return;
+
+    CVector current = player->m_pVehicle ? player->m_pVehicle->GetPosition() : player->GetPosition();
+    if (player->m_nAreaCode == area && (current - target).Magnitude() < onlyIfFurtherThan)
+        return;  // already close, don't yank them around
+
+    CGame::currArea = area;
+    player->m_nAreaCode = area;
+    CStreaming::LoadScene(&target);  // so they don't drop through unloaded ground
+
+    CVector spot = FindSpotNear(target);
+    if (player->m_pVehicle)
+    {
+        player->m_pVehicle->m_nAreaCode = area;
+        player->m_pVehicle->Teleport(spot, false);
+    }
+    else
+    {
+        player->Teleport(spot, false);
+    }
+
+    // the camera stays where it was otherwise and looks down at you from the sky
+    TheCamera.SetCameraDirectlyBehindForFollowPed_CamOnAString();
+    TheCamera.RestoreWithJumpCut();
+}
+
+std::string HostName()
+{
+    for (auto* p : CNetworkPlayerManager::m_pPlayers)
+        if (p->m_bIsHost)
+            return p->GetName();
+    return "The host";
+}
+}  // namespace
+
+bool CCutsceneRoam::ShouldSkipOpcode(uint16_t opcode)
+{
+    if (CLocalPlayer::m_bIsHost)
+        return false;
+
+    switch (opcode)
+    {
+        case 0x02E4:  // load_cutscene
+        case 0x02E7:  // start_cutscene
+        case 0x02EA:  // clear_cutscene
+        case 0x016A:  // do_fade
+        case 0x02A3:  // switch_widescreen
+        case 0x015F:  // set_fixed_camera_position
+        case 0x0160:  // point_camera_at_point
+        case 0x02EB:  // restore_camera_jumpcut
+        case 0x0373:  // set_camera_behind_player
+        case 0x0920:  // camera_set_vector_track
+        case 0x0925:  // camera_reset_new_scriptables
+        case 0x092F:  // camera_persist_track
+        case 0x0930:  // camera_persist_pos
+        case 0x0936:  // camera_set_vector_move
+        case 0x0A0B:  // load_scene_in_direction
+        case 0x03EF:  // make_player_safe_for_cutscene (takes away control)
+            return true;
+    }
+    return false;
+}
+
+void CCutsceneRoam::Process()
+{
+    if (!CNetwork::m_bAuthenticated)
+        return;
+
+    if (CLocalPlayer::m_bIsHost)
+    {
+        ms_nKind = Scene::NONE;
+
+        // only report a change once it has held for a moment: scripts flick widescreen on and off,
+        // and the end position should be where the script put the host afterwards
+        uint8_t kind = CurrentHostKind();
+        if (kind != g_pendingKind)
+        {
+            g_pendingKind = kind;
+            g_pendingSince = GetTickCount();
+        }
+        unsigned int holdMs = g_pendingKind == Scene::NONE ? 1200 : 300;
+        if (g_pendingKind != g_sentKind && GetTickCount() - g_pendingSince >= holdMs)
+            SendState(g_pendingKind);
+        else if (g_sentKind != Scene::NONE && (FindPlayerCoors(0) - g_sentPos).Magnitude() > 20.0f)
+            SendState(g_sentKind);  // the script moved the host mid-scene, bring the others along
+    }
+}
+
+void CCutsceneRoam::HandlePacket(Packets::World::SceneState* packet)
+{
+    if (CLocalPlayer::m_bIsHost)
+        return;
+
+    CVector pos(packet->x, packet->y, packet->z);
+    uint8_t previous = ms_nKind;
+    ms_nKind = packet->kind;
+
+    if (packet->kind == Scene::NONE)
+    {
+        // over: back next to the host, unless they're already around
+        if (previous != Scene::NONE)
+            MoveLocalPlayerNear(pos, packet->area, 25.0f);
+        CChat::AddMessage("{c7a6ff}[Cutscene] {d6dce8}The cutscene is over.");
+        return;
+    }
+
+    if (previous == Scene::NONE)
+        CChat::AddMessage("{c7a6ff}[Cutscene] {d6dce8}%s is watching a cutscene, you can move around meanwhile.",
+            HostName().c_str());
+
+    // put them next to the host
+    MoveLocalPlayerNear(pos, packet->area, 15.0f);
+}
+
+void CCutsceneRoam::Draw()
+{
+    if (CLocalPlayer::m_bIsHost || ms_nKind == Scene::NONE)
+        return;
+
+    float w = (float)RsGlobal.maximumWidth, h = (float)RsGlobal.maximumHeight;
+    float bar = h * 0.11f;
+    CSprite2d::DrawRect(CRect(0.0f, 0.0f, w, bar), CRGBA(0, 0, 0, 255));
+    CSprite2d::DrawRect(CRect(0.0f, h - bar, w, h), CRGBA(0, 0, 0, 255));
+
+    std::string text = HostName() + " is watching a cutscene";
+    CFont::SetOrientation(ALIGN_CENTER);
+    CFont::SetProportional(true);
+    CFont::SetBackground(false, false);
+    CFont::SetJustify(false);
+    CFont::SetCentreSize(w);
+    CFont::SetFontStyle(FONT_SUBTITLES);
+    CFont::SetEdge(1);
+    CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+    CFont::SetScale(CUtil::HUD_X(0.45f), CUtil::HUD_Y(0.9f));
+    CFont::SetColor(CRGBA(230, 230, 230, 255));
+    CFont::PrintString(w / 2.0f, h - bar + bar * 0.18f, text.c_str());
+    CFont::SetScale(CUtil::HUD_X(0.3f), CUtil::HUD_Y(0.6f));
+    CFont::SetColor(CRGBA(170, 170, 170, 255));
+    CFont::PrintString(w / 2.0f, h - bar + bar * 0.58f, "You can move around until it's over");
+}

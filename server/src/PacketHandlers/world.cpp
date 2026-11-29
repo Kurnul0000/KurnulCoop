@@ -66,3 +66,9 @@ PACKET_HANDLER(ePacketType::FIRE_UPDATE, Packets::World::FireUpdate* pFire, CNet
     pFire->senderPlayerid = pNetworkPlayer->m_playerId;
     GetPacketFactory().SendToAll(*pFire, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::SCENE_STATE, Packets::World::SceneState* pScene, CNetworkPlayer* pNetworkPlayer)
+{
+    if (pNetworkPlayer->m_bIsHost)  // only the host's story scenes count
+        GetPacketFactory().SendToAll(*pScene, pNetworkPlayer);
+}

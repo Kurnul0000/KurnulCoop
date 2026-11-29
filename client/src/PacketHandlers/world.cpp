@@ -1,3 +1,4 @@
+#include "CCutsceneRoam.h"
 #include "CFireSync.h"
 #include "CCheatSync.h"
 #include "CStuntJumpSync.h"
@@ -95,4 +96,9 @@ PACKET_HANDLER(ePacketType::CHEAT_USED, Packets::World::CheatUsed* pCheat)
 PACKET_HANDLER(ePacketType::FIRE_UPDATE, Packets::World::FireUpdate* pFire)
 {
     CFireSync::HandlePacket(pFire);
+}
+
+PACKET_HANDLER(ePacketType::SCENE_STATE, Packets::World::SceneState* pScene)
+{
+    CCutsceneRoam::HandlePacket(pScene);
 }

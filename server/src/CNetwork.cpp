@@ -255,6 +255,14 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
         GetPacketFactory().Send(oldPlayerConnected, pNewNetworkPlayer);
     }
 
+    // tell the newcomer who the host is (it was only announced when the host changed)
+    if (CNetworkPlayer* host = CNetworkPlayerManager::GetHost(); host && host != pNewNetworkPlayer)
+    {
+        Packets::System::PlayerAssignHost assignHost{};
+        assignHost.playerid = host->m_playerId;
+        GetPacketFactory().Send(assignHost, pNewNetworkPlayer);
+    }
+
     extern uint8_t g_nCrewWantedLevel;
     if (g_nCrewWantedLevel > 0)
     {

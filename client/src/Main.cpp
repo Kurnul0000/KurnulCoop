@@ -14,6 +14,7 @@
 #include "CWantedSync.h"
 #include "CStuntJumpSync.h"
 #include "CCheatSync.h"
+#include "CCutsceneRoam.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
 #include <CEntryExitTransitionSync.h>
@@ -128,6 +129,7 @@ public:
                 CWantedSync::Process();
                 CStuntJumpSync::Process();
                 CCheatSync::Process();
+                CCutsceneRoam::Process();
 
                 CPlayerPed* localPlayer = FindPlayerPed(0);
 
@@ -270,6 +272,7 @@ public:
 
             CNetworkCheckpoint::Process();
             CNetworkPlayerNameTag::Process();
+            CCutsceneRoam::Draw();
             CChat::Draw();
             CChat::DrawInput();
 

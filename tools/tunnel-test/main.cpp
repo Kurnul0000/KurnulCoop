@@ -75,7 +75,7 @@ int main(int argc, char** argv)
         int model = 0;
         bool done = false;
     } pickup, stunt, cheat, fire;
-    std::vector<Timed> tps;
+    std::vector<Timed> tps, scenes;
     uint32_t otherPlayer = 0;
     for (int i = 1; i + 1 < argc; i++)
     {
@@ -89,6 +89,9 @@ int main(int argc, char** argv)
             wantedAfterMs = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--tp-after") == 0 && i + 4 < argc)
             tps.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])});
+        if (strcmp(argv[i], "--scene-after") == 0 && i + 5 < argc)  // ms kind x y z
+            scenes.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4]), (float)atof(argv[i + 5]),
+                atoi(argv[i + 2])});
         if (strcmp(argv[i], "--fire-after") == 0 && i + 4 < argc)
             fire = {atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])};
         if (strcmp(argv[i], "--cheat-after") == 0 && i + 3 < argc)
@@ -215,6 +218,17 @@ int main(int argc, char** argv)
             SendEvent(peer, fu);
             printf("sent: fire at %.1f %.1f %.1f\n", fire.x, fire.y, fire.z);
             fire.done = true;
+        }
+        for (auto& sc : scenes)
+        {
+            if (!joined || sc.done || since < (DWORD)sc.atMs)
+                continue;
+            Packets::World::SceneState ss{};
+            ss.kind = (uint8_t)sc.model;
+            ss.x = sc.x, ss.y = sc.y, ss.z = sc.z;
+            SendEvent(peer, ss);
+            printf("sent: scene %s, host at %.1f %.1f %.1f\n", sc.model ? "started" : "ended", sc.x, sc.y, sc.z);
+            sc.done = true;
         }
         for (auto& tp : tps)
         {

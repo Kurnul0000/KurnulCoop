@@ -323,4 +323,34 @@ private:
         return true;
     }
 };
+// The host's cutscene / scripted camera scene started, moved or ended. Only the host watches it;
+// everyone else is put near it and keeps playing, with letterbox bars.
+class SceneState : public Packet
+{
+    DEFINE_PACKET_TYPE(SceneState, ePacketType::SCENE_STATE, ePacketChannel::EVENT);
+
+public:
+    enum : uint8_t
+    {
+        NONE = 0,      // ended
+        SCRIPTED = 1,  // scripted camera scene
+        CUTSCENE = 2   // real cutscene
+    };
+    // x/y/z is always the host's own position (CJ), area the host's interior
+    uint8_t kind = NONE;
+    float x = 0, y = 0, z = 0;
+    uint8_t area = 0;  // interior
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_int(stream, kind, 0, 2);
+        serialize_float(stream, x);
+        serialize_float(stream, y);
+        serialize_float(stream, z);
+        serialize_int(stream, area, 0, 255);
+        return true;
+    }
+};
 }  // namespace Packets::World

@@ -33,6 +33,7 @@
 
 #include "eScriptCommands.h"
 #include "stdafx.h"
+#include "CCutsceneRoam.h"
 #include "COpCodeSync.h"
 #include <Commands/CCustomCommandMgr.h>
 #include "CEntryExitMarkerSync.h"
@@ -667,6 +668,12 @@ void COpCodeSync::HandlePacket(const uint8_t* buffer, int bufferSize)
     current += sizeof(header);
 
     if (CLocalPlayer::m_bIsHost && !CTaskSequenceSync::IsOpCodeTaskSynced((eScriptCommands)header.opcode))
+    {
+        return;
+    }
+
+    // other players don't sit through the host's cutscenes, they keep playing (CCutsceneRoam)
+    if (CCutsceneRoam::ShouldSkipOpcode(header.opcode))
     {
         return;
     }
