@@ -34,7 +34,11 @@ void SendState(uint8_t kind)
     // when the cutscene starts, which is how players end up under the map in other versions
     CVector pos = FindPlayerCoors(0);
     packet.x = pos.x, packet.y = pos.y, packet.z = pos.z;
-    packet.area = (uint8_t)CGame::currArea;
+    // the host character's own interior: during a cutscene CGame::currArea is the cutscene's
+    // interior while CJ himself is still standing outside, and sending that would drop the others
+    // into an invisible "interior" version of the street
+    CPlayerPed* host = FindPlayerPed(0);
+    packet.area = (uint8_t)(host ? host->m_nAreaCode : CGame::currArea);
     GetPacketFactory().Send(packet);
     g_sentKind = kind;
     g_sentPos = pos;

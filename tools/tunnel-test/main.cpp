@@ -76,6 +76,9 @@ int main(int argc, char** argv)
         bool done = false;
     } pickup, stunt, cheat, fire;
     std::vector<Timed> tps, scenes;
+    bool sendOnFoot = false;
+    float footPos[3] = {};
+    DWORD lastFoot = 0;
     uint32_t otherPlayer = 0;
     for (int i = 1; i + 1 < argc; i++)
     {
@@ -89,6 +92,11 @@ int main(int argc, char** argv)
             wantedAfterMs = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--tp-after") == 0 && i + 4 < argc)
             tps.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 2]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4])});
+        if (strcmp(argv[i], "--onfoot") == 0 && i + 3 < argc)  // stand at x y z (sends movement updates)
+        {
+            sendOnFoot = true;
+            footPos[0] = (float)atof(argv[i + 1]), footPos[1] = (float)atof(argv[i + 2]), footPos[2] = (float)atof(argv[i + 3]);
+        }
         if (strcmp(argv[i], "--scene-after") == 0 && i + 5 < argc)  // ms kind x y z
             scenes.push_back({atoi(argv[i + 1]), (float)atof(argv[i + 3]), (float)atof(argv[i + 4]), (float)atof(argv[i + 5]),
                 atoi(argv[i + 2])});
@@ -178,6 +186,22 @@ int main(int argc, char** argv)
             wantedToSend = -1;
         }
         DWORD since = GetTickCount() - start;
+        if (joined && sendOnFoot && GetTickCount() - lastFoot >= 100)
+        {
+            lastFoot = GetTickCount();
+            Packets::Players::OnFootUpdate of{};
+            of.vecPos.x = footPos[0], of.vecPos.y = footPos[1], of.vecPos.z = footPos[2];
+            of.healthSnapshot.iHealth = 100;
+            uint8_t fb[256]{};
+            serialize::WriteStream fw(fb, sizeof(fb));
+            uint16_t ft = (uint16_t)static_cast<Packet&>(of).GetType();
+            uint32_t st = 0;
+            fw.SerializeBits(ft, 16);
+            fw.SerializeBits(st, 32);
+            static_cast<Packet&>(of).SerializeWrite(fw);
+            fw.Flush();
+            enet_peer_send(peer, (uint8_t)static_cast<Packet&>(of).GetChannel(), enet_packet_create(fb, fw.GetBytesProcessed(), 0));
+        }
         if (joined && pickup.atMs >= 0 && !pickup.done && since >= (DWORD)pickup.atMs)
         {
             Packets::World::PickupCollected pc{};
@@ -327,6 +351,32 @@ int main(int argc, char** argv)
             if (static_cast<Packet&>(cu).SerializeRead(rs))
                 printf("player %u used cheat #%u (%s)\n", (unsigned)cu.senderPlayerid.value.value(), cu.index,
                     cu.active ? "on" : "off/once");
+        }
+        else if (t == (uint32_t)ePacketType::SCENE_STATE)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::SceneState ss;
+            if (static_cast<Packet&>(ss).SerializeRead(rs))
+                printf("host scene %s, host at %.1f %.1f %.1f area %u\n",
+                    ss.kind == 2 ? "CUTSCENE started" : ss.kind == 1 ? "SCRIPTED scene started" : "ENDED", ss.x, ss.y, ss.z,
+                    ss.area);
+        }
+        else if (t == (uint32_t)ePacketType::OPCODE_SYNC)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Scripts::OpCodeSync os;
+            if (static_cast<Packet&>(os).SerializeRead(rs) && os.size >= 2)
+            {
+                uint16_t op = os.buffer[0] | os.buffer[1] << 8;
+                static const uint16_t scene[] = {0x02E4, 0x02E7, 0x02EA, 0x016A, 0x02A3, 0x015F, 0x0160, 0x02EB, 0x0373,
+                    0x0920, 0x0925, 0x092F, 0x0930, 0x0936, 0x0A0B, 0x03EF};
+                bool skipped = false;
+                for (uint16_t s : scene)
+                    skipped = skipped || s == op;
+                printf("host script command %04X%s\n", op, skipped ? "  (scene command, other players skip it)" : "");
+            }
         }
         else if (t == (uint32_t)ePacketType::FIRE_UPDATE)
         {
