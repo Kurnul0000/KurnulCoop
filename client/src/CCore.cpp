@@ -63,8 +63,17 @@ static void PinToOneCore()
     if (!GetProcessAffinityMask(GetCurrentProcess(), &processMask, &systemMask) || !processMask)
         return;
 
-    // prefer the second core if there is one, the first tends to be busiest
     DWORD_PTR chosen = 0;
+
+    // KURNULCOOP_CORE=n picks the core, e.g. to run two games side by side for testing
+    if (const char* core = getenv("KURNULCOOP_CORE"); core && *core)
+    {
+        int bit = atoi(core);
+        if (bit >= 0 && bit < (int)(sizeof(DWORD_PTR) * 8) && (processMask & ((DWORD_PTR)1 << bit)))
+            chosen = (DWORD_PTR)1 << bit;
+    }
+
+    // prefer the second core if there is one, the first tends to be busiest
     for (int bit = 1; bit < (int)(sizeof(DWORD_PTR) * 8) && !chosen; bit++)
         if (processMask & ((DWORD_PTR)1 << bit))
             chosen = (DWORD_PTR)1 << bit;
@@ -74,9 +83,23 @@ static void PinToOneCore()
     SetProcessAffinityMask(GetCurrentProcess(), chosen);
 }
 
+// KURNULCOOP_BACKGROUND=1: keep running when the window loses focus instead of minimizing and
+// pausing. Meant for testing two games on one PC; the window procedure (0x747EB0) otherwise
+// treats WM_ACTIVATE(inactive) as "minimize, mute, ForegroundApp = 0" and stops the game loop.
+static void KeepRunningInBackground()
+{
+    const char* background = getenv("KURNULCOOP_BACKGROUND");
+    if (!background || background[0] != '1')
+        return;
+
+    patch::SetUChar(0x747FA3, 0xEB);  // jne -> jmp: deactivating takes the "activated" path
+    patch::Nop(0x748054, 10);         // mov ForegroundApp, 0
+}
+
 void CCore::Init()
 {
     PinToOneCore();
+    KeepRunningInBackground();
 
     CCrashLog::ms_lpPreviousFilter = SetUnhandledExceptionFilter(CCrashLog::ExceptionHandler);
 

@@ -28,6 +28,14 @@ void CPacketBuffer::Receive(Packet* pPacket)
 
 void CPacketBuffer::Process()
 {
+    // Joining from the main menu means packets arrive while the game is still loading. Starting a
+    // game tears the entity pools down and builds them again, so a vehicle spawned from a packet in
+    // between lands in a pool that's half gone (crashed in CAutomobile's constructor with this=0xCA0).
+    // Keep everything buffered until the game is really running.
+    constexpr int GS_PLAYING_GAME = 9;
+    if (*reinterpret_cast<int*>(0xC8D4C0) != GS_PLAYING_GAME || !FindPlayerPed(0) || !CPools::ms_pVehiclePool)
+        return;
+
     uint32_t renderTime = GetRenderTime(g_serverTime);
 
     for (auto it = m_packets.begin(); it != m_packets.end();)
