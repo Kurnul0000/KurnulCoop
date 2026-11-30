@@ -210,7 +210,19 @@ PACKET_HANDLER(ePacketType::VEHICLE_ENTER, Packets::Vehicles::VehicleEnter* pVeh
 
     if (pVehicleEnter->bPassenger)
     {
-        pNetworkPlayer->EnterVehiclePassenger(pVehicle, pVehicleEnter->seatid);
+        if (pVehicleEnter->bForce)
+        {
+            // put straight into the seat (a mission or the "glue to the car" key did it on their game)
+            if (pPlayerPed->m_nPedFlags.bInVehicle && pPlayerPed->m_pVehicle)
+                pNetworkPlayer->RemoveFromVehicle(pPlayerPed->m_pVehicle);
+            pPlayerPed->m_nPedFlags.CantBeKnockedOffBike = 1;
+            Command<Commands::WARP_CHAR_INTO_CAR_AS_PASSENGER>(CPools::GetPedRef(pPlayerPed),
+                CPools::GetVehicleRef(pVehicle), (int)pVehicleEnter->seatid);
+        }
+        else
+        {
+            pNetworkPlayer->EnterVehiclePassenger(pVehicle, pVehicleEnter->seatid);
+        }
     }
     else
     {

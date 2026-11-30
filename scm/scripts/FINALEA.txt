@@ -110,6 +110,9 @@ Char.SetHeading($sweet, 68.365)
 Char.SetNeverTargeted($sweet, True)
 Char.SetOnlyDamagedByPlayer($sweet, True)
 Task.EnterCarAsPassenger($sweet, $sweet_car, 0, 5000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @FINALEA_COOP_RIDE
 Char.SetCantBeDraggedOut($sweet, True)
 Char.SetStayInCarWhenJacked($sweet, True)
 Char.SetDecisionMaker($sweet, 47@)
@@ -1460,6 +1463,9 @@ Char.SetHealth(64@, 200)
 Char.SetMaxHealth(64@, 200)
 Char.SetAccuracy(64@, 80)
 65@ = Char.CreateAsPassenger(PedType.Mission2, 285, 57@, 0)
+set_lvar_int_to_lvar_int 980@ = 57@
+981@ = 2
+gosub @FINALEA_COOP_RIDE
 Char.SetDecisionMaker(65@, 47@)
 Char.SetHealth(65@, 200)
 Char.SetMaxHealth(65@, 200)
@@ -4899,6 +4905,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(204@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:FINALEA_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

@@ -263,6 +263,9 @@ Camera.RestoreJumpcut
 Text.PrintNow('SWE2_A', 10000, 1)
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.EnterCarAsPassenger($big_smoke, $big_smoke_car, 0, 5000)
+set_lvar_int_to_var_int 980@ = $big_smoke_car
+981@ = 2
+gosub @SWEET2_COOP_RIDE
 Char.SetCantBeDraggedOut($big_smoke, True)
 Char.SetStayInCarWhenJacked($big_smoke, True)
 44@ = Blip.AddForCar($big_smoke_car)
@@ -3470,6 +3473,9 @@ if
 goto_if_false @SWEET2_16512
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.EnterCarAsPassenger($big_smoke, $big_smoke_car, 0, 50000)
+set_lvar_int_to_var_int 980@ = $big_smoke_car
+981@ = 2
+gosub @SWEET2_COOP_RIDE
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.EnterCarAsDriver($scplayer, $big_smoke_car, 50000)
 
@@ -3685,6 +3691,9 @@ if
   not Char.IsInAnyCar($big_smoke)
 goto_if_false @SWEET2_17270
 Char.WarpIntoCarAsPassenger($big_smoke, $big_smoke_car, 0)
+set_lvar_int_to_var_int 980@ = $big_smoke_car
+981@ = 2
+gosub @SWEET2_COOP_RIDE
 
 :SWEET2_17270
 wait 100
@@ -4930,6 +4939,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.RemoveCheckpointForNetworkPlayer($NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:SWEET2_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

@@ -11,4 +11,7 @@ class CMissionCoop
 {
 public:
     static void InstallHooks();
+    static void Process();  // every frame
+    // the host's mission wants this player in a seat of a car (-1 driver, 7 rearmost free)
+    static void RequestSeat(vehicleid_t vehicleid, int seat);
 };

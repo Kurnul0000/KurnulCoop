@@ -227,6 +227,9 @@ Char.SetHeading($sweet, 62.083)
 Char.SetNeverTargeted($sweet, True)
 Char.SetOnlyDamagedByPlayer($sweet, True)
 Task.EnterCarAsPassenger($sweet, $sweet_car, 1, 5000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 Char.SetCantBeDraggedOut($sweet, True)
 Char.SetStayInCarWhenJacked($sweet, True)
 Char.SetDecisionMaker($sweet, 55@)
@@ -238,6 +241,9 @@ Char.SetHeading($big_smoke, 356.374)
 Char.SetNeverTargeted($big_smoke, True)
 Char.SetOnlyDamagedByPlayer($big_smoke, True)
 Task.EnterCarAsPassenger($big_smoke, $sweet_car, 0, 5000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 Char.SetCantBeDraggedOut($big_smoke, True)
 Char.SetStayInCarWhenJacked($big_smoke, True)
 Char.SetDecisionMaker($big_smoke, 55@)
@@ -249,6 +255,9 @@ Char.SetHeading($ryder, 171.457)
 Char.SetNeverTargeted($ryder, True)
 Char.SetOnlyDamagedByPlayer($ryder, True)
 Task.EnterCarAsPassenger($ryder, $sweet_car, 2, 5000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 Char.SetCantBeDraggedOut($ryder, True)
 Char.SetStayInCarWhenJacked($ryder, True)
 Char.SetDecisionMaker($ryder, 55@)
@@ -5238,6 +5247,9 @@ Car.SetHeading($sweet_car, 90.386)
 $big_smoke = Char.CreateInsideCar(PedType.Special, 291, $sweet_car)
 Char.SetDecisionMaker($big_smoke, 55@)
 $ryder = Char.CreateAsPassenger(PedType.Special, 292, $sweet_car, 0)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 Char.SetDecisionMaker($ryder, 55@)
 Car.ChangeColor($sweet_car, 59, 34)
 Car.SetProofs($sweet_car, False, True, True, True, True)
@@ -5502,6 +5514,9 @@ if
 goto_if_false @DRUGS4_38146
 Char.SetCoordinates($sweet, 2176.78, -1196.64, 23.18)
 Task.EnterCarAsPassenger($sweet, $sweet_car, 1, 6000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 Char.StopFacialTalk($big_smoke)
 Car.PopPanel($sweet_car, 4, False)
 Camera.SetFixedPosition(2178.881, -1194.196, 24.3172, 0.0, 0.0, 0.0)
@@ -5595,6 +5610,9 @@ if
   TIMERA > 5000
 goto_if_false @DRUGS4_38687
 Char.WarpIntoCarAsPassenger($sweet, $sweet_car, 1)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 
 :DRUGS4_38687
 if 
@@ -6874,6 +6892,9 @@ Char.SetCoordinates($scplayer, 2585.74, -1264.16, 46.2)
 $big_smoke = Char.CreateInsideCar(PedType.Special, 291, $sweet_car)
 Char.SetDecisionMaker($big_smoke, 55@)
 $ryder = Char.CreateAsPassenger(PedType.Special, 292, $sweet_car, 0)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @DRUGS4_COOP_RIDE
 Char.SetDecisionMaker($ryder, 55@)
 
 :DRUGS4_46250
@@ -10073,6 +10094,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(334@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:DRUGS4_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

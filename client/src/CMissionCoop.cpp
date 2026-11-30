@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "CMissionCoop.h"
+#include <CCutsceneMgr.h>
+#include <CPad.h>
 
 namespace
 {
@@ -89,4 +91,185 @@ void CMissionCoop::InstallHooks()
     patch::SetPointer(reinterpret_cast<uintptr_t>(&table[13]), reinterpret_cast<void*>(&Commands1300));
     patch::RedirectCall(0x48D07E, DamagedBy_UpdateCompareFlag);
     patch::RedirectCall(0x472F98, CountGroupMembers_Hook);
+}
+
+// ---- the host's mission putting this player into a car seat (Coop.WarpNetworkPlayerIntoCar) ----
+static bool g_bSeatPending = false;
+static vehicleid_t g_seatVehicle{};
+static int g_seatWanted = 0;
+static DWORD g_seatSince = 0;
+
+void CMissionCoop::RequestSeat(vehicleid_t vehicleid, int seat)
+{
+    // done in Process: a cutscene ending puts the player back where they were before it,
+    // which would take them straight out of the car again
+    g_bSeatPending = true;
+    g_seatVehicle = vehicleid;
+    g_seatWanted = seat;
+    g_seatSince = GetTickCount();
+}
+
+static bool TakeSeat()
+{
+    // the host's mission puts this player into a car seat
+    CPlayerPed* me = FindPlayerPed(0);
+    CNetworkVehicle* networkVehicle = CNetworkVehicleManager::GetVehicle(g_seatVehicle);
+    if (!me || !networkVehicle || !networkVehicle->m_pVehicle)
+    {
+        logger::info("mission wanted us in a car that isn't here (yet)");
+        return false;
+    }
+    CVehicle* vehicle = networkVehicle->m_pVehicle;
+    if (me->m_nPedFlags.bInVehicle && me->m_pVehicle == vehicle)
+        return true;  // already in it
+    int pedRef = CPools::GetPedRef(me), carRef = CPools::GetVehicleRef(vehicle);
+    if (me->m_nPedFlags.bInVehicle && me->m_pVehicle)
+        Command<Commands::WARP_CHAR_FROM_CAR_TO_COORD>(pedRef, me->GetPosition().x, me->GetPosition().y, me->GetPosition().z);
+    int seat = g_seatWanted;
+    if (seat < 0)
+    {
+        Command<Commands::WARP_CHAR_INTO_CAR>(pedRef, carRef);
+        logger::info("put in the driver's seat");
+        Packets::Vehicles::VehicleEnter packet{};
+        packet.vehicleid = g_seatVehicle;
+        packet.seatid = 0;
+        packet.bForce = true;
+        packet.bPassenger = false;
+        GetPacketFactory().Send(packet);
+        return true;
+    }
+    if (seat < 7 && (seat >= vehicle->m_nMaxPassengers || vehicle->m_apPassengers[seat]))
+    {
+        // the seat the mission picked isn't there or is taken: stay out rather than take a
+        // partner's seat (they'd pull us out again)
+        logger::info("seat %d isn't free, we stay out", seat);
+        return false;
+    }
+    if (seat == 7)
+    {
+        // the rearmost free one, so the story partners keep the front
+        seat = -1;
+        for (int s = std::min<int>(vehicle->m_nMaxPassengers, 8) - 1; s >= 0; s--)
+        {
+            if (!vehicle->m_apPassengers[s])
+            {
+                seat = s;
+                break;
+            }
+        }
+    }
+    if (seat < 0)
+    {
+        logger::info("the car is full, we stay out");
+        CChat::AddMessage("{c7a6ff}[Car] {d6dce8}There's no free seat.");
+        return false;
+    }
+    Command<Commands::WARP_CHAR_INTO_CAR_AS_PASSENGER>(pedRef, carRef, seat);
+    logger::info("put in passenger seat %d", seat);
+    // the others' games put us in the same seat
+    Packets::Vehicles::VehicleEnter packet{};
+    packet.vehicleid = g_seatVehicle;
+    packet.seatid = (uint8_t)seat;
+    packet.bForce = true;
+    packet.bPassenger = true;
+    GetPacketFactory().Send(packet);
+    return true;
+}
+
+// Ctrl+Z: into the host's car, and stay there (put back if knocked off or pulled out) until
+// you leave it yourself with F / the exit button. Aiming and shooting from the seat work as usual.
+static bool g_bGlued = false;
+static vehicleid_t g_gluedVehicle{};
+
+static CNetworkPlayer* HostPlayer()
+{
+    for (auto* p : CNetworkPlayerManager::m_pPlayers)
+        if (p->m_bIsHost)
+            return p;
+    return nullptr;
+}
+
+static void ProcessGlue()
+{
+    if (CLocalPlayer::m_bIsHost || !CNetwork::m_bAuthenticated)
+    {
+        g_bGlued = false;
+        return;
+    }
+    CPlayerPed* me = FindPlayerPed(0);
+    if (!me)
+        return;
+    bool focused = GetForegroundWindow() == RsGlobal.ps->window && !CChat::m_bInputActive;
+
+    static bool s_keyWasDown = false;
+    bool keyDown = focused && (GetAsyncKeyState(VK_CONTROL) & 0x8000) && (GetAsyncKeyState('Z') & 0x8000);
+    if (keyDown && !s_keyWasDown)
+    {
+        CNetworkPlayer* host = HostPlayer();
+        CNetworkVehicle* car = nullptr;
+        if (host && host->m_pPed && host->m_pPed->m_nPedFlags.bInVehicle && host->m_pPed->m_pVehicle)
+            car = CNetworkVehicleManager::GetVehicle(host->m_pPed->m_pVehicle);
+        if (!car)
+        {
+            CChat::AddMessage("{c7a6ff}[Car] {d6dce8}The host isn't in a car.");
+        }
+        else
+        {
+            g_bGlued = true;
+            g_gluedVehicle = car->m_vehicleId;
+            g_seatVehicle = car->m_vehicleId;
+            g_seatWanted = car->m_pVehicle->m_pDriver ? 7 : -1;
+            if (TakeSeat())
+                CChat::AddMessage("{c7a6ff}[Car] {d6dce8}You're riding with the host. F to get out.");
+            else
+                g_bGlued = false;
+        }
+    }
+    s_keyWasDown = keyDown;
+
+    if (!g_bGlued)
+        return;
+    CNetworkVehicle* car = CNetworkVehicleManager::GetVehicle(g_gluedVehicle);
+    if (!car || !car->m_pVehicle)
+    {
+        g_bGlued = false;  // the car is gone
+        return;
+    }
+    bool inIt = me->m_nPedFlags.bInVehicle && me->m_pVehicle == car->m_pVehicle;
+    bool leaving = inIt && focused && ((GetAsyncKeyState('F') & 0x8000) || CPad::GetPad(0)->ExitVehicleJustDown());
+    if (leaving)
+    {
+        g_bGlued = false;  // leaving on purpose
+        return;
+    }
+    static DWORD s_lastTry = 0;
+    if (!inIt && GetTickCount() - s_lastTry > 1000 && !CCutsceneMgr::ms_running)
+    {
+        s_lastTry = GetTickCount();
+        g_seatVehicle = g_gluedVehicle;
+        g_seatWanted = car->m_pVehicle->m_pDriver ? 7 : -1;
+        if (!TakeSeat())  // knocked off or pulled out: back in, unless a partner took the seat
+            g_bGlued = false;
+    }
+}
+
+void CMissionCoop::Process()
+{
+    ProcessGlue();
+    if (!g_bSeatPending)
+        return;
+    static DWORD s_cutsceneOver = 0;
+    if (CCutsceneMgr::ms_running || CCutsceneMgr::ms_cutsceneLoadStatus != 0)
+    {
+        s_cutsceneOver = 0;
+        return;
+    }
+    if (!s_cutsceneOver)
+        s_cutsceneOver = GetTickCount();
+    if (GetTickCount() - s_cutsceneOver < 1000)
+        return;  // let the game finish putting things back after a cutscene
+    g_bSeatPending = false;
+    if (GetTickCount() - g_seatSince > 60000)
+        return;  // too old
+    TakeSeat();
 }

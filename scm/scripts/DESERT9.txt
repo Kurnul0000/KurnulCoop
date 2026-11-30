@@ -206,7 +206,13 @@ Car.SetHeading(38@, 270.0)
 41@ = Char.CreateInsideCar(PedType.Mission1, 165, 37@)
 42@ = Char.CreateInsideCar(PedType.Mission1, 165, 38@)
 43@ = Char.CreateAsPassenger(PedType.Mission1, 165, 36@, 0)
+set_lvar_int_to_lvar_int 980@ = 36@
+981@ = 2
+gosub @DESERT9_COOP_RIDE
 44@ = Char.CreateAsPassenger(PedType.Mission1, 166, 37@, 0)
+set_lvar_int_to_lvar_int 980@ = 37@
+981@ = 2
+gosub @DESERT9_COOP_RIDE
 45@ = Char.Create(24, 165, -28.1475, 2492.807, 15.2513)
 46@ = Char.Create(24, 166, -28.1475, 2493.807, 15.2513)
 47@ = Char.Create(24, 166, -28.1475, 2494.807, 15.2513)
@@ -682,7 +688,13 @@ Car.ChangeColor(38@, 0, 0)
 41@ = Char.Create(24, 165, 369.7111, 2505.838, 15.4921)
 42@ = Char.Create(24, 165, 363.5374, 2497.674, 15.4921)
 43@ = Char.CreateAsPassenger(PedType.Mission1, 165, 36@, 0)
+set_lvar_int_to_lvar_int 980@ = 36@
+981@ = 2
+gosub @DESERT9_COOP_RIDE
 44@ = Char.CreateAsPassenger(PedType.Mission1, 166, 37@, 0)
+set_lvar_int_to_lvar_int 980@ = 37@
+981@ = 2
+gosub @DESERT9_COOP_RIDE
 45@ = Char.Create(24, 165, 363.6662, 2500.094, 15.4921)
 if 
   not Car.IsDead(34@)
@@ -3579,6 +3591,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(686@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:DESERT9_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

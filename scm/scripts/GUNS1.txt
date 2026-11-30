@@ -602,6 +602,9 @@ if
   not Char.IsInCar(98@, 102@)
 goto_if_false @GUNS1_4663
 Char.WarpIntoCarAsPassenger(98@, 102@, 0)
+set_lvar_int_to_lvar_int 980@ = 102@
+981@ = 2
+gosub @GUNS1_COOP_RIDE
 
 :GUNS1_4663
 if 
@@ -1015,6 +1018,9 @@ if
   58@ == 0
 goto_if_false @GUNS1_6677
 Task.EnterCarAsPassenger(98@, 102@, 0, -2)
+set_lvar_int_to_lvar_int 980@ = 102@
+981@ = 2
+gosub @GUNS1_COOP_RIDE
 58@ = 1
 goto @GUNS1_6720
 
@@ -4347,6 +4353,9 @@ if
   not Char.IsInCar(98@, 102@)
 goto_if_false @GUNS1_25404
 Char.WarpIntoCarAsPassenger(98@, 102@, 0)
+set_lvar_int_to_lvar_int 980@ = 102@
+981@ = 2
+gosub @GUNS1_COOP_RIDE
 
 :GUNS1_25404
 Camera.RestoreJumpcut
@@ -5244,6 +5253,9 @@ if
   not Char.IsInCar(98@, 102@)
 goto_if_false @GUNS1_30556
 Char.WarpIntoCarAsPassenger(98@, 102@, 0)
+set_lvar_int_to_lvar_int 980@ = 102@
+981@ = 2
+gosub @GUNS1_COOP_RIDE
 
 :GUNS1_30556
 if 
@@ -5409,6 +5421,9 @@ if
   not Char.IsInCar(98@, 102@)
 goto_if_false @GUNS1_31394
 Char.WarpIntoCarAsPassenger(98@, 102@, 0)
+set_lvar_int_to_lvar_int 980@ = 102@
+981@ = 2
+gosub @GUNS1_COOP_RIDE
 
 :GUNS1_31394
 if 
@@ -6245,6 +6260,9 @@ if
   58@ == 0
 goto_if_false @GUNS1_35648
 Task.EnterCarAsPassenger(98@, 102@, 0, -2)
+set_lvar_int_to_lvar_int 980@ = 102@
+981@ = 2
+gosub @GUNS1_COOP_RIDE
 58@ = 1
 goto @GUNS1_35691
 
@@ -7262,6 +7280,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(282@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:GUNS1_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

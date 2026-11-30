@@ -429,6 +429,9 @@ Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.GoStraightToCoord($scplayer, 2510.271, -1669.803, 12.4092, MoveState.Walk, 10000)
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.EnterCarAsPassenger($sweet, $sweet_car, 0, 20000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @SWEET1_COOP_RIDE
 
 :SWEET1_2697
 $sweet1_cutscene_flag = 1
@@ -467,6 +470,9 @@ Char.ClearLookAt($sweet)
 Char.ClearTasksImmediately($sweet)
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.EnterCarAsPassenger($sweet, $sweet_car, 0, 20000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @SWEET1_COOP_RIDE
 
 :SWEET1_2933
 if 
@@ -1185,6 +1191,9 @@ if
   not Car.IsDead($sweet_car)
 goto_if_false @SWEET1_6219
 Task.EnterCarAsPassenger($sweet, $sweet_car, 0, 15000)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @SWEET1_COOP_RIDE
 
 :SWEET1_6219
 Blip.Remove(56@)
@@ -2476,6 +2485,9 @@ if
 goto_if_false @SWEET1_12341
 Char.ClearTasksImmediately($sweet)
 Char.WarpIntoCarAsPassenger($sweet, $sweet_car, 0)
+set_lvar_int_to_var_int 980@ = $sweet_car
+981@ = 2
+gosub @SWEET1_COOP_RIDE
 
 :SWEET1_12341
 Camera.ResetNewScriptables
@@ -3316,3 +3328,22 @@ Char.StopFacialTalk($sweet)
 :SWEET1_16141
 return 
 
+:SWEET1_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
+    end
+end
+return

@@ -218,6 +218,9 @@ Car.SetCruiseSpeed(108@, 5.0)
 Blip.ChangeDisplay(99@, BlipDisplay.Neither)
 Car.SetStraightLineDistance(108@, 250)
 $ryder = Char.CreateAsPassenger(PedType.Mission1, 290, 108@, 0)
+set_lvar_int_to_lvar_int 980@ = 108@
+981@ = 2
+gosub @RYDER3_COOP_RIDE
 Char.SetGetOutUpsideDownCar($ryder, False)
 Streaming.UnloadSpecialCharacter(1)
 Char.SetHeading($ryder, 121.9883)
@@ -2134,6 +2137,9 @@ goto_if_false @RYDER3_14356
 Camera.PointAtCar(108@, CameraMode.Fixed, SwitchType.JumpCut)
 Char.Delete(162@)
 162@ = Char.CreateAsPassenger(PedType.Mission1, 105, 108@, 0)
+set_lvar_int_to_lvar_int 980@ = 108@
+981@ = 2
+gosub @RYDER3_COOP_RIDE
 Char.SetHealth(162@, 800)
 Char.SetMaxHealth(162@, 800)
 Char.SetSuffersCriticalHits(162@, False)
@@ -3211,6 +3217,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(186@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:RYDER3_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

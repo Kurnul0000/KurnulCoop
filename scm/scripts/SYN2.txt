@@ -562,6 +562,9 @@ Car.SetHealth(59@, 3000)
 Car.ChangeColor(59@, 123, 5)
 Car.SetHydraulics(59@, False)
 67@ = Char.CreateAsPassenger(PedType.Prostitute, 64, 59@, 0)
+set_lvar_int_to_lvar_int 980@ = 59@
+981@ = 2
+gosub @SYN2_COOP_RIDE
 Char.SetGetOutUpsideDownCar(67@, False)
 Char.SetCantBeDraggedOut(67@, True)
 Char.SetSuffersCriticalHits(67@, False)
@@ -4813,6 +4816,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(288@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:SYN2_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

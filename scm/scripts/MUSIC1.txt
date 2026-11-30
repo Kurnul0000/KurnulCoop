@@ -760,6 +760,9 @@ Text.ClearHelp
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Char.FreezePosition(55@, False)
 Task.EnterCarAsPassenger(55@, 47@, 0, -1)
+set_lvar_int_to_lvar_int 980@ = 47@
+981@ = 2
+gosub @MUSIC1_COOP_RIDE
 272@ = Blip.AddForCar(47@)
 Blip.SetAsFriendly(272@, True)
 200@ = 0
@@ -2579,6 +2582,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(332@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:MUSIC1_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

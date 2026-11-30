@@ -414,6 +414,9 @@ Char.WarpIntoCar($scplayer, 34@)
 137@ = 1
 Car.FreezePosition(34@, False)
 100@ = Char.CreateAsPassenger(PedType.Mission1, 290, 34@, 0)
+set_lvar_int_to_lvar_int 980@ = 34@
+981@ = 2
+gosub @SYN3_COOP_RIDE
 Char.SetHealth(100@, 500)
 Char.SetMaxHealth(100@, 500)
 Char.SetNeverTargeted(100@, True)
@@ -422,6 +425,9 @@ Char.SetCantBeDraggedOut(100@, True)
 Char.SetStayInCarWhenJacked(100@, True)
 Char.SetGetOutUpsideDownCar(100@, False)
 101@ = Char.CreateAsPassenger(PedType.Mission1, 291, 34@, 1)
+set_lvar_int_to_lvar_int 980@ = 34@
+981@ = 2
+gosub @SYN3_COOP_RIDE
 Char.SetHealth(101@, 500)
 Char.SetMaxHealth(101@, 500)
 Char.SetNeverTargeted(101@, True)
@@ -3527,6 +3533,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(274@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:SYN3_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

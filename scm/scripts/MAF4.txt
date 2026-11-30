@@ -268,6 +268,9 @@ Car.SetHeading(107@, 306.3276)
 Car.ChangeColor(107@, 1, 1)
 Car.GivePaintjob(107@, 0)
 106@ = Char.CreateAsPassenger(PedType.Special, 290, 107@, 0)
+set_lvar_int_to_lvar_int 980@ = 107@
+981@ = 2
+gosub @MAF4_COOP_RIDE
 Char.SetDecisionMaker(106@, 159@)
 Char.WarpIntoCar($scplayer, 107@)
 Camera.SetFixedPosition(49.8744, 1900.289, 17.7833, 0.0, 0.0, 0.0)
@@ -3740,6 +3743,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(232@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:MAF4_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

@@ -277,6 +277,9 @@ Char.ClearTasksImmediately($scplayer)
 Char.WarpIntoCar($scplayer, $r1_sweets_car)
 Char.ClearTasksImmediately($sweet)
 Char.WarpIntoCarAsPassenger($sweet, $r1_sweets_car, 0)
+set_lvar_int_to_var_int 980@ = $r1_sweets_car
+981@ = 2
+gosub @RIOT1_COOP_RIDE
 
 :RIOT1_1580
 39@ = 1
@@ -1035,6 +1038,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(98@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:RIOT1_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

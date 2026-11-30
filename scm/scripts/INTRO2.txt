@@ -251,6 +251,9 @@ Char.SetMaxHealth($ryder, 500)
 Char.SetSuffersCriticalHits($ryder, False)
 Char.SetNextDesiredMoveState(MoveState.Walk)
 Task.EnterCarAsPassenger($ryder, $ryder_car, 0, 20000)
+set_lvar_int_to_var_int 980@ = $ryder_car
+981@ = 2
+gosub @INTRO2_COOP_RIDE
 Char.SetCantBeDraggedOut($ryder, True)
 Char.SetStayInCarWhenJacked($ryder, True)
 Char.SetGetOutUpsideDownCar($ryder, False)
@@ -1428,6 +1431,9 @@ if or
   not Char.IsHealthGreater($ryder, 499)
 goto_if_false @INTRO2_7209
 Task.EnterCarAsPassenger($ryder, $ryder_car, 0, 20000)
+set_lvar_int_to_var_int 980@ = $ryder_car
+981@ = 2
+gosub @INTRO2_COOP_RIDE
 68@ = 1
 
 :INTRO2_7209
@@ -2132,6 +2138,9 @@ Char.SetAreaVisible($ryder, 0)
 Car.LockDoors($ryder_car, CarLock.Unlocked)
 Char.SetNextDesiredMoveState(MoveState.Run)
 Task.EnterCarAsPassenger($ryder, $ryder_car, 0, 40000)
+set_lvar_int_to_var_int 980@ = $ryder_car
+981@ = 2
+gosub @INTRO2_COOP_RIDE
 
 :INTRO2_11322
 Weather.Release
@@ -2414,6 +2423,9 @@ if
   is_int_lvar_equal_to_constant 65@ == 7
 goto_if_false @INTRO2_12698
 Task.EnterCarAsPassenger($ryder, $ryder_car, 0, 20000)
+set_lvar_int_to_var_int 980@ = $ryder_car
+981@ = 2
+gosub @INTRO2_COOP_RIDE
 
 :INTRO2_12698
 $blob_flag = 0
@@ -3090,3 +3102,22 @@ Char.StopFacialTalk($ryder)
 :INTRO2_16758
 return 
 
+:INTRO2_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
+    end
+end
+return

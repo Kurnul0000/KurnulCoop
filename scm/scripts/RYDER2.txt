@@ -525,6 +525,9 @@ Car.SetCanBurstTires(95@, False)
 Car.DoesProvideCover(95@, False)
 CarGenerator.SuppressCarModel(414)
 $ryder = Char.CreateAsPassenger(PedType.Mission2, 290, 95@, 0)
+set_lvar_int_to_lvar_int 980@ = 95@
+981@ = 2
+gosub @RYDER2_COOP_RIDE
 Char.SetGetOutUpsideDownCar($ryder, False)
 Char.GiveWeapon($ryder, WeaponType.Pistol, 99999)
 Char.SetAccuracy($ryder, 70)
@@ -3005,6 +3008,9 @@ Car.SetTraction(96@, 2.0)
 Car.SetHeavy(96@, True)
 Car.SetHealth(96@, 1300)
 117@ = Char.CreateAsPassenger(PedType.Mission1, 287, 96@, 0)
+set_lvar_int_to_lvar_int 980@ = 96@
+981@ = 2
+gosub @RYDER2_COOP_RIDE
 Char.SetRelationship(117@, RelationshipType.Hate, PedType.Player1)
 Char.SetDecisionMaker(117@, 237@)
 Char.GiveWeapon(117@, WeaponType.Pistol, 999999)
@@ -3022,6 +3028,9 @@ Car.SetTraction(97@, 2.0)
 Car.SetHeavy(97@, True)
 Car.SetHealth(97@, 1300)
 118@ = Char.CreateAsPassenger(PedType.Mission1, 287, 97@, 0)
+set_lvar_int_to_lvar_int 980@ = 97@
+981@ = 2
+gosub @RYDER2_COOP_RIDE
 Char.SetRelationship(118@, RelationshipType.Hate, PedType.Player1)
 Char.SetDecisionMaker(118@, 237@)
 Char.GiveWeapon(118@, WeaponType.Pistol, 999999)
@@ -6528,6 +6537,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(480@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:RYDER2_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return

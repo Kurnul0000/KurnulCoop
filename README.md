@@ -132,8 +132,12 @@ pick one.
       whoever does them ([what each mission asks and what the others can do](docs/MISSIONS.md))
 - [x] Your progress (position, health, armour, money, weapons, skills) is saved on the host's
       server under your player code and comes back when you rejoin
-- [ ] Story partners: where a mission's NPC partner has a job (driving, shooting), the second
-      player can take it
+- [x] Riding along: Ctrl+Z puts you in the host's car (and keeps you there if you're knocked
+      off), F gets you out; you can aim and shoot from the seat
+- [ ] Story partners: in 26 missions the others ride along with the partners in a seat none of
+      them wants (Running Dog: back seat; Wrong Side of the Tracks: a bike of their own); where the
+      partners fill the car (Drive-Thru, Drive-By, OG Loc, Wear Flowers...) a player can't take a
+      partner's place yet
 
 ### Syncing
 

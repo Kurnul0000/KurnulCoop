@@ -1,6 +1,7 @@
 #include "network/packets/scripts.h"
 #include "network/packet_types.h"
 #include "stdafx.h"
+#include "CMissionCoop.h"
 #include <CNetworkCheckpoint.h>
 #include <CEntryExitMarkerSync.h>
 #include <COpCodeSync.h>
@@ -171,34 +172,5 @@ PACKET_HANDLER(ePacketType::PLAYER_BUSTED, Packets::Scripts::PlayerBusted* pPlay
 
 PACKET_HANDLER(ePacketType::WARP_PLAYER_INTO_CAR, Packets::Scripts::WarpPlayerIntoCar* pWarp)
 {
-    // the host's mission puts this player into a car seat
-    CPlayerPed* me = FindPlayerPed(0);
-    CNetworkVehicle* networkVehicle = CNetworkVehicleManager::GetVehicle(pWarp->vehicleid);
-    if (!me || !networkVehicle || !networkVehicle->m_pVehicle)
-    {
-        logger::info("mission wanted us in a car that isn't here (yet)");
-        return;
-    }
-    CVehicle* vehicle = networkVehicle->m_pVehicle;
-    if (me->m_nPedFlags.bInVehicle && me->m_pVehicle == vehicle)
-        return;  // already in it
-    int pedRef = CPools::GetPedRef(me), carRef = CPools::GetVehicleRef(vehicle);
-    if (me->m_nPedFlags.bInVehicle && me->m_pVehicle)
-        Command<Commands::WARP_CHAR_FROM_CAR_TO_COORD>(pedRef, me->GetPosition().x, me->GetPosition().y, me->GetPosition().z);
-    if (pWarp->seat < 0)
-        Command<Commands::WARP_CHAR_INTO_CAR>(pedRef, carRef);
-    else if (pWarp->seat < vehicle->m_nMaxPassengers && !vehicle->m_apPassengers[pWarp->seat])
-        Command<Commands::WARP_CHAR_INTO_CAR_AS_PASSENGER>(pedRef, carRef, (int)pWarp->seat);
-    else
-    {
-        // that seat is taken here: any free one
-        for (int seat = 0; seat < vehicle->m_nMaxPassengers && seat < 8; seat++)
-        {
-            if (!vehicle->m_apPassengers[seat])
-            {
-                Command<Commands::WARP_CHAR_INTO_CAR_AS_PASSENGER>(pedRef, carRef, seat);
-                break;
-            }
-        }
-    }
+    CMissionCoop::RequestSeat(pWarp->vehicleid, pWarp->seat);
 }

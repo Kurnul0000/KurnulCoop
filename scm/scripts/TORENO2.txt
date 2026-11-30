@@ -936,6 +936,9 @@ if
 goto_if_false @TORENO2_6540
 Char.WarpFromCarToCoord(35@, 0.0, 0.0, 0.0)
 Char.WarpIntoCarAsPassenger(35@, 34@, -1)
+set_lvar_int_to_lvar_int 980@ = 34@
+981@ = 2
+gosub @TORENO2_COOP_RIDE
 Task.PlayAnim(35@, "STRUGGLE_DRIVER", "BIKELEAP", 1000.0, True, False, False, True, -1)
 
 :TORENO2_6540
@@ -976,6 +979,9 @@ Car.SetOnlyDamagedByPlayer(34@, False)
 Task.Dead(35@)
 Char.DetachFromCar($cesar)
 Char.WarpIntoCarAsPassenger($cesar, 34@, -1)
+set_lvar_int_to_lvar_int 980@ = 34@
+981@ = 2
+gosub @TORENO2_COOP_RIDE
 45@ = 1
 Car.LockDoors(34@, CarLock.Unlocked)
 Streaming.MarkModelAsNoLongerNeeded(461)
@@ -2744,6 +2750,26 @@ for $temp_int = 0 to 2
         Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
     then
         Coop.PrintNowForNetworkPlayer(128@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:TORENO2_COOP_RIDE
+// the other players ride along with the partners: a seat none of them wants
+// (981@) in the host's car (980@), when the host is near it
+if
+    not Car.IsDead(980@)
+then
+    if
+        Char.LocateAnyMeansCar2D($scplayer, 980@, 40.0, 40.0, False)
+    then
+        for $temp_int = 0 to 2
+            if
+                Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 980@, 981@)
+            end
+        end
     end
 end
 return
