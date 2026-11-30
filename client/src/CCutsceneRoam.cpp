@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CCutsceneRoam.h"
+#include "UI/CDXFont.h"
 #include <CCutsceneMgr.h>
 #include <CCamera.h>
 #include <CGame.h>
@@ -48,6 +49,9 @@ uint8_t CurrentHostKind()
 
 void FillCamera(Scene& packet)
 {
+    // mod shops and the Pay'n'Spray are never part of a mission; the lowrider bet and contest are
+    bool onMission = CTheScripts::OnAMissionFlag && CTheScripts::ScriptSpace[CTheScripts::OnAMissionFlag];
+    packet.garage = !onMission;
     const CMatrix& m = TheCamera.m_mCameraMatrix;
     CVector cam = m.GetPosition(), look = m.GetPosition() + m.GetForward() * 10.0f;
     packet.camX = cam.x, packet.camY = cam.y, packet.camZ = cam.z;
@@ -204,31 +208,11 @@ std::string HostName()
 }
 }  // namespace
 
-bool CCutsceneRoam::ShouldSkipOpcode(uint16_t opcode)
+bool CCutsceneRoam::ShouldSkipOpcode(uint16_t)
 {
-    if (CLocalPlayer::m_bIsHost)
-        return false;
-
-    switch (opcode)
-    {
-        case 0x02E4:  // load_cutscene
-        case 0x02E7:  // start_cutscene
-        case 0x02EA:  // clear_cutscene
-        case 0x016A:  // do_fade
-        case 0x02A3:  // switch_widescreen
-        case 0x015F:  // set_fixed_camera_position
-        case 0x0160:  // point_camera_at_point
-        case 0x02EB:  // restore_camera_jumpcut
-        case 0x0373:  // set_camera_behind_player
-        case 0x0920:  // camera_set_vector_track
-        case 0x0925:  // camera_reset_new_scriptables
-        case 0x092F:  // camera_persist_track
-        case 0x0930:  // camera_persist_pos
-        case 0x0936:  // camera_set_vector_move
-        case 0x0A0B:  // load_scene_in_direction
-        case 0x03EF:  // make_player_safe_for_cutscene (takes away control)
-            return true;
-    }
+    // Everyone watches the host's cutscenes and scripted camera scenes together: the synced
+    // cutscene, fade, widescreen and camera commands all run here too. (Letting the others roam
+    // meanwhile left them in a dark, half-loaded street while the cutscene's interior was set.)
     return false;
 }
 
@@ -273,7 +257,7 @@ void CCutsceneRoam::Process()
     }
 
     // watching the host in a garage: number keys send a quick suggestion to the chat
-    if (ms_nKind == Scene::WATCHING && !CChat::m_bInputActive && GetForegroundWindow() == RsGlobal.ps->window)
+    if (ms_nKind == Scene::WATCHING && ms_bGarage && !CChat::m_bInputActive && GetForegroundWindow() == RsGlobal.ps->window)
     {
         for (int i = 0; i < 4; i++)
         {
@@ -294,17 +278,39 @@ void CCutsceneRoam::HandlePacket(Packets::World::SceneState* packet)
     uint8_t previous = ms_nKind;
     ms_nKind = packet->kind;
 
+    // A cutscene loading, waiting for everyone or playing here sets its own area and lighting;
+    // moving the player or switching the area now would leave it playing in the dark.
+    if (CCutsceneMgr::ms_running || CCutsceneMgr::ms_cutsceneLoadStatus != 0)
+        return;
+
+    // Once the scene is over (or for the passenger view), see the area the host's character is
+    // in: the cutscene switched the visible area to its own interior.
+    if (packet->kind == Scene::NONE || packet->kind == Scene::WATCHING)
+    {
+        if (CGame::currArea != packet->area)
+            Command<Commands::SET_AREA_VISIBLE>((int)packet->area);
+        if (CPlayerPed* local = FindPlayerPed(0); local && local->m_nAreaCode != packet->area)
+            Command<Commands::SET_CHAR_AREA_VISIBLE>(CPools::GetPedRef(local), (int)packet->area);
+    }
+
     if (previous == Scene::WATCHING && packet->kind != Scene::WATCHING)
         StopWatching();
 
     if (packet->kind == Scene::WATCHING)
     {
+        ms_bGarage = packet->garage;
         if (previous != Scene::WATCHING)
         {
             MoveLocalPlayerNear(pos, packet->area, 15.0f);
-            bool seated = SeatInHostCar();
-            CChat::AddMessage("{c7a6ff}[Watching] {d6dce8}You're watching through %s's camera%s. Press 1-4 to suggest something, or T to chat.",
-                HostName().c_str(), seated ? " from the passenger seat" : "");
+            // a ride along only at the garage; mission scenes like the lowrider contest or the
+            // dancing are watched through the host's camera, with the same scores and arrows
+            bool seated = packet->garage && SeatInHostCar();
+            if (packet->garage)
+                CChat::AddMessage("{c7a6ff}[Garage] {d6dce8}You're watching %s at the garage%s. Press 1-4 to suggest something, or T to chat.",
+                    HostName().c_str(), seated ? " from the passenger seat" : "");
+            else
+                CChat::AddMessage("{c7a6ff}[Watching] {d6dce8}You're watching through %s's camera%s.",
+                    HostName().c_str(), seated ? " from the passenger seat" : "");
         }
         WatchThrough(*packet);
         return;
@@ -315,64 +321,54 @@ void CCutsceneRoam::HandlePacket(Packets::World::SceneState* packet)
         // over: back next to the host, unless they're already around
         if (previous != Scene::NONE)
             MoveLocalPlayerNear(pos, packet->area, 25.0f);
-        CChat::AddMessage("{c7a6ff}[Cutscene] {d6dce8}The cutscene is over.");
         return;
     }
 
-    if (previous == Scene::NONE)
-        CChat::AddMessage("{c7a6ff}[Cutscene] {d6dce8}%s is watching a cutscene, you can move around meanwhile.",
-            HostName().c_str());
+    // a cutscene or scripted scene: the synced commands play it here as well
+}
 
-    // put them next to the host
-    MoveLocalPlayerNear(pos, packet->area, 15.0f);
+// The bars are cleared straight on the D3D device: CSprite2d::DrawRect is drawn late in the frame
+// and covered any text drawn before it, which is why the titles never showed.
+static void FillBlack(float x0, float y0, float x1, float y1)
+{
+    IDirect3DDevice9* device = nullptr;
+    if (CDXFont::m_pD3DXFont && SUCCEEDED(CDXFont::m_pD3DXFont->GetDevice(&device)) && device)
+    {
+        D3DRECT rect{(LONG)x0, (LONG)y0, (LONG)x1, (LONG)y1};
+        device->Clear(1, &rect, D3DCLEAR_TARGET, D3DCOLOR_ARGB(255, 0, 0, 0), 1.0f, 0);
+        device->Release();
+        return;
+    }
+    CSprite2d::DrawRect(CRect(x0, y0, x1, y1), CRGBA(0, 0, 0, 255));
+}
+
+static void DrawLine(const std::string& text, float y, D3DCOLOR color)
+{
+    std::wstring wide(text.begin(), text.end());
+    int x = (RsGlobal.maximumWidth - CDXFont::GetTextWidth(wide)) / 2;
+    CDXFont::Draw(x, (int)y, wide, color);
 }
 
 void CCutsceneRoam::Draw()
 {
-    if (CLocalPlayer::m_bIsHost || ms_nKind == Scene::NONE)
+    // cutscenes play here as well and draw their own borders; only the passenger view has a bar
+    if (CLocalPlayer::m_bIsHost || ms_nKind != Scene::WATCHING)
         return;
 
     float w = (float)RsGlobal.maximumWidth, h = (float)RsGlobal.maximumHeight;
+    float line = (float)CDXFont::m_fFontSize + 4.0f;
 
-    if (ms_nKind == Scene::WATCHING)
+    float bar = std::max(h * 0.09f, line * 2.0f + 8.0f);
+    if (!ms_bGarage)
     {
-        float bar = h * 0.09f;
-        CSprite2d::DrawRect(CRect(0.0f, h - bar, w, h), CRGBA(0, 0, 0, 170));
-        std::string title = "Watching " + HostName();
-        CFont::SetOrientation(ALIGN_CENTER);
-        CFont::SetProportional(true);
-        CFont::SetBackground(false, false);
-        CFont::SetJustify(false);
-        CFont::SetCentreSize(w);
-        CFont::SetFontStyle(FONT_SUBTITLES);
-        CFont::SetEdge(1);
-        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-        CFont::SetScale(CUtil::HUD_X(0.4f), CUtil::HUD_Y(0.8f));
-        CFont::SetColor(CRGBA(230, 230, 230, 255));
-        CFont::PrintString(w / 2.0f, h - bar + bar * 0.12f, title.c_str());
-        CFont::SetScale(CUtil::HUD_X(0.28f), CUtil::HUD_Y(0.56f));
-        CFont::SetColor(CRGBA(170, 170, 170, 255));
-        CFont::PrintString(w / 2.0f, h - bar + bar * 0.55f,
-            "1 Looks good   2 Try another   3 Different colour   4 Not that one   T Chat");
+        // a mission scene (like the lowrider contest): just say whose camera this is
+        float small = line + 8.0f;
+        FillBlack(0.0f, h - small, w, h);
+        DrawLine("Watching " + HostName(), h - small + 4.0f, D3DCOLOR_ARGB(255, 230, 230, 230));
         return;
     }
-    float bar = h * 0.11f;
-    CSprite2d::DrawRect(CRect(0.0f, 0.0f, w, bar), CRGBA(0, 0, 0, 255));
-    CSprite2d::DrawRect(CRect(0.0f, h - bar, w, h), CRGBA(0, 0, 0, 255));
-
-    std::string text = HostName() + " is watching a cutscene";
-    CFont::SetOrientation(ALIGN_CENTER);
-    CFont::SetProportional(true);
-    CFont::SetBackground(false, false);
-    CFont::SetJustify(false);
-    CFont::SetCentreSize(w);
-    CFont::SetFontStyle(FONT_SUBTITLES);
-    CFont::SetEdge(1);
-    CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-    CFont::SetScale(CUtil::HUD_X(0.45f), CUtil::HUD_Y(0.9f));
-    CFont::SetColor(CRGBA(230, 230, 230, 255));
-    CFont::PrintString(w / 2.0f, h - bar + bar * 0.18f, text.c_str());
-    CFont::SetScale(CUtil::HUD_X(0.3f), CUtil::HUD_Y(0.6f));
-    CFont::SetColor(CRGBA(170, 170, 170, 255));
-    CFont::PrintString(w / 2.0f, h - bar + bar * 0.58f, "You can move around until it's over");
+    FillBlack(0.0f, h - bar, w, h);
+    DrawLine(HostName() + " is at the garage", h - bar + 4.0f, D3DCOLOR_ARGB(255, 230, 230, 230));
+    DrawLine("1 Looks good   2 Try another   3 Different colour   4 Not that one   T Chat", h - bar + 4.0f + line,
+        D3DCOLOR_ARGB(255, 170, 170, 170));
 }

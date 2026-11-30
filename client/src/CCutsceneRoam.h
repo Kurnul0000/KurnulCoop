@@ -18,4 +18,5 @@ public:
 
 private:
     inline static uint8_t ms_nKind = Packets::World::SceneState::NONE;
+    inline static bool ms_bGarage = false;  // watching the host in a mod shop / Pay'n'Spray
 };

@@ -277,6 +277,46 @@ private:
     }
 };
 
+// a player's game has finished loading the host's cutscene; the host starts it once everyone has
+class CutsceneLoaded : public Packet
+{
+    DEFINE_PACKET_TYPE(CutsceneLoaded, ePacketType::CUTSCENE_LOADED, ePacketChannel::SCRIPT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    char name[8]{};
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        serialize_string(stream, name, sizeof(name));
+        name[sizeof(name) - 1] = '\0';
+        return true;
+    }
+};
+
+// how far into the cutscene the host is, so the others can keep pace
+class CutsceneTime : public Packet
+{
+    DEFINE_PACKET_TYPE(CutsceneTime, ePacketType::CUTSCENE_TIME, ePacketChannel::SCRIPT);
+
+public:
+    char name[8]{};
+    float seconds = 0.0f;
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_string(stream, name, sizeof(name));
+        name[sizeof(name) - 1] = '\0';
+        serialize_float(stream, seconds);
+        return true;
+    }
+};
+
 class PlayerBusted : public Packet
 {
     DEFINE_PACKET_TYPE(PlayerBusted, ePacketType::PLAYER_BUSTED, ePacketChannel::EVENT);

@@ -104,7 +104,11 @@ static void CCutsceneMgr__StartCutscene_Hook()
 
     if (CLocalPlayer::m_bIsHost)
     {
-        // the other players aren't watching (see CCutsceneRoam), so skipping is the host's call
+        // everyone watches the cutscene, so everyone votes on skipping it
+        for (auto pNetworkPlayer : CNetworkPlayerManager::m_pPlayers)
+        {
+            voters.insert(pNetworkPlayer->m_playerId);
+        }
         voters.insert(CNetworkPlayerManager::m_localPlayerId);
         BroadcastState();
     }

@@ -3399,6 +3399,9 @@ if
   not Car.IsPassengerSeatFree(71@, SeatIndex.TandemRear)
 goto_if_false @SWEET6_22314
 283@ = Car.GetCharInPassengerSeat(71@, 0)
+if 
+  not Coop.IsNetworkPlayerActorValid(283@)
+goto_if_false @SWEET6_22314
 Char.Delete(283@)
 
 :SWEET6_22314

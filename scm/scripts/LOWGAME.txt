@@ -1,5 +1,6 @@
 :LOWGAME
 script_name 'LOWGAME'
+Coop.EnableSyncingThisScript()
 12@ = 0.01
 $lowrider_level = 0
 13@ = 0
@@ -1221,42 +1222,56 @@ if
   28@ == 0
 goto_if_false @LOWGAME_8957
 Text.PrintBig('DNC_005', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_005'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_8957
 if 
   28@ == 1
 goto_if_false @LOWGAME_8991
 Text.PrintBig('DNC_006', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_006'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_8991
 if 
   28@ == 2
 goto_if_false @LOWGAME_9025
 Text.PrintBig('DNC_007', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_007'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9025
 if 
   28@ == 3
 goto_if_false @LOWGAME_9059
 Text.PrintBig('DNC_008', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_008'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9059
 if 
   28@ == 4
 goto_if_false @LOWGAME_9093
 Text.PrintBig('DNC_009', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_009'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9093
 if 
   28@ == 5
 goto_if_false @LOWGAME_9127
 Text.PrintBig('DNC_010', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_010'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9127
 if 
   28@ == 6
 goto_if_false @LOWGAME_9161
 Text.PrintBig('DNC_011', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_011'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9161
 29@ = 2
@@ -1267,42 +1282,56 @@ if
   28@ == 0
 goto_if_false @LOWGAME_9209
 Text.PrintBig('DNC_012', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_012'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9209
 if 
   28@ == 1
 goto_if_false @LOWGAME_9243
 Text.PrintBig('DNC_013', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_013'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9243
 if 
   28@ == 2
 goto_if_false @LOWGAME_9277
 Text.PrintBig('DNC_014', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_014'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9277
 if 
   28@ == 3
 goto_if_false @LOWGAME_9311
 Text.PrintBig('DNC_015', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_015'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9311
 if 
   28@ == 4
 goto_if_false @LOWGAME_9345
 Text.PrintBig('DNC_016', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_016'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9345
 if 
   28@ == 5
 goto_if_false @LOWGAME_9379
 Text.PrintBig('DNC_017', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_017'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9379
 if 
   28@ == 6
 goto_if_false @LOWGAME_9413
 Text.PrintBig('DNC_018', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_018'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9413
 29@ += 1
@@ -1313,42 +1342,56 @@ if
   28@ == 0
 goto_if_false @LOWGAME_9461
 Text.PrintBig('DNC_019', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_019'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9461
 if 
   28@ == 1
 goto_if_false @LOWGAME_9495
 Text.PrintBig('DNC_020', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_020'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9495
 if 
   28@ == 2
 goto_if_false @LOWGAME_9529
 Text.PrintBig('DNC_021', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_021'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9529
 if 
   28@ == 3
 goto_if_false @LOWGAME_9563
 Text.PrintBig('DNC_022', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_022'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9563
 if 
   28@ == 4
 goto_if_false @LOWGAME_9597
 Text.PrintBig('DNC_023', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_023'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9597
 if 
   28@ == 5
 goto_if_false @LOWGAME_9631
 Text.PrintBig('DNC_024', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_024'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9631
 if 
   28@ == 6
 goto_if_false @LOWGAME_9665
 Text.PrintBig('DNC_025', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_025'
+gosub @LOWGAME_COOP_BIG_RATING
 
 :LOWGAME_9665
 29@ += 1
@@ -1375,11 +1418,15 @@ if or
   $lowr_overall_state == 2
 goto_if_false @LOWGAME_9816
 Text.PrintBig('DNC_002', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_002'
+gosub @LOWGAME_COOP_BIG_STATE
 $lowr_overall_state = 2
 goto @LOWGAME_9841
 
 :LOWGAME_9816
 Text.PrintBig('DNC_004', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_004'
+gosub @LOWGAME_COOP_BIG_STATE
 $lowr_overall_state = 1
 
 :LOWGAME_9841
@@ -1390,6 +1437,8 @@ if
   is_int_var_greater_than_int_var $lowr_good_beat_counter > $lowr_bad_beat_counter
 goto_if_false @LOWGAME_9899
 Text.PrintBig('DNC_004', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_004'
+gosub @LOWGAME_COOP_BIG_STATE
 $lowr_overall_state = 1
 goto @LOWGAME_10024
 
@@ -1398,6 +1447,8 @@ if
   $lowr_overall_state == 2
 goto_if_false @LOWGAME_9949
 Text.PrintBig('DNC_004', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_004'
+gosub @LOWGAME_COOP_BIG_STATE
 $lowr_overall_state = 1
 goto @LOWGAME_10024
 
@@ -1406,11 +1457,15 @@ if
   $lowr_overall_state == 1
 goto_if_false @LOWGAME_9999
 Text.PrintBig('DNC_003', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_003'
+gosub @LOWGAME_COOP_BIG_STATE
 $lowr_overall_state = 0
 goto @LOWGAME_10024
 
 :LOWGAME_9999
 Text.PrintBig('DNC_003', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_003'
+gosub @LOWGAME_COOP_BIG_STATE
 $lowr_overall_state = 0
 
 :LOWGAME_10024
@@ -1603,5 +1658,26 @@ goto @LOWGAME_10927
 return 
 
 :Noname_4
-terminate_this_script 
+terminate_this_script
 
+:LOWGAME_COOP_BIG_RATING
+// the other players see how each move went (key in s$coop_big_key)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintBigForNetworkPlayer(s$coop_big_key, 1000, TextStyle.MiddleSmallerHigher, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:LOWGAME_COOP_BIG_STATE
+// ... and the overall state of the contest
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintBigForNetworkPlayer(s$coop_big_key, 6000, TextStyle.LightBlueTop, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

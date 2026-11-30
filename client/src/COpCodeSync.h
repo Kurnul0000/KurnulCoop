@@ -77,7 +77,7 @@ class COpCodeSync
 {
 public:
 	static inline bool ms_bSyncingEnabled = true;
-	static inline bool ms_bLoadingCutscene = true;
+	static inline bool ms_bLoadingCutscene = false;  // the host's start came while ours was still loading
 	static inline bool ms_abLoadingMissionAudio[4];
 	
     static inline uint32_t ms_iFreeSyncedScript = 0;

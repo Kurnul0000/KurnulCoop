@@ -2283,6 +2283,15 @@ if
   not Car.IsPassengerSeatFree($car, SeatIndex.TandemRear)
 goto_if_false @LOWR_15577
 277@ = Car.GetCharInPassengerSeat($car, 0)
+if 
+  Coop.IsNetworkPlayerActorValid(277@)
+goto_if_false @LOWR_COOP_DELETE_1
+// another player rides along: they keep the seat, the girl stays out of sight
+gosub @LOWR_COOP_HIDE_GIRL
+35@ += 1
+goto @LOWR_15610
+
+:LOWR_COOP_DELETE_1
 Char.Delete(277@)
 
 :LOWR_15577
@@ -2718,6 +2727,13 @@ if
   not Car.IsPassengerSeatFree(68@, SeatIndex.TandemRear)
 goto_if_false @LOWR_18979
 277@ = Car.GetCharInPassengerSeat(68@, 0)
+if 
+  Coop.IsNetworkPlayerActorValid(277@)
+goto_if_false @LOWR_COOP_DELETE_2
+gosub @LOWR_COOP_HIDE_GIRL
+goto @LOWR_19005
+
+:LOWR_COOP_DELETE_2
 Char.Delete(277@)
 
 :LOWR_18979
@@ -4124,3 +4140,12 @@ return
 //-------------Mission 10---------------
 // Originally: Beefy Baron
 
+:LOWR_COOP_HIDE_GIRL
+// the contest still animates her, so she stays, just hidden and out of the way
+if
+    not Char.IsDead(99@)
+then
+    Char.SetVisible(99@, False)
+    Char.SetCollision(99@, False)
+end
+return

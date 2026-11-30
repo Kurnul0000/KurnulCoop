@@ -4,6 +4,7 @@
 #include "CCheatSync.h"
 #include "CFireSync.h"
 #include "CMarkerSync.h"
+#include "CCutsceneSync.h"
 #include "CCrashLog.h"
 #include "Commands/CCustomCommandRegistrar.h"
 #include "CDiscordRPC.h"
@@ -54,6 +55,48 @@ void WinMain_AfterWindowInit()
 // finishes at the wrong moment the main thread waits forever, usually seen as a freeze on a full
 // loading bar. It needs the two threads running on separate cores at the same instant, so keep the
 // game on one core. The game barely uses more than one anyway. KURNULCOOP_ALL_CORES=1 turns it off.
+// The real cause of the loading freeze. The game's CdStreamSync (0x406460) does
+//     if (channel.sectorsToRead) { channel.waiting = 1; WaitForSingleObject(channel.semaphore, INFINITE); }
+// while the streaming thread does
+//     channel.sectorsToRead = 0; if (channel.waiting) ReleaseSemaphore(channel.semaphore); channel.inUse = 0;
+// If the read finishes between the main thread's check and it setting `waiting`, nobody ever
+// releases the semaphore and the main thread waits forever. This version waits in short steps and
+// stops as soon as the streaming thread is done with the channel, taking a late release with it.
+namespace CdStream
+{
+constexpr uintptr_t CHANNELS = 0x8E3FFC;            // CdStream* array, 0x30 bytes each
+constexpr uintptr_t THREAD_RUNNING = 0x8E3FE4;      // reads go through the streaming thread
+constexpr uintptr_t ORIGINAL_SYNC = 0x156CD80;      // the game's own body (used when the thread isn't running)
+
+static int __cdecl Sync(int channel)
+{
+    if (!*reinterpret_cast<volatile int*>(THREAD_RUNNING))
+        return reinterpret_cast<int(__cdecl*)(int)>(ORIGINAL_SYNC)(channel);
+
+    uint8_t* stream = *reinterpret_cast<uint8_t**>(CHANNELS) + channel * 0x30;
+    auto& sectorsToRead = *reinterpret_cast<volatile int*>(stream + 0x04);
+    auto& waiting = *reinterpret_cast<volatile uint8_t*>(stream + 0x0D);
+    auto& inUse = *reinterpret_cast<volatile uint8_t*>(stream + 0x0E);
+    HANDLE semaphore = *reinterpret_cast<HANDLE*>(stream + 0x14);
+
+    if (sectorsToRead)
+    {
+        waiting = 1;
+        MemoryBarrier();
+        while (WaitForSingleObject(semaphore, 10) == WAIT_TIMEOUT)
+        {
+            if (sectorsToRead == 0 && !inUse)
+            {
+                WaitForSingleObject(semaphore, 0);  // a release that came in after our last wait
+                break;
+            }
+        }
+    }
+    inUse = 0;
+    return *reinterpret_cast<volatile int*>(stream + 0x10);  // status
+}
+}  // namespace CdStream
+
 static void PinToOneCore()
 {
     if (const char* all = getenv("KURNULCOOP_ALL_CORES"); all && all[0] == '1')
@@ -98,6 +141,7 @@ static void KeepRunningInBackground()
 
 void CCore::Init()
 {
+    patch::RedirectJump(0x406460, CdStream::Sync);
     PinToOneCore();
     KeepRunningInBackground();
 
@@ -131,6 +175,7 @@ void CCore::Init()
     CCheatSync::InstallHooks();
     CFireSync::InstallHooks();
     CMarkerSync::InstallHooks();
+    CCutsceneSync::InstallHooks();
     CCustomCommandRegistrar::Register();
     CDXFont::Init();
     CDiscordRPC::Init();

@@ -34,6 +34,7 @@
 #include "eScriptCommands.h"
 #include "stdafx.h"
 #include "CCutsceneRoam.h"
+#include "CBeatDisplaySync.h"
 #include "COpCodeSync.h"
 #include <Commands/CCustomCommandMgr.h>
 #include "CEntryExitMarkerSync.h"
@@ -85,6 +86,8 @@ const SSyncedOpCode syncedOpcodes[] = {
     {0x02EA},  // clear_cutscene
     {COMMAND_REQUEST_COLLISION},
     {COMMAND_MAKE_PLAYER_SAFE_FOR_CUTSCENE},
+    // beat tracks (lowrider contest, dancing): the others hear the music and see the moves too
+    {COMMAND_PRELOAD_BEAT_TRACK}, {COMMAND_PLAY_BEAT_TRACK}, {COMMAND_STOP_BEAT_TRACK}, {COMMAND_PAUSE_CURRENT_BEAT_TRACK},
 
     // World
     {COMMAND_SET_CREATE_RANDOM_COPS}, {COMMAND_SET_FREE_RESPRAYS}, {COMMAND_SET_CREATE_RANDOM_GANG_MEMBERS},
@@ -967,12 +970,37 @@ void COpCodeSync::HandlePacket(const uint8_t* buffer, int bufferSize)
     // }
 
     // TODO: refactor
+    // The cutscene plays in the area the host's script set just before loading it. Something can
+    // switch the area back while everyone gets ready; put it back right before it starts.
+    static int s_nCutsceneArea = 0;
+    if (!CLocalPlayer::m_bIsHost && header.opcode == 0x02E4)
+        s_nCutsceneArea = CGame::currArea;
+    if (!CLocalPlayer::m_bIsHost && header.opcode == 0x02E7 && CGame::currArea != s_nCutsceneArea)
+    {
+        logger::info("cutscene area was switched to %d meanwhile, back to %d", CGame::currArea, s_nCutsceneArea);
+        Command<Commands::SET_AREA_VISIBLE>(s_nCutsceneArea);
+    }
+
+    // The host's clear can arrive while this copy is in its last frames: finish it the normal way
+    // first, or what the cutscene changed (like its indoor lighting) is never put back.
+    if (!CLocalPlayer::m_bIsHost && header.opcode == 0x02EA && CCutsceneMgr::ms_running)
+    {
+        CCutsceneMgr::FinishCutscene();
+    }
+    if (lastOpCodeProcessed == COMMAND_PLAY_BEAT_TRACK)
+    {
+        CBeatDisplaySync::OnSyncedPlay();
+    }
     if (lastOpCodeProcessed == 0x0701)  // end_scene_skip
     {
         CHud::m_BigMessage[1][0] = 0;
     }
     else if (lastOpCodeProcessed == 0x02E7)  // start_cutscene
     {
+        // never twice: a second start on top of a running cutscene doubles its characters and
+        // leaves its dark indoor lighting behind as the "before" lighting
+        if (CCutsceneMgr::ms_running)
+            return;
         if (CCutsceneMgr::ms_cutsceneLoadStatus != 2)
         {
             COpCodeSync::ms_bLoadingCutscene = true;

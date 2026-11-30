@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "CProgressSync.h"
+#include "CCutsceneRoam.h"
+#include <CCutsceneMgr.h>
 #include <CWeaponInfo.h>
 #include <CStats.h>
 
@@ -133,6 +135,10 @@ void CProgressSync::Process()
 
     if (!s_bSettled)
     {
+        // never in the middle of a cutscene or scene: putting the player back where they were
+        // also switches the visible area, which left the cutscene dark on this screen
+        if (CCutsceneMgr::ms_running || CCutsceneMgr::ms_cutsceneLoadStatus != 0 || CCutsceneRoam::IsWatchingFromOutside())
+            return;
         if (s_bHavePending && now - s_nAuthenticatedAt >= RESTORE_DELAY_MS)
         {
             Apply(ped, s_pending);

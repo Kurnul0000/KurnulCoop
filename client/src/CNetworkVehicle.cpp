@@ -25,9 +25,26 @@ CNetworkVehicle::CNetworkVehicle(vehicleid_t vehicleid, int modelid, CVector pos
 
 bool CNetworkVehicle::CreateVehicle(vehicleid_t vehicleid, int modelid, CVector pos, float rotation, unsigned char color1, unsigned char color2)
 {
+    if (modelid < 400 || modelid > 611 || !CModelInfo::ms_modelInfoPtrs[modelid])
+        return false;
+
     unsigned char oldFlags = CStreaming::ms_aInfoForModel[modelid].m_nFlags;
     CStreaming::RequestModel(modelid, GAME_REQUIRED);
-    CStreaming::LoadAllRequestedModels(false);
+    for (int i = 0; i < 3 && CStreaming::ms_aInfoForModel[modelid].m_nLoadState != LOADSTATE_LOADED; i++)
+        CStreaming::LoadAllRequestedModels(false);
+
+    // Building a vehicle whose model isn't loaded reads its missing model data and crashes the
+    // game (it happened with a bike spawned while a cutscene was loading). Try again later.
+    if (CStreaming::ms_aInfoForModel[modelid].m_nLoadState != LOADSTATE_LOADED)
+    {
+        m_bPendingCreate = true;
+        m_vecPendingPos = pos;
+        m_fPendingRotation = rotation;
+        m_nPendingColor1 = color1;
+        m_nPendingColor2 = color2;
+        return false;
+    }
+    m_bPendingCreate = false;
 
     if (!(oldFlags & GAME_REQUIRED))
     {

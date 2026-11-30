@@ -16,6 +16,7 @@ public:
     static vehicleid_t AllocateVehicleId();
     static void ResetIdAllocator();
     static void RemoveHostedUnused();
+    static void RetryPendingSpawns();
     static void UpdateDamageSync();
     static vehicleid_t GetTrailerId(CVehicle* pVehicle);
     static void ApplyTrailer(CVehicle* pVehicle, vehicleid_t trailerid);

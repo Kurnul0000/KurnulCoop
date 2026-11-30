@@ -344,6 +344,7 @@ public:
     // WATCHING only: where the host's camera is and what it looks at
     float camX = 0, camY = 0, camZ = 0;
     float lookX = 0, lookY = 0, lookZ = 0;
+    bool garage = false;  // WATCHING only: a mod shop / Pay'n'Spray (suggestions make sense), not a mission scene
 
 private:
     template <typename Stream>
@@ -362,6 +363,7 @@ private:
             serialize_float(stream, lookX);
             serialize_float(stream, lookY);
             serialize_float(stream, lookZ);
+            serialize_bool(stream, garage);
         }
         return true;
     }

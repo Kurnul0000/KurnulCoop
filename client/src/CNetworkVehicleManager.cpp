@@ -349,3 +349,21 @@ bool CNetworkVehicleManager::IsTrainOnRails(CVehicle* pVehicle)
 {
 	return pVehicle->m_nVehicleType == VEHICLE_TRAIN && !((CTrain*)pVehicle)->m_nTrainFlags.bNotOnARailRoad;
 }
+
+void CNetworkVehicleManager::RetryPendingSpawns()
+{
+    static DWORD last = 0;
+    if (GetTickCount() - last < 500)
+        return;
+    last = GetTickCount();
+    for (CNetworkVehicle* vehicle : m_pVehicles)
+    {
+        if (vehicle && vehicle->m_bPendingCreate && !vehicle->m_pVehicle)
+        {
+            if (vehicle->CreateVehicle(vehicle->m_vehicleId, vehicle->m_nModelId, vehicle->m_vecPendingPos,
+                    vehicle->m_fPendingRotation, vehicle->m_nPendingColor1, vehicle->m_nPendingColor2))
+                logger::info("vehicle %s (model %d) created now that its model is loaded",
+                    to_string(vehicle->m_vehicleId).c_str(), vehicle->m_nModelId);
+        }
+    }
+}

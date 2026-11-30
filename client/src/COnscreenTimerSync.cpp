@@ -16,8 +16,11 @@ static int& GetScriptVar(unsigned int nIndex)
 
 static bool IsCreatedBySyncedMission()
 {
+    // the mission itself, or a synced helper it started during the mission (like the lowrider
+    // contest's LOWGAME, which shows the scores)
     CRunningScript* script = COpCodeSync::GetLastProcessedScript();
-    return script != nullptr && script->m_bIsMission && COpCodeSync::IsScriptSynced(script);
+    bool onMission = CTheScripts::OnAMissionFlag && CTheScripts::ScriptSpace[CTheScripts::OnAMissionFlag];
+    return script != nullptr && (script->m_bIsMission || onMission) && COpCodeSync::IsScriptSynced(script);
 }
 
 static void __fastcall COnscreenTimer__AddClock_Hook(

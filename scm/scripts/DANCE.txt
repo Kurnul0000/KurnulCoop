@@ -2,6 +2,7 @@
 
 :DANCE
 script_name 'DANCE'
+Coop.EnableSyncingThisScript()
 set_global_var_bit_const $iDanceReport bit 31
 Game.SetMinigameInProgress(True)
 Text.UseCommands(True)
@@ -1421,42 +1422,56 @@ if
   22@ == 1
 goto_if_false @DANCE_8228
 Text.PrintBig('DNC_005', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_005'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8228
 if 
   22@ == 2
 goto_if_false @DANCE_8262
 Text.PrintBig('DNC_006', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_006'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8262
 if 
   22@ == 3
 goto_if_false @DANCE_8296
 Text.PrintBig('DNC_007', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_007'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8296
 if 
   22@ == 0
 goto_if_false @DANCE_8330
 Text.PrintBig('DNC_008', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_008'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8330
 if 
   22@ == 4
 goto_if_false @DANCE_8364
 Text.PrintBig('DNC_009', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_009'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8364
 if 
   22@ == 10
 goto_if_false @DANCE_8398
 Text.PrintBig('DNC_010', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_010'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8398
 if 
   22@ == 11
 goto_if_false @DANCE_8432
 Text.PrintBig('DNC_011', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_011'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8432
 24@ = 2
@@ -1467,42 +1482,56 @@ if
   22@ == 1
 goto_if_false @DANCE_8480
 Text.PrintBig('DNC_012', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_012'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8480
 if 
   22@ == 2
 goto_if_false @DANCE_8514
 Text.PrintBig('DNC_013', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_013'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8514
 if 
   22@ == 3
 goto_if_false @DANCE_8548
 Text.PrintBig('DNC_014', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_014'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8548
 if 
   22@ == 0
 goto_if_false @DANCE_8582
 Text.PrintBig('DNC_015', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_015'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8582
 if 
   22@ == 4
 goto_if_false @DANCE_8616
 Text.PrintBig('DNC_016', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_016'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8616
 if 
   22@ == 10
 goto_if_false @DANCE_8650
 Text.PrintBig('DNC_017', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_017'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8650
 if 
   22@ == 11
 goto_if_false @DANCE_8684
 Text.PrintBig('DNC_018', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_018'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8684
 24@ += 1
@@ -1513,42 +1542,56 @@ if
   22@ == 1
 goto_if_false @DANCE_8732
 Text.PrintBig('DNC_019', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_019'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8732
 if 
   22@ == 2
 goto_if_false @DANCE_8766
 Text.PrintBig('DNC_020', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_020'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8766
 if 
   22@ == 3
 goto_if_false @DANCE_8800
 Text.PrintBig('DNC_021', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_021'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8800
 if 
   22@ == 0
 goto_if_false @DANCE_8834
 Text.PrintBig('DNC_022', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_022'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8834
 if 
   22@ == 4
 goto_if_false @DANCE_8868
 Text.PrintBig('DNC_023', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_023'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8868
 if 
   22@ == 10
 goto_if_false @DANCE_8902
 Text.PrintBig('DNC_024', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_024'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8902
 if 
   22@ == 11
 goto_if_false @DANCE_8936
 Text.PrintBig('DNC_025', 1000, TextStyle.MiddleSmallerHigher)
+set_var_text_label s$coop_big_key = 'DNC_025'
+gosub @DANCE_COOP_BIG_RATING
 
 :DANCE_8936
 24@ += 1
@@ -1577,6 +1620,8 @@ goto_if_false @DANCE_9101
 $iDance_SpeechRequest = 2
 TIMERA = 0
 Text.PrintBig('DNC_002', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_002'
+gosub @DANCE_COOP_BIG_STATE
 29@ = 2
 goto @DANCE_9140
 
@@ -1584,6 +1629,8 @@ goto @DANCE_9140
 $iDance_SpeechRequest = 2
 TIMERA = 0
 Text.PrintBig('DNC_004', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_004'
+gosub @DANCE_COOP_BIG_STATE
 29@ = 1
 
 :DANCE_9140
@@ -1609,6 +1656,8 @@ TIMERA = 0
 
 :DANCE_9238
 Text.PrintBig('DNC_004', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_004'
+gosub @DANCE_COOP_BIG_STATE
 29@ = 1
 goto @DANCE_9456
 
@@ -1619,6 +1668,8 @@ goto_if_false @DANCE_9334
 $iDance_SpeechRequest = 3
 TIMERA = 0
 Text.PrintBig('DNC_004', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_004'
+gosub @DANCE_COOP_BIG_STATE
 29@ = 1
 goto @DANCE_9456
 
@@ -1629,6 +1680,8 @@ goto_if_false @DANCE_9398
 $iDance_SpeechRequest = 5
 TIMERA = 0
 Text.PrintBig('DNC_003', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_003'
+gosub @DANCE_COOP_BIG_STATE
 29@ = 0
 goto @DANCE_9456
 
@@ -1641,6 +1694,8 @@ TIMERA = 0
 
 :DANCE_9431
 Text.PrintBig('DNC_003', 50000, TextStyle.LightBlueTop)
+set_var_text_label s$coop_big_key = 'DNC_003'
+gosub @DANCE_COOP_BIG_STATE
 29@ = 0
 
 :DANCE_9456
@@ -3088,5 +3143,26 @@ write_debug v$txtCURR_DANCE_MOVE
 13@, 13@, 13@ = Audio.GetBeatProximity(1)
 write_debug_with_int "NEXT_BEAT_NUMBER" 13@
 return 
-terminate_this_script 
+terminate_this_script
 
+:DANCE_COOP_BIG_RATING
+// the other players see how each move went (key in s$coop_big_key)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintBigForNetworkPlayer(s$coop_big_key, 1000, TextStyle.MiddleSmallerHigher, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:DANCE_COOP_BIG_STATE
+// ... and how the dance is going overall
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintBigForNetworkPlayer(s$coop_big_key, 6000, TextStyle.LightBlueTop, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

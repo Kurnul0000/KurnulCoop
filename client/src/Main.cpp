@@ -21,6 +21,8 @@
 #include "CRadioSync.h"
 #include "Debug/CPoolWatch.h"
 #include "CCutsceneRoam.h"
+#include "CBeatDisplaySync.h"
+#include "CCutsceneSync.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
@@ -140,6 +142,9 @@ public:
                 CProgressSync::Process();
                 CRadioSync::Process();
                 CPoolWatch::Process();
+                CNetworkVehicleManager::RetryPendingSpawns();
+                CBeatDisplaySync::Process();
+                CCutsceneSync::Process();
                 CCutsceneRoam::Process();
                 CLaunchManager::ProcessDevTeleport();
 
@@ -262,6 +267,12 @@ public:
                 }
             }
         };
+        // after the game's widescreen borders and fades, which would otherwise cover the bar's text
+        Events::drawAfterFadeEvent += []
+        {
+            CCutsceneRoam::Draw();
+            CCutsceneSync::Draw();
+        };
         Events::drawBlipsEvent += []
         {
             CNetworkPlayerMapPin::Process();
@@ -284,7 +295,6 @@ public:
 
             CNetworkCheckpoint::Process();
             CNetworkPlayerNameTag::Process();
-            CCutsceneRoam::Draw();
             CMarkerSync::Draw();
             CAnnounce::Draw();
             CChat::Draw();

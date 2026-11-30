@@ -149,3 +149,16 @@ PACKET_HANDLER(ePacketType::ONSCREEN_TIMER_SYNC, Packets::Scripts::OnscreenTimer
         GetPacketFactory().SendToAll(*pOnscreenTimerSync, pNetworkPlayer);
     }
 }
+
+PACKET_HANDLER(ePacketType::CUTSCENE_LOADED, Packets::Scripts::CutsceneLoaded* pCutsceneLoaded, CNetworkPlayer* pNetworkPlayer)
+{
+    // everyone shows who's ready, and the host starts once all are
+    pCutsceneLoaded->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pCutsceneLoaded, pNetworkPlayer);
+}
+
+PACKET_HANDLER(ePacketType::CUTSCENE_TIME, Packets::Scripts::CutsceneTime* pCutsceneTime, CNetworkPlayer* pNetworkPlayer)
+{
+    if (pNetworkPlayer->m_bIsHost)  // only the host's cutscene sets the pace
+        GetPacketFactory().SendToAll(*pCutsceneTime, pNetworkPlayer);
+}
