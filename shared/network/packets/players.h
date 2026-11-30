@@ -479,6 +479,64 @@ private:
 };
 
 // The character a player picked in the launcher, by model name. Kept by the server for late joiners.
+// A joining player's own progress, kept by the host's server under their player code:
+// client -> server every few seconds, server -> client once when they come back.
+class PlayerProgress : public Packet
+{
+    DEFINE_PACKET_TYPE(PlayerProgress, ePacketType::PLAYER_PROGRESS, ePacketChannel::EVENT);
+
+public:
+    static constexpr int MAX_WEAPONS = 13;
+    static constexpr int MAX_STATS = 32;
+
+    struct Weapon
+    {
+        uint8_t type = 0;
+        uint32_t ammo = 0;
+    };
+    struct Stat
+    {
+        uint16_t id = 0;
+        float value = 0.0f;
+    };
+
+    float x = 0, y = 0, z = 0, heading = 0;
+    uint8_t area = 0;
+    float health = 100.0f, armour = 0.0f;
+    int32_t money = 0;
+    uint8_t weaponCount = 0;
+    Weapon weapons[MAX_WEAPONS]{};
+    uint8_t statCount = 0;
+    Stat stats[MAX_STATS]{};
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_float(stream, x);
+        serialize_float(stream, y);
+        serialize_float(stream, z);
+        serialize_float(stream, heading);
+        serialize_uint8(stream, area);
+        serialize_float(stream, health);
+        serialize_float(stream, armour);
+        serialize_int(stream, money, -99999999, 999999999);
+        serialize_int(stream, weaponCount, 0, MAX_WEAPONS);
+        for (int i = 0; i < weaponCount; i++)
+        {
+            serialize_uint8(stream, weapons[i].type);
+            serialize_uint32(stream, weapons[i].ammo);
+        }
+        serialize_int(stream, statCount, 0, MAX_STATS);
+        for (int i = 0; i < statCount; i++)
+        {
+            serialize_uint16(stream, stats[i].id);
+            serialize_float(stream, stats[i].value);
+        }
+        return true;
+    }
+};
+
 class PlayerSkin : public Packet
 {
     DEFINE_PACKET_TYPE(PlayerSkin, ePacketType::PLAYER_SKIN, ePacketChannel::EVENT);

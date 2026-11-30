@@ -14,6 +14,9 @@
 #include "CWantedSync.h"
 #include "CStuntJumpSync.h"
 #include "CCheatSync.h"
+#include "CHydraulicsSync.h"
+#include "CMarkerSync.h"
+#include "CProgressSync.h"
 #include "CCutsceneRoam.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
@@ -130,6 +133,8 @@ public:
                 CWantedSync::Process();
                 CStuntJumpSync::Process();
                 CCheatSync::Process();
+                CHydraulicsSync::Process();
+                CProgressSync::Process();
                 CCutsceneRoam::Process();
                 CLaunchManager::ProcessDevTeleport();
 
@@ -275,6 +280,7 @@ public:
             CNetworkCheckpoint::Process();
             CNetworkPlayerNameTag::Process();
             CCutsceneRoam::Draw();
+            CMarkerSync::Draw();
             CChat::Draw();
             CChat::DrawInput();
 
@@ -283,10 +289,12 @@ public:
                 CNetworkPlayerList::Draw();
             }
 
-            if (FrontEndMenuManager.m_bPrefsShowHud && CCore::Version.stage != SEMVER_STAGE_RELEASE)
+            if (FrontEndMenuManager.m_bPrefsShowHud)
             {
-                CDXFont::Draw(0, RsGlobal.maximumHeight - CDXFont::m_fFontSize,
-                    std::string("KurnulCoop " + std::string(COOPANDREAS_VERSION)).c_str(),
+                static const std::wstring watermark = L"KurnulCoop";
+                int margin = 4 + CDXFont::m_iShadowSize;
+                CDXFont::Draw(RsGlobal.maximumWidth - CDXFont::GetTextWidth(watermark) - margin,
+                    RsGlobal.maximumHeight - CDXFont::m_fFontSize - margin, watermark,
                     D3DCOLOR_ARGB(255, 160, 160, 160));
             }
 

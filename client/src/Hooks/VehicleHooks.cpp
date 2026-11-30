@@ -4,6 +4,7 @@
 #include "CAimSync.h"
 #include "CNetworkVehicle.h"
 #include "CNetworkPed.h"
+#include "CHydraulicsSync.h"
 #include <CCarGenerator.h>
 #include <CPopCycle.h>
 #include <CServerTime.h>
@@ -86,6 +87,8 @@ void __fastcall CVehicle__ProcessControl_Hook(CVehicle* vehicle)
     bool savedLookingRight = *(bool*)0xB6F1A5;
     *(bool*)0xB6F1A4 = player->m_newControllerState.LeftShoulder2 > 0;
     *(bool*)0xB6F1A5 = player->m_newControllerState.RightShoulder2 > 0;
+
+    CHydraulicsSync::BeforeRemoteDriverUpdate(vehicle);
 
     plugin::CallMethodDyn<CVehicle*>(call_addr, vehicle);
 

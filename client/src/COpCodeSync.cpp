@@ -204,6 +204,8 @@ const SSyncedOpCode syncedOpcodes[] = {
     {COMMAND_SET_CAN_BURST_CAR_TYRES, true, {eSyncedParamType::VEHICLE}},
     {COMMAND_SET_CAR_CAN_BE_VISIBLY_DAMAGED, true, {eSyncedParamType::VEHICLE}},
     {COMMAND_CONTROL_CAR_HYDRAULICS, true, {eSyncedParamType::VEHICLE}},
+    {COMMAND_SET_CAR_HYDRAULICS, true, {eSyncedParamType::VEHICLE}},
+    {COMMAND_RESET_VEHICLE_HYDRAULICS, true, {eSyncedParamType::VEHICLE}},
     {COMMAND_FREEZE_CAR_POSITION, true, {eSyncedParamType::VEHICLE}},
     {COMMAND_SET_CAR_PROOFS, true, {eSyncedParamType::VEHICLE}},
     {COMMAND_SWITCH_RANDOM_TRAINS},

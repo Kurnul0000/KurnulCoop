@@ -3,6 +3,7 @@
 #include "CPickupSync.h"
 #include "CCheatSync.h"
 #include "CFireSync.h"
+#include "CMarkerSync.h"
 #include "CCrashLog.h"
 #include "Commands/CCustomCommandRegistrar.h"
 #include "CDiscordRPC.h"
@@ -106,6 +107,7 @@ void CCore::Init()
     CPickupSync::InstallHooks();
     CCheatSync::InstallHooks();
     CFireSync::InstallHooks();
+    CMarkerSync::InstallHooks();
     CCustomCommandRegistrar::Register();
     CDXFont::Init();
     CDiscordRPC::Init();

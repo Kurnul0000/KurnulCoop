@@ -10,6 +10,7 @@
 #include <arpa/inet.h>
 #endif
 #include "CAccessControl.h"
+#include "CPlayerSaves.h"
 #include "CConsole.h"
 #include "CTunnel.h"
 #include <network/packets/vehicles.h>
@@ -269,6 +270,17 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
         Packets::World::WantedLevel wanted{};
         wanted.level = g_nCrewWantedLevel;
         GetPacketFactory().Send(wanted, pNewNetworkPlayer);
+    }
+
+    // someone who played here before gets their own progress back (the host has the game save)
+    if (!pNewNetworkPlayer->m_bIsHost && !code.empty())
+    {
+        Packets::Players::PlayerProgress progress{};
+        if (CPlayerSaves::Load(code, progress))
+        {
+            GetPacketFactory().Send(progress, pNewNetworkPlayer);
+            logger::info("sent %s their saved progress", playerConnected.payload.name);
+        }
     }
 
     for (auto i : CNetworkPlayerManager::m_pPlayers)

@@ -334,22 +334,35 @@ public:
     {
         NONE = 0,      // ended
         SCRIPTED = 1,  // scripted camera scene
-        CUTSCENE = 2   // real cutscene
+        CUTSCENE = 2,  // real cutscene
+        WATCHING = 3   // host is in a mod shop or Pay'n'Spray: the others watch through the host's camera
     };
     // x/y/z is always the host's own position (CJ), area the host's interior
     uint8_t kind = NONE;
     float x = 0, y = 0, z = 0;
     uint8_t area = 0;  // interior
+    // WATCHING only: where the host's camera is and what it looks at
+    float camX = 0, camY = 0, camZ = 0;
+    float lookX = 0, lookY = 0, lookZ = 0;
 
 private:
     template <typename Stream>
     bool Serialize(Stream& stream)
     {
-        serialize_int(stream, kind, 0, 2);
+        serialize_int(stream, kind, 0, 3);
         serialize_float(stream, x);
         serialize_float(stream, y);
         serialize_float(stream, z);
         serialize_int(stream, area, 0, 255);
+        if (kind == WATCHING)
+        {
+            serialize_float(stream, camX);
+            serialize_float(stream, camY);
+            serialize_float(stream, camZ);
+            serialize_float(stream, lookX);
+            serialize_float(stream, lookY);
+            serialize_float(stream, lookZ);
+        }
         return true;
     }
 };

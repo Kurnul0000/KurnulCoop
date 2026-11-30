@@ -9,6 +9,7 @@ public:
 	int m_nModelId = 0;
 	char m_nPaintJob = -1;
 	bool m_bSyncing = false;
+	int8_t m_nHydraulicsRaised = -1; // -1 unknown, else the driver's last synced toggle (CHydraulicsSync)
 	unsigned char m_nCreatedBy;
 	Packets::Vehicles::VehicleDriverUpdate m_playerDriverSnapshot{};
 	CDamageManager m_oldDamageState{};

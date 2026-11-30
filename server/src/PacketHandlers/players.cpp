@@ -90,3 +90,12 @@ PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSk
     pPlayerSkin->senderPlayerid = pNetworkPlayer->m_playerId;
     GetPacketFactory().SendToAll(*pPlayerSkin, pNetworkPlayer);
 }
+
+#include "CPlayerSaves.h"
+
+PACKET_HANDLER(ePacketType::PLAYER_PROGRESS, Packets::Players::PlayerProgress* pProgress, CNetworkPlayer* pNetworkPlayer)
+{
+    // the host's progress lives in their own game save
+    if (!pNetworkPlayer->m_bIsHost && !pNetworkPlayer->m_sCode.empty())
+        CPlayerSaves::Save(pNetworkPlayer->m_sCode, *pProgress);
+}

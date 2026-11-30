@@ -3,6 +3,12 @@
 #include "stdafx.h"
 #include <CCarEnterExit.h>
 #include <CTaskSimpleCarSetPedOut.h>
+#include "CHydraulicsSync.h"
+
+PACKET_HANDLER(ePacketType::VEHICLE_HYDRAULICS, Packets::Vehicles::VehicleHydraulics* pHydraulics)
+{
+    CHydraulicsSync::HandlePacket(pHydraulics);
+}
 
 PACKET_HANDLER(ePacketType::VEHICLE_SPAWN, Packets::Vehicles::VehicleSpawn* pVehicleSpawn)
 {

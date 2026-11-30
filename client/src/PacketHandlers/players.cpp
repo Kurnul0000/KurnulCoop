@@ -268,3 +268,10 @@ PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSk
         pNetworkPlayer->m_sSkin = pPlayerSkin->skin;  // CSkinManager::Process applies it
     }
 }
+
+#include "CProgressSync.h"
+
+PACKET_HANDLER(ePacketType::PLAYER_PROGRESS, Packets::Players::PlayerProgress* pProgress)
+{
+    CProgressSync::HandlePacket(pProgress);
+}

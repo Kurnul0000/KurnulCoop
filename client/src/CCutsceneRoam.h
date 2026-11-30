@@ -2,7 +2,8 @@
 
 // Cutscenes the KurnulCoop way: the host watches the real cutscene (or scripted camera scene),
 // everyone else is moved next to where it happens and keeps playing, with letterbox bars and a
-// label, then gets put back near the host when it's over.
+// label, then gets put back near the host when it's over. In a mod shop or Pay'n'Spray the others
+// watch through the host's camera instead and can send quick suggestions.
 class CCutsceneRoam
 {
 public:

@@ -459,6 +459,26 @@ private:
     }
 };
 
+// Whether a lowrider's hydraulics are raised (the horn button toggles it). The bouncing itself comes
+// from the driver's synced right stick; the toggle is too short a key press to survive key syncing.
+class VehicleHydraulics : public Packet
+{
+    DEFINE_PACKET_TYPE(VehicleHydraulics, ePacketType::VEHICLE_HYDRAULICS, ePacketChannel::EVENT);
+
+public:
+    vehicleid_t vehicleid{};
+    bool raised = false;
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_vehicleid(stream, vehicleid);
+        serialize_bool(stream, raised);
+        return true;
+    }
+};
+
 class VehicleComponentAdd : public Packet
 {
     DEFINE_PACKET_TYPE(VehicleComponentAdd, ePacketType::VEHICLE_COMPONENT_ADD, ePacketChannel::EVENT);

@@ -273,3 +273,10 @@ PACKET_HANDLER(ePacketType::SET_VEHICLE_CREATED_BY, Packets::Vehicles::SetVehicl
         }
     }
 }
+
+PACKET_HANDLER(ePacketType::VEHICLE_HYDRAULICS, Packets::Vehicles::VehicleHydraulics* pHydraulics,
+    CNetworkPlayer* pNetworkPlayer)
+{
+    if (CNetworkVehicleManager::GetVehicle(pHydraulics->vehicleid))
+        GetPacketFactory().SendToAll(*pHydraulics, pNetworkPlayer);
+}

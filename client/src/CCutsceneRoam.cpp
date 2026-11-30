@@ -17,13 +17,41 @@ uint8_t g_pendingKind = Scene::NONE;
 unsigned int g_pendingSince = 0;
 CVector g_sentPos;
 
+// client side, while watching the host in a garage
+bool g_bWatchControlTaken = false;
+CVector g_watchCam, g_watchLook;
+bool g_abSuggestKeyDown[4] = {};
+
+const char* const SUGGESTIONS[4] = {"Looks good, get that one!", "Try another one", "Try a different colour",
+    "Nah, not that one"};
+
+bool HostCameraIsFixed()
+{
+    const CCam& cam = TheCamera.m_aCams[TheCamera.m_nActiveCam];
+    return cam.m_nMode == MODE_FIXED;
+}
+
 uint8_t CurrentHostKind()
 {
     if (CCutsceneMgr::ms_running)
         return Scene::CUTSCENE;
     if (TheCamera.m_bWideScreenOn)
         return Scene::SCRIPTED;
+
+    // mod shops (scripted fixed camera) and the Pay'n'Spray (garage camera) while the host sits in the car
+    CPlayerPed* host = FindPlayerPed(0);
+    if (host && host->m_pVehicle && host->m_nPedFlags.bInVehicle && host->m_pVehicle->m_pDriver == host &&
+        HostCameraIsFixed())
+        return Scene::WATCHING;
     return Scene::NONE;
+}
+
+void FillCamera(Scene& packet)
+{
+    const CMatrix& m = TheCamera.m_mCameraMatrix;
+    CVector cam = m.GetPosition(), look = m.GetPosition() + m.GetForward() * 10.0f;
+    packet.camX = cam.x, packet.camY = cam.y, packet.camZ = cam.z;
+    packet.lookX = look.x, packet.lookY = look.y, packet.lookZ = look.z;
 }
 
 void SendState(uint8_t kind)
@@ -39,6 +67,8 @@ void SendState(uint8_t kind)
     // into an invisible "interior" version of the street
     CPlayerPed* host = FindPlayerPed(0);
     packet.area = (uint8_t)(host ? host->m_nAreaCode : CGame::currArea);
+    if (kind == Scene::WATCHING)
+        FillCamera(packet);
     GetPacketFactory().Send(packet);
     g_sentKind = kind;
     g_sentPos = pos;
@@ -95,6 +125,74 @@ void MoveLocalPlayerNear(const CVector& target, uint8_t area, float onlyIfFurthe
     // the camera stays where it was otherwise and looks down at you from the sky
     TheCamera.SetCameraDirectlyBehindForFollowPed_CamOnAString();
     TheCamera.RestoreWithJumpCut();
+}
+
+CNetworkPlayer* HostPlayer()
+{
+    for (auto* p : CNetworkPlayerManager::m_pPlayers)
+        if (p->m_bIsHost)
+            return p;
+    return nullptr;
+}
+
+// ride along: a free passenger seat in the host's car, so you see the moves from up close
+bool SeatInHostCar()
+{
+    CPlayerPed* me = FindPlayerPed(0);
+    CNetworkPlayer* host = HostPlayer();
+    if (!me || !host || !host->m_pPed || !host->m_pPed->m_nPedFlags.bInVehicle)
+        return false;
+
+    CVehicle* car = host->m_pPed->m_pVehicle;
+    if (!car)
+        return false;
+    if (me->m_pVehicle == car && me->m_nPedFlags.bInVehicle)
+        return true;
+    if (me->m_pVehicle && me->m_nPedFlags.bInVehicle)
+        return false;  // they're in a car of their own, leave them be
+
+    for (int seat = 0; seat < car->m_nMaxPassengers && seat < 8; seat++)
+    {
+        if (!car->m_apPassengers[seat])
+        {
+            Command<Commands::WARP_CHAR_INTO_CAR_AS_PASSENGER>(CPools::GetPedRef(me), CPools::GetVehicleRef(car), seat);
+            return true;
+        }
+    }
+    return false;
+}
+
+void StopWatching()
+{
+    if (!g_bWatchControlTaken)
+        return;
+    g_bWatchControlTaken = false;
+    Command<Commands::RESTORE_CAMERA_JUMPCUT>();
+    Command<Commands::SET_PLAYER_CONTROL>(0, 1);
+}
+
+void WatchThrough(const Scene& packet)
+{
+    if (!g_bWatchControlTaken)
+    {
+        g_bWatchControlTaken = true;
+        Command<Commands::SET_PLAYER_CONTROL>(0, 0);
+    }
+    g_watchCam = CVector(packet.camX, packet.camY, packet.camZ);
+    g_watchLook = CVector(packet.lookX, packet.lookY, packet.lookZ);
+    Command<Commands::SET_FIXED_CAMERA_POSITION>(g_watchCam.x, g_watchCam.y, g_watchCam.z, 0.0f, 0.0f, 0.0f);
+    Command<Commands::POINT_CAMERA_AT_POINT>(g_watchLook.x, g_watchLook.y, g_watchLook.z, 2);
+}
+
+void SendSuggestion(int index)
+{
+    std::string text = SUGGESTIONS[index];
+    std::wstring wide(text.begin(), text.end());
+    Packets::System::ChatMessage packet{};
+    wcsncpy(packet.message, wide.c_str(), Config::MAX_CHAT_MESSAGE_LENGTH);
+    packet.message[Config::MAX_CHAT_MESSAGE_LENGTH] = L'\0';
+    CChat::AddPlayerChatMessage(CLocalPlayer::m_Name, packet.message);
+    GetPacketFactory().Send(packet);
 }
 
 std::string HostName()
@@ -156,6 +254,34 @@ void CCutsceneRoam::Process()
             SendState(g_pendingKind);
         else if (g_sentKind != Scene::NONE && (FindPlayerCoors(0) - g_sentPos).Magnitude() > 20.0f)
             SendState(g_sentKind);  // the script moved the host mid-scene, bring the others along
+        else if (g_sentKind == Scene::WATCHING)
+        {
+            // the shop camera moves between parts, keep the watchers' view in step
+            static unsigned int lastCameraSend = 0;
+            static CVector lastCam, lastAt;
+            const CMatrix& m = TheCamera.m_mCameraMatrix;
+            if (GetTickCount() - lastCameraSend > 150 &&
+                ((m.GetPosition() - lastCam).Magnitude() > 0.2f || (m.GetForward() - lastAt).Magnitude() > 0.02f))
+            {
+                lastCameraSend = GetTickCount();
+                lastCam = m.GetPosition();
+                lastAt = m.GetForward();
+                SendState(Scene::WATCHING);
+            }
+        }
+        return;
+    }
+
+    // watching the host in a garage: number keys send a quick suggestion to the chat
+    if (ms_nKind == Scene::WATCHING && !CChat::m_bInputActive && GetForegroundWindow() == RsGlobal.ps->window)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            bool down = (GetAsyncKeyState('1' + i) & 0x8000) != 0;
+            if (down && !g_abSuggestKeyDown[i])
+                SendSuggestion(i);
+            g_abSuggestKeyDown[i] = down;
+        }
     }
 }
 
@@ -167,6 +293,22 @@ void CCutsceneRoam::HandlePacket(Packets::World::SceneState* packet)
     CVector pos(packet->x, packet->y, packet->z);
     uint8_t previous = ms_nKind;
     ms_nKind = packet->kind;
+
+    if (previous == Scene::WATCHING && packet->kind != Scene::WATCHING)
+        StopWatching();
+
+    if (packet->kind == Scene::WATCHING)
+    {
+        if (previous != Scene::WATCHING)
+        {
+            MoveLocalPlayerNear(pos, packet->area, 15.0f);
+            bool seated = SeatInHostCar();
+            CChat::AddMessage("{c7a6ff}[Watching] {d6dce8}You're watching through %s's camera%s. Press 1-4 to suggest something, or T to chat.",
+                HostName().c_str(), seated ? " from the passenger seat" : "");
+        }
+        WatchThrough(*packet);
+        return;
+    }
 
     if (packet->kind == Scene::NONE)
     {
@@ -191,6 +333,29 @@ void CCutsceneRoam::Draw()
         return;
 
     float w = (float)RsGlobal.maximumWidth, h = (float)RsGlobal.maximumHeight;
+
+    if (ms_nKind == Scene::WATCHING)
+    {
+        float bar = h * 0.09f;
+        CSprite2d::DrawRect(CRect(0.0f, h - bar, w, h), CRGBA(0, 0, 0, 170));
+        std::string title = "Watching " + HostName();
+        CFont::SetOrientation(ALIGN_CENTER);
+        CFont::SetProportional(true);
+        CFont::SetBackground(false, false);
+        CFont::SetJustify(false);
+        CFont::SetCentreSize(w);
+        CFont::SetFontStyle(FONT_SUBTITLES);
+        CFont::SetEdge(1);
+        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+        CFont::SetScale(CUtil::HUD_X(0.4f), CUtil::HUD_Y(0.8f));
+        CFont::SetColor(CRGBA(230, 230, 230, 255));
+        CFont::PrintString(w / 2.0f, h - bar + bar * 0.12f, title.c_str());
+        CFont::SetScale(CUtil::HUD_X(0.28f), CUtil::HUD_Y(0.56f));
+        CFont::SetColor(CRGBA(170, 170, 170, 255));
+        CFont::PrintString(w / 2.0f, h - bar + bar * 0.55f,
+            "1 Looks good   2 Try another   3 Different colour   4 Not that one   T Chat");
+        return;
+    }
     float bar = h * 0.11f;
     CSprite2d::DrawRect(CRect(0.0f, 0.0f, w, bar), CRGBA(0, 0, 0, 255));
     CSprite2d::DrawRect(CRect(0.0f, h - bar, w, h), CRGBA(0, 0, 0, 255));
