@@ -102,28 +102,143 @@ quit
 Playing on the same network or with an open port? Skip the tunnel: run the server without
 `--tunnel` and have friends put your IP in the Server box (default port 6767).
 
-## What works and what doesn't
+## Progress
 
-Synced: players, cars, peds, weapons, damage, the map and radar, interiors, weather and time, chat,
-and the character everyone picked. On top of that:
+Ticked means it's in and works. Unticked means nobody has done it yet, so if you want to help,
+pick one.
 
-- **Wanted level** is shared. If one of you gets stars, everyone has them, and losing the cops
-  clears them for everyone.
-- **Pickups.** When someone grabs a weapon, health or armour, it's gone for everyone until it
-  respawns. Horseshoes and oysters count for the whole crew.
-- **Unique stunt jumps** count for everyone. The money goes to whoever landed it.
-- **Cheats that change the world** happen for everyone: weather, game speed, riots, pink traffic,
-  blow up all cars and so on. Cheats for your own player (weapons, health, jetpack, car spawns)
-  stay yours.
-- **Fire.** Fires you start and fires you put out show up for everyone.
-- **Health bars** above other players use their real max health, and you can see their breath
-  when they're underwater.
+### KurnulCoop
 
-Missions that work in co-op right now: Big Smoke, Ryder, Tagging Up Turf, Cleaning The Hood,
-Drive-Thru, Nines And AK's, Drive-By, Sweet's Girl, OG Loc and Running Dog. The rest of the story
-is next.
+- [x] Linux port (runs through Wine, everything builds on Linux)
+- [x] Hosting through a Cloudflare tunnel link, on Linux and Windows
+- [x] Player code instead of the Discord serial key
+- [x] Room password, kick and ban from the server window
+- [x] Launcher with nickname, server link and quick join
+- [x] Character picker with a 3D preview
+- [x] Story characters keep their own voice lines and pain sounds
+- [ ] Their own walk for every story character (only Big Smoke and T-Bone so far)
+- [x] Cutscene mode: the host watches, everyone else is moved next to CJ and keeps playing
 
-Not synced yet: gang wars, radio, parachute jumps and hydraulics.
+### Syncing
+
+- [x] Players, cars, peds, weapons, damage
+- [x] Map, radar, interiors, weather and time, chat
+- [x] Stats
+  - [x] Breath bar above other players
+  - [x] Real max health on the health bar
+- [x] Cheat codes that change the world (weather, game speed, riots, traffic and so on)
+- [x] Unique stunt jumps
+- [x] Fire
+- [x] Pickups (weapons, health, armour, horseshoes, oysters)
+- [x] Wanted level, shared by the whole crew
+- [ ] Idle animations
+- [ ] Hydraulics
+- [ ] Radio
+- [ ] Gang wars
+- [ ] Parachute jumps
+- [ ] Radar blip sizes
+- [ ] Gamepad support for the chat
+
+### Missions (11 of 93)
+
+The story missions in order. A mission that isn't ticked still plays, but only the host gets
+the objectives, and the others mostly tag along.
+
+- [x] Big Smoke
+- [x] Ryder
+- [x] Tagging Up Turf
+- [x] Cleaning The Hood
+- [x] Drive-Thru
+- [x] Nines And AK's
+- [x] Drive-By
+- [x] Sweet's Girl
+- [x] Cesar Vialpando (the bounce contest is the host's)
+- [x] OG Loc
+- [x] Running Dog
+- [ ] Wrong Side Of The Tracks
+- [ ] Just Business
+- [ ] Home Invasion
+- [ ] Catalyst
+- [ ] Robbing Uncle Sam
+- [ ] Life's A Beach
+- [ ] Madd Dogg's Rhymes
+- [ ] Management Issues
+- [ ] House Party
+- [ ] High Stakes, Low Rider
+- [ ] Burning Desire
+- [ ] Gray Imports
+- [ ] Doberman
+- [ ] Los Sepulcros
+- [ ] Reuniting The Families
+- [ ] The Green Sabre
+- [ ] Badlands
+- [ ] Tanker Commander
+- [ ] Body Harvest
+- [ ] Local Liquor Store
+- [ ] Against All Odds
+- [ ] Small Town Bank
+- [ ] Wu Zi Mu
+- [ ] Farewell, My Love...
+- [ ] Are You Going To San Fierro?
+- [ ] Wear Flowers In Your Hair
+- [ ] 555 WE TIP
+- [ ] Deconstruction
+- [ ] Air Raid
+- [ ] Supply Lines...
+- [ ] New Model Army
+- [ ] Photo Opportunity
+- [ ] Jizzy
+- [ ] T-Bone Mendez
+- [ ] Mike Toreno
+- [ ] Outrider
+- [ ] Snail Trail
+- [ ] Ice Cold Killa
+- [ ] Pier 69
+- [ ] Toreno's Last Flight
+- [ ] Mountain Cloud Boys
+- [ ] Ran Fa Li
+- [ ] Lure
+- [ ] Amphibious Assault
+- [ ] The Da Nang Thang
+- [ ] Yay Ka-Boom-Boom
+- [ ] Zeroing In
+- [ ] Test Drive
+- [ ] Customs Fast Track
+- [ ] Puncture Wounds
+- [ ] Monster
+- [ ] Highjack
+- [ ] Interdiction
+- [ ] Verdant Meadows
+- [ ] N.O.E.
+- [ ] Stowaway
+- [ ] Black Project
+- [ ] Green Goo
+- [ ] Fender Ketchup
+- [ ] Explosive Situation
+- [ ] You've Had Your Chips
+- [ ] Don Peyote
+- [ ] Architectural Espionage
+- [ ] Key To Her Heart
+- [ ] Dam And Blast
+- [ ] Cop Wheels
+- [ ] Up, Up And Away!
+- [ ] Intensive Care
+- [ ] The Meat Business
+- [ ] Fish In A Barrel
+- [ ] Misappropriation
+- [ ] Madd Dogg
+- [ ] Freefall
+- [ ] High Noon
+- [ ] Saint Mark's Bistro
+- [ ] A Home In The Hills
+- [ ] Vertical Bird
+- [ ] Home Coming
+- [ ] Beat Down On B Dup
+- [ ] Grove 4 Life
+- [ ] Cut Throat Business
+- [ ] Riot
+
+### Known issues
 
 About characters:
 
@@ -155,6 +270,16 @@ Everything ends up in `dist/`. Without `LLVM_MINGW` it only builds the Linux ser
 
 On Windows the original xmake setup from CoopAndreas still works (`xmake --build client` and so on),
 or use CMake with Visual Studio.
+
+The mission scripts live in `scm/scripts` as text. To turn them back into `main.scm` and
+`script.img` you need [Sanny Builder 4](https://sannybuilder.com) (4.2.0 works). On Linux:
+
+```bash
+SANNY_DIR=/path/to/sannybuilder ./linux/build-scm.sh
+```
+
+On Windows, open `scm/main.txt` in Sanny Builder with the `sa_sbl_coopandreas` mode from
+`sdk/Sanny Builder 4/data` and compile.
 
 There are a couple of test tools too:
 
