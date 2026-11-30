@@ -120,6 +120,9 @@ pick one.
 - [x] Cutscene mode: the host watches, everyone else is moved next to CJ and keeps playing
 - [x] Watching: in a mod shop, Pay'n'Spray or the lowrider contest the others watch through the
       host's camera (from the passenger seat if there's room) and can send quick suggestions (1-4)
+- [x] Races (High Stakes Low-Rider, Wu Zi Mu, Farewell My Love, the race tournament): everyone
+      races, each with their own checkpoints, a blue marker over your crew, a line when someone
+      passes a checkpoint, and if one of you wins before the NPCs it's a pass for all
 - [x] Mission markers wait for everyone nearby (the host alone counts after 6 seconds)
 - [x] Your progress (position, health, armour, money, weapons, skills) is saved on the host's
       server under your player code and comes back when you rejoin

@@ -72,3 +72,9 @@ PACKET_HANDLER(ePacketType::SCENE_STATE, Packets::World::SceneState* pScene, CNe
     if (pNetworkPlayer->m_bIsHost)  // only the host's story scenes count
         GetPacketFactory().SendToAll(*pScene, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::ANNOUNCEMENT, Packets::World::Announcement* pAnnouncement, CNetworkPlayer* pNetworkPlayer)
+{
+    if (pNetworkPlayer->m_bIsHost)  // only the host's story script announces
+        GetPacketFactory().SendToAll(*pAnnouncement, pNetworkPlayer);
+}

@@ -366,4 +366,30 @@ private:
         return true;
     }
 };
+// A big line of text on everyone's screen, sent by the host's story script
+// (e.g. "Buddy won the race!").
+class Announcement : public Packet
+{
+    DEFINE_PACKET_TYPE(Announcement, ePacketType::ANNOUNCEMENT, ePacketChannel::EVENT);
+
+public:
+    enum : uint8_t
+    {
+        BIG = 0,   // middle of the screen, e.g. the race winner
+        SMALL = 1  // one line at the top, e.g. a racer passing a checkpoint
+    };
+    uint8_t style = BIG;
+    char text[64]{};
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_int(stream, style, 0, 1);
+        serialize_string(stream, text, sizeof(text));
+        text[sizeof(text) - 1] = '\0';
+        return true;
+    }
+};
+
 }  // namespace Packets::World

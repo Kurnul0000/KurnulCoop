@@ -102,3 +102,10 @@ PACKET_HANDLER(ePacketType::SCENE_STATE, Packets::World::SceneState* pScene)
 {
     CCutsceneRoam::HandlePacket(pScene);
 }
+
+#include "CAnnounce.h"
+
+PACKET_HANDLER(ePacketType::ANNOUNCEMENT, Packets::World::Announcement* pAnnouncement)
+{
+    CAnnounce::HandlePacket(pAnnouncement);
+}

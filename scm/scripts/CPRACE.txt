@@ -4,6 +4,8 @@ if
   has_deatharrest_been_executed 
 goto_if_false @CPRACE_43
 Text.PrintNow('RACES25', 5000, 1)
+744@s = 'RACES25'
+gosub @CPRACE_COOP_PRINT
 goto @CPRACE_103
 
 :CPRACE_43
@@ -29,6 +31,7 @@ terminate_this_script
 $onmission = 1
 $disable_mod_garage = 1
 script_name 'CPRACE'
+Coop.EnableSyncingThisScript()
 wait 0
 World.DisableAllEntryExits(True)
 Text.LoadMissionText('RACETOR')
@@ -365,6 +368,7 @@ $race_debug = -1
 :CPRACE_2634
 wait 0
 $game_timer = Clock.GetGameTimer()
+gosub @CPRACE_COOP_RACE
 if 
   13 > 49@
 goto_if_false @CPRACE_2668
@@ -390,6 +394,8 @@ if
 goto_if_false @CPRACE_2909
 $coords += 1
 Text.PrintNow('CHEATON', 800, 1)
+744@s = 'CHEATON'
+gosub @CPRACE_COOP_PRINT
 $race_debug = 1
 goto @CPRACE_4431
 
@@ -462,6 +468,8 @@ save_newline_to_debug_file
 Debugger.SaveStringToDebugFile("CHECKPOINTS_Z[0] = OINT_INDEXSN_LOOPION =   DESTINATION) = ")
 save_float_to_debug_file $z
 Text.PrintNow('LABEL', 1000, 1)
+744@s = 'LABEL'
+gosub @CPRACE_COOP_PRINT
 49@ = 3
 $coords = 0
 $race_debug = 0
@@ -470,6 +478,8 @@ goto @CPRACE_4431
 :CPRACE_4401
 $coords = 0
 Text.PrintNow('CHEATOF', 800, 1)
+744@s = 'CHEATOF'
+gosub @CPRACE_COOP_PRINT
 $race_debug = 0
 
 :CPRACE_4431
@@ -540,6 +550,8 @@ if
   235@ == 0
 goto_if_false @CPRACE_5815
 Text.PrintNow('TEXXYZ4', 800, 1)
+744@s = 'TEXXYZ4'
+gosub @CPRACE_COOP_PRINT
 $coords -= 1
 save_newline_to_debug_file 
 Debugger.SaveStringToDebugFile("CHECKPOINTS_X[HECKPOINT_INDEXSN_LOOPION =   DESTINATION) = ")
@@ -883,6 +895,7 @@ goto @CPRACE_7538
 
 :CPRACE_7536
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 
 :CPRACE_7538
 if 
@@ -1751,6 +1764,8 @@ if
   is_int_var_greater_than_int_lvar $game_timer > 446@
 goto_if_false @CPRACE_13670
 Text.PrintNow('RACES20', 5000, 1)
+744@s = 'RACES20'
+gosub @CPRACE_COOP_PRINT
 if 
   $show_race_selection == 0
 goto_if_false @CPRACE_13625
@@ -1795,6 +1810,8 @@ if
   not is_int_lvar_equal_to_int_lvar 443@ == 379@(442@,16i)
 goto_if_false @CPRACE_13910
 Text.PrintNow('RACES24', 5000, 1)
+744@s = 'RACES24'
+gosub @CPRACE_COOP_PRINT
 if 
   $show_race_selection == 0
 goto_if_false @CPRACE_13865
@@ -1817,6 +1834,8 @@ goto @CPRACE_14012
 
 :CPRACE_13917
 Text.PrintNow('RACES24', 5000, 1)
+744@s = 'RACES24'
+gosub @CPRACE_COOP_PRINT
 if 
   $show_race_selection == 0
 goto_if_false @CPRACE_13967
@@ -1839,6 +1858,8 @@ goto @CPRACE_14114
 
 :CPRACE_14019
 Text.PrintNow('RACES24', 5000, 1)
+744@s = 'RACES24'
+gosub @CPRACE_COOP_PRINT
 if 
   $show_race_selection == 0
 goto_if_false @CPRACE_14069
@@ -2088,6 +2109,18 @@ Blip.Remove(54@)
 
 :CPRACE_15809
 257@(253@,16i) += 1
+if
+  is_int_var_equal_to_int_lvar $scplayer == 395@(253@,16i)
+then
+    // the host passed one: let the other players know
+    set_lvar_int_to_lvar_int 932@ = 273@(253@,16i)
+    mult_int_lvar_by_int_lvar 932@ *= 250@
+    set_lvar_int_to_lvar_int 934@ = 257@(253@,16i)
+    add_int_lvar_to_int_lvar 932@ += 934@
+    set_lvar_int_to_lvar_int 933@ = 250@
+    mult_int_lvar_by_int_lvar 933@ *= 224@
+    Coop.AnnounceCheckpoint($scplayer, 932@, 933@)
+end
 if 
   is_int_lvar_greater_than_int_lvar 250@ > 257@(253@,16i)
 goto_if_false @CPRACE_15910
@@ -2135,6 +2168,13 @@ Stat.RegisterFastestTime(StatId.BestLapTimeDirttrack, 448@)
 Checkpoint.Delete(449@)
 Blip.Remove(54@)
 49@ = 13
+if and
+  229@ == 0
+  916@ == 0
+then
+    916@ = 1
+    Coop.AnnounceWinner($scplayer)
+end
 if 
   $show_race_selection == 0
 goto_if_false @CPRACE_16188
@@ -6556,3 +6596,213 @@ $onmission = 0
 Mission.Finish
 return 
 
+
+:CPRACE_COOP_RACE
+// The other players race too. Each gets a car like the host's behind the grid and their own
+// next checkpoint and blip. Whoever of the crew crosses the line first, before any NPC, wins
+// the race for everyone; if an NPC gets there first it's the normal "you lost".
+//   900@ checkpoint, 903@ lap, 906@ finished, 909@ blip, 913@ car, 927@ shown checkpoint (x3 each)
+//   932@-934@ checkpoint count for the announcements, 930@ marker over them (x3), 912@ 0 not set up / 1 racing / 2 cleaned up, 916@ winner announced
+if and
+  49@ > 6
+  13 > 49@
+  912@ == 0
+then
+    912@ = 1
+    926@ = -1
+    // whoever is in the game now races (someone may have joined after the mission started)
+    $NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
+    if
+      Char.IsInAnyCar($scplayer)
+    then
+        926@ = Char.StoreCarIsInNoSave($scplayer)
+        920@ = Car.GetModel(926@)
+        925@ = Car.GetHeading(926@)
+    end
+    924@ = 0.0
+    for $temp_int = 0 to 2
+        900@($temp_int,3i) = 0
+        903@($temp_int,3i) = 0
+        906@($temp_int,3i) = 0
+        913@($temp_int,3i) = -1
+        927@($temp_int,3i) = -1
+        930@($temp_int,3i) = -1
+        if
+          Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+        then
+            // a blue marker over them (the NPC racers' are red), so the host sees where they are
+            930@($temp_int,3i) = Blip.AddForChar($NETWORK_PLAYER[$temp_int])
+            Blip.ChangeDisplay(930@($temp_int,3i), BlipDisplay.MarkerOnly)
+            Blip.ChangeColor(930@($temp_int,3i), BlipColor.Blue)
+            if
+              931@ == 0
+            then
+                // and one over the host for them
+                931@ = Blip.AddForChar($scplayer)
+                Blip.ChangeDisplay(931@, BlipDisplay.MarkerOnly)
+                Blip.ChangeColor(931@, BlipColor.Blue)
+                Coop.SetBlipVisibleTo(931@, $NETWORK_PLAYER[$temp_int])
+            end
+        end
+        if and
+          Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+          926@ > -1
+        then
+            // a few car lengths behind the host, one more for each player
+            924@ -= 7.0
+            921@, 922@, 923@ = Car.GetOffsetInWorldCoords(926@, 0.0, 924@, 0.0)
+            913@($temp_int,3i) = Car.Create(920@, 921@, 922@, 923@)
+            Car.SetHeading(913@($temp_int,3i), 925@)
+            Char.WarpIntoCar($NETWORK_PLAYER[$temp_int], 913@($temp_int,3i))
+        end
+    end
+end
+
+if
+  912@ == 1
+then
+    if
+      49@ > 12
+    then
+        // the race is over: clean up
+        912@ = 2
+        if
+          931@ <> 0
+        then
+            Blip.Remove(931@)
+            931@ = 0
+        end
+        for $temp_int = 0 to 2
+            if
+              927@($temp_int,3i) > -1
+            then
+                Blip.Remove(909@($temp_int,3i))
+                927@($temp_int,3i) = -1
+            end
+            if
+              Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+            then
+                Coop.RemoveCheckpointForNetworkPlayer($NETWORK_PLAYER[$temp_int])
+            end
+            if
+              913@($temp_int,3i) > -1
+            then
+                Car.MarkAsNoLongerNeeded(913@($temp_int,3i))
+            end
+            if
+              930@($temp_int,3i) > -1
+            then
+                Blip.Remove(930@($temp_int,3i))
+                930@($temp_int,3i) = -1
+            end
+        end
+        return
+    end
+
+    for $temp_int = 0 to 2
+        if and
+          Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+          906@($temp_int,3i) == 0
+        then
+            set_lvar_int_to_lvar_int 919@ = 900@($temp_int,3i)
+            if
+              Char.LocateAnyMeans3D($NETWORK_PLAYER[$temp_int], False, 454@(919@,82f), 536@(919@,82f), 618@(919@,82f), 10.0, 10.0, 10.0)
+            then
+                900@($temp_int,3i) += 1
+                // let the others know (checkpoints passed out of the whole race, laps included)
+                set_lvar_int_to_lvar_int 932@ = 903@($temp_int,3i)
+                mult_int_lvar_by_int_lvar 932@ *= 250@
+                set_lvar_int_to_lvar_int 934@ = 900@($temp_int,3i)
+                add_int_lvar_to_int_lvar 932@ += 934@
+                set_lvar_int_to_lvar_int 933@ = 250@
+                mult_int_lvar_by_int_lvar 933@ *= 224@
+                Coop.AnnounceCheckpoint($NETWORK_PLAYER[$temp_int], 932@, 933@)
+                if
+                  is_int_lvar_greater_than_int_lvar 250@ > 900@($temp_int,3i)
+                then
+                    // on to the next one
+                else
+                    // end of the route: a lap done, or the finish
+                    900@($temp_int,3i) = 0
+                    903@($temp_int,3i) += 1
+                    if
+                      is_int_lvar_greater_than_int_lvar 224@ > 903@($temp_int,3i)
+                    then
+                        // another lap
+                    else
+                        906@($temp_int,3i) = 1
+                        gosub @CPRACE_COOP_FINISHED
+                    end
+                end
+            end
+
+            // keep their checkpoint and blip on the one they're heading for
+            if and
+              906@($temp_int,3i) == 0
+              not is_int_lvar_equal_to_int_lvar 927@($temp_int,3i) == 900@($temp_int,3i)
+            then
+                if
+                  927@($temp_int,3i) > -1
+                then
+                    Blip.Remove(909@($temp_int,3i))
+                end
+                set_lvar_int_to_lvar_int 919@ = 900@($temp_int,3i)
+                set_lvar_int_to_lvar_int 927@($temp_int,3i) = 919@
+                909@($temp_int,3i) = Blip.AddForCoord(454@(919@,82f), 536@(919@,82f), 618@(919@,82f))
+                Blip.ChangeColor(909@($temp_int,3i), BlipColor.Red)
+                Coop.SetBlipVisibleTo(909@($temp_int,3i), $NETWORK_PLAYER[$temp_int])
+                Coop.UpdateCheckpointForNetworkPlayer(454@(919@,82f), 536@(919@,82f), 618@(919@,82f), 6.0, 6.0, 6.0, $NETWORK_PLAYER[$temp_int])
+            end
+        end
+    end
+end
+return
+
+:CPRACE_COOP_FINISHED
+// network player $temp_int just crossed the line
+Coop.RemoveCheckpointForNetworkPlayer($NETWORK_PLAYER[$temp_int])
+if
+  927@($temp_int,3i) > -1
+then
+    Blip.Remove(909@($temp_int,3i))
+    927@($temp_int,3i) = -1
+end
+
+// is an NPC from the grid already over the line?
+918@ = 0
+for 917@ = 0 to 15
+    if and
+      is_int_lvar_greater_than_int_lvar 256@ > 917@
+      not is_int_var_equal_to_int_lvar $scplayer == 395@(917@,16i)
+      is_int_lvar_equal_to_int_lvar 273@(917@,16i) == 224@
+    then
+        918@ = 1
+    end
+end
+
+if and
+  918@ == 0
+  916@ == 0
+  13 > 49@
+then
+    // the crew won: end the race as a win, as if the host had crossed the line first
+    916@ = 1
+    Coop.AnnounceWinner($NETWORK_PLAYER[$temp_int])
+    Checkpoint.Delete(449@)
+    Blip.Remove(54@)
+    229@ = 0
+    450@ = 1
+    49@ = 13
+end
+return
+
+:CPRACE_COOP_PRINT
+// the network players see the same text as the host (key in 744@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(744@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

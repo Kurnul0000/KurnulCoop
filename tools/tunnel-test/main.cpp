@@ -20,6 +20,7 @@ class CEntity;
 #include "network/packets/world.h"
 #include "network/packets/scripts.h"
 #include "network/packets/vehicles.h"
+#include "network/packets/blips.h"
 #include "../../client/src/CTunnelClient.h"
 #include "../../shared/semver.h"
 
@@ -82,7 +83,13 @@ int main(int argc, char** argv)
     DWORD lastFoot = 0;
     uint32_t otherPlayer = 0;
     bool sendProgress = false, progressSent = false;
+    bool followCheckpoints = false;  // walk onto every checkpoint the host gives us (fake racing)
+    DWORD checkpointAt = 0;
+    float checkpointPos[3] = {};
     float progressPos[3] = {};
+    for (int i = 1; i < argc; i++)  // flags without a value can be last
+        if (strcmp(argv[i], "--follow-checkpoints") == 0)
+            followCheckpoints = true;
     for (int i = 1; i + 1 < argc; i++)
     {
         if (strcmp(argv[i], "--progress") == 0 && i + 3 < argc)  // save a made-up progress at x y z on the server
@@ -195,6 +202,12 @@ int main(int argc, char** argv)
             wantedToSend = -1;
         }
         DWORD since = GetTickCount() - start;
+        if (followCheckpoints && checkpointAt && GetTickCount() - checkpointAt >= 1500)
+        {
+            checkpointAt = 0;
+            footPos[0] = checkpointPos[0], footPos[1] = checkpointPos[1], footPos[2] = checkpointPos[2];
+            printf("walking onto the checkpoint at %.1f %.1f %.1f\n", footPos[0], footPos[1], footPos[2]);
+        }
         if (joined && sendOnFoot && GetTickCount() - lastFoot >= 100)
         {
             lastFoot = GetTickCount();
@@ -455,6 +468,30 @@ int main(int argc, char** argv)
             Packets::World::WantedLevel wl;
             if (static_cast<Packet&>(wl).SerializeRead(rs))
                 printf("crew wanted level is now %u\n", (unsigned)wl.level);
+        }
+        else if (t == (uint32_t)ePacketType::UPDATE_CHECKPOINT)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Blips::UpdateCheckpoint uc;
+            if (static_cast<Packet&>(uc).SerializeRead(rs))
+            {
+                CVector pos = uc.position;
+                printf("checkpoint for player %u at %.1f %.1f %.1f\n", uc.forWhoPlayerId.value(), pos.x, pos.y, pos.z);
+                if (followCheckpoints && uc.forWhoPlayerId.value() == myId)
+                {
+                    checkpointPos[0] = pos.x, checkpointPos[1] = pos.y, checkpointPos[2] = pos.z;
+                    checkpointAt = GetTickCount();
+                }
+            }
+        }
+        else if (t == (uint32_t)ePacketType::ANNOUNCEMENT)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::World::Announcement an;
+            if (static_cast<Packet&>(an).SerializeRead(rs))
+                printf("ANNOUNCEMENT: %s\n", an.text);
         }
         else if (t == (uint32_t)ePacketType::VEHICLE_HYDRAULICS)
         {

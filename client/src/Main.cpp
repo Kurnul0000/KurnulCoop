@@ -17,6 +17,7 @@
 #include "CHydraulicsSync.h"
 #include "CMarkerSync.h"
 #include "CProgressSync.h"
+#include "CAnnounce.h"
 #include "CCutsceneRoam.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
@@ -281,6 +282,7 @@ public:
             CNetworkPlayerNameTag::Process();
             CCutsceneRoam::Draw();
             CMarkerSync::Draw();
+            CAnnounce::Draw();
             CChat::Draw();
             CChat::DrawInput();
 

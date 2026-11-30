@@ -64758,6 +64758,48 @@
                         "is_condition": true
                     },
                     "short_desc": "False when a player drives the engine of the train (e.g. no trip skipping), true otherwise"
+                },
+                {
+                    "input": [
+                        {
+                            "name": "winner",
+                            "type": "Char"
+                        }
+                    ],
+                    "id": "1D21",
+                    "name": "COOP_ANNOUNCE_WINNER",
+                    "num_params": 1,
+                    "class": "Coop",
+                    "member": "AnnounceWinner",
+                    "attrs": {
+                        "is_static": true
+                    },
+                    "short_desc": "Host only: shows '<nickname> won!' to every player (the host's ped or a network player's ped)"
+                },
+                {
+                    "input": [
+                        {
+                            "name": "racer",
+                            "type": "Char"
+                        },
+                        {
+                            "name": "passed",
+                            "type": "int"
+                        },
+                        {
+                            "name": "total",
+                            "type": "int"
+                        }
+                    ],
+                    "id": "1D22",
+                    "name": "COOP_ANNOUNCE_CHECKPOINT",
+                    "num_params": 3,
+                    "class": "Coop",
+                    "member": "AnnounceCheckpoint",
+                    "attrs": {
+                        "is_static": true
+                    },
+                    "short_desc": "Host only: a small '<nickname>: checkpoint passed/total' line for the other players"
                 }
             ]
         }
