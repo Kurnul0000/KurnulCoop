@@ -1,0 +1,60 @@
+KurnulCoop test build
+=====================
+
+You need GTA San Andreas with the v1.0 US gta_sa.exe. Install this on both PCs.
+
+
+INSTALL
+-------
+Linux:
+    ./linux/install.sh "/path/to/GTA San Andreas"
+  then start the game with:
+    "/path/to/GTA San Andreas/play.sh"
+
+Windows:
+  1. In your GTA San Andreas folder, rename the game's eax.dll to eax_orig.dll.
+  2. Copy into the GTA San Andreas folder: eax.dll, KurnulCoopSA.dll, KurnulCoop.exe,
+     kurnulcoop-server.exe, host.bat and the KurnulCoop folder.
+  3. Start KurnulCoop.exe.
+
+
+PLAYING TOGETHER
+----------------
+The host:
+  - Put cloudflared next to host.sh / host.bat (from
+    https://github.com/cloudflare/cloudflared/releases: cloudflared-linux-amd64 or
+    cloudflared-windows-amd64.exe, renamed to cloudflared / cloudflared.exe).
+  - Run host.sh (Linux) or host.bat (Windows). It prints a link.
+  - Start the game, tick "I'm hosting" in the launcher.
+The friend:
+  - Start the game, paste the host's link in the launcher, join.
+
+The host runs the story; the friend plays along. Keep the game window focused while playing
+(the game pauses when it isn't).
+
+
+NEW CONTROLS
+------------
+  Ctrl+Z         ride in the host's car (you're put back in if you get knocked out).
+                 If the car is full of story partners, you take one partner's place.
+  F              get out (also ends taking a partner's place)
+  G              get in the nearest car as a passenger
+  T / F6         chat
+  Hold Back/Select (gamepad)   quick chat: D-pad up/down to pick, right to say it, left to close
+
+
+WHAT TO TRY
+-----------
+  - Cutscenes: a "getting ready" screen with both names, a 5 second countdown, then the
+    cutscene plays on both screens at the same time.
+  - Missions where story partners ride with you (Nines and AK's, Ryder, Drive-By, Drive-Thru,
+    Running Dog, Wrong Side of the Tracks...): the friend gets a free seat, or takes a partner's
+    place when the car is full. F should get them out, and things should go back to normal when
+    the mission ends.
+  - Gang wars (start one in Ballas territory as the host): same attackers, same map colours,
+    a line on screen at the start, every wave and the end.
+  - Parachute, idle animations, the lowrider contest and Life's a Beach dance (arrows, scores).
+  - Ctrl+Z on foot near the host's car; gamepad quick chat.
+
+If the game crashes, a log is saved in the KurnulCoop_crashes folder in the GTA folder. Send it
+over with what you were doing.
