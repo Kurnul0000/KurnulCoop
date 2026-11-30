@@ -118,6 +118,13 @@ pick one.
 - [x] Story characters keep their own voice lines and pain sounds
 - [ ] Their own walk for every story character (only Big Smoke and T-Bone so far)
 - [x] Cutscene mode: the host watches, everyone else is moved next to CJ and keeps playing
+- [ ] Garages: in a mod shop or Pay'n'Spray the others watch through the host's camera and can
+      send quick suggestions (1-4)
+- [ ] Mission markers wait for everyone nearby (the host alone counts after 6 seconds)
+- [ ] Your progress (position, health, armour, money, weapons, skills) is saved on the host's
+      server under your player code and comes back when you rejoin
+- [ ] Story partners: where a mission's NPC partner has a job (driving, shooting), the second
+      player can take it
 
 ### Syncing
 

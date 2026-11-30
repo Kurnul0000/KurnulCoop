@@ -19,6 +19,7 @@ class CEntity;
 #include "network/packets/players.h"
 #include "network/packets/world.h"
 #include "network/packets/scripts.h"
+#include "network/packets/vehicles.h"
 #include "../../client/src/CTunnelClient.h"
 #include "../../shared/semver.h"
 
@@ -80,8 +81,15 @@ int main(int argc, char** argv)
     float footPos[3] = {};
     DWORD lastFoot = 0;
     uint32_t otherPlayer = 0;
+    bool sendProgress = false, progressSent = false;
+    float progressPos[3] = {};
     for (int i = 1; i + 1 < argc; i++)
     {
+        if (strcmp(argv[i], "--progress") == 0 && i + 3 < argc)  // save a made-up progress at x y z on the server
+        {
+            sendProgress = true;
+            progressPos[0] = (float)atof(argv[i + 1]), progressPos[1] = (float)atof(argv[i + 2]), progressPos[2] = (float)atof(argv[i + 3]);
+        }
         if (strcmp(argv[i], "--hold") == 0)
             holdSeconds = atoi(argv[i + 1]);
         if (strcmp(argv[i], "--skin") == 0)
@@ -175,6 +183,7 @@ int main(int argc, char** argv)
     int result = 5;
     start = GetTickCount();
     bool joined = false;
+    uint32_t myId = 0;
     while (GetTickCount() - start < (DWORD)(joined ? holdSeconds * 1000 : 15000))
     {
         if (joined && wantedToSend >= 0 && GetTickCount() - start >= (DWORD)wantedAfterMs)
@@ -201,6 +210,28 @@ int main(int argc, char** argv)
             static_cast<Packet&>(of).SerializeWrite(fw);
             fw.Flush();
             enet_peer_send(peer, (uint8_t)static_cast<Packet&>(of).GetChannel(), enet_packet_create(fb, fw.GetBytesProcessed(), 0));
+        }
+        if (joined && sendProgress && !progressSent && since >= 1000)
+        {
+            progressSent = true;
+            Packets::Players::PlayerProgress pp{};
+            pp.x = progressPos[0], pp.y = progressPos[1], pp.z = progressPos[2], pp.heading = 1.5f;
+            pp.health = 77.0f, pp.armour = 33.0f, pp.money = 4242;
+            pp.weaponCount = 2;
+            pp.weapons[0] = {22, 99};   // pistol
+            pp.weapons[1] = {25, 12};   // shotgun
+            pp.statCount = 1;
+            pp.stats[0] = {24, 700.0f};  // max health
+            uint8_t pb[512]{};
+            serialize::WriteStream pw(pb, sizeof(pb));
+            uint16_t ptype = (uint16_t)static_cast<Packet&>(pp).GetType();
+            uint32_t pst = 0;
+            pw.SerializeBits(ptype, 16);
+            pw.SerializeBits(pst, 32);
+            static_cast<Packet&>(pp).SerializeWrite(pw);
+            pw.Flush();
+            enet_peer_send(peer, (uint8_t)static_cast<Packet&>(pp).GetChannel(), enet_packet_create(pb, pw.GetBytesProcessed(), ENET_PACKET_FLAG_RELIABLE));
+            printf("sent progress %.1f %.1f %.1f\n", pp.x, pp.y, pp.z);
         }
         if (joined && pickup.atMs >= 0 && !pickup.done && since >= (DWORD)pickup.atMs)
         {
@@ -282,6 +313,7 @@ int main(int argc, char** argv)
         {
             Packets::System::PlayerHandshake hs;
             static_cast<Packet&>(hs).SerializeRead(rs);
+            myId = hs.yourid.value();
             printf("OK joined as player %u (%u ms after hello)\n", (unsigned)hs.yourid.value(),
                 (unsigned)(GetTickCount() - start));
             joined = true;
@@ -358,9 +390,14 @@ int main(int argc, char** argv)
             rs.SerializeBits(serverTime, 32);
             Packets::World::SceneState ss;
             if (static_cast<Packet&>(ss).SerializeRead(rs))
+            {
                 printf("host scene %s, host at %.1f %.1f %.1f area %u\n",
-                    ss.kind == 2 ? "CUTSCENE started" : ss.kind == 1 ? "SCRIPTED scene started" : "ENDED", ss.x, ss.y, ss.z,
-                    ss.area);
+                    ss.kind == 3 ? "WATCHING (garage)" : ss.kind == 2 ? "CUTSCENE started" : ss.kind == 1 ? "SCRIPTED scene started" : "ENDED",
+                    ss.x, ss.y, ss.z, ss.area);
+                if (ss.kind == 3)
+                    printf("  host camera %.1f %.1f %.1f looking at %.1f %.1f %.1f\n", ss.camX, ss.camY, ss.camZ, ss.lookX,
+                        ss.lookY, ss.lookZ);
+            }
         }
         else if (t == (uint32_t)ePacketType::ADD_MESSAGE_GXT)
         {
@@ -379,6 +416,11 @@ int main(int argc, char** argv)
             {
                 CVector p = tp.pos;
                 printf("host teleports player %u to %.1f %.1f %.1f\n", tp.playerid.value(), p.x, p.y, p.z);
+                if (tp.playerid.value() == myId && sendOnFoot)
+                {
+                    // stand where the host's script put us from now on
+                    footPos[0] = p.x, footPos[1] = p.y, footPos[2] = p.z;
+                }
             }
         }
         else if (t == (uint32_t)ePacketType::OPCODE_SYNC)
@@ -413,6 +455,23 @@ int main(int argc, char** argv)
             Packets::World::WantedLevel wl;
             if (static_cast<Packet&>(wl).SerializeRead(rs))
                 printf("crew wanted level is now %u\n", (unsigned)wl.level);
+        }
+        else if (t == (uint32_t)ePacketType::VEHICLE_HYDRAULICS)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Vehicles::VehicleHydraulics vh;
+            if (static_cast<Packet&>(vh).SerializeRead(rs))
+                printf("hydraulics %s\n", vh.raised ? "raised" : "lowered");
+        }
+        else if (t == (uint32_t)ePacketType::PLAYER_PROGRESS)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Players::PlayerProgress pp;
+            if (static_cast<Packet&>(pp).SerializeRead(rs))
+                printf("saved progress came back: %.1f %.1f %.1f area %u, health %.0f armour %.0f $%d, %d weapons, %d stats\n",
+                    pp.x, pp.y, pp.z, pp.area, pp.health, pp.armour, pp.money, pp.weaponCount, pp.statCount);
         }
         else if (t == (uint32_t)ePacketType::PLAYER_DISCONNECTED)
         {
