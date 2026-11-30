@@ -11,6 +11,7 @@ export WINEDEBUG="${WINEDEBUG:--all}"
 
 if [ ! -d "$WINEPREFIX/drive_c" ]; then
     echo "Setting up a Wine prefix for KurnulCoop in $WINEPREFIX (first run only)..."
+    mkdir -p "$WINEPREFIX"  # Wine won't make the folders above it
     WINEARCH=win64 wineboot -i >/dev/null 2>&1
 fi
 ln -sfn "$game" "$WINEPREFIX/drive_c/kurnulcoop"
