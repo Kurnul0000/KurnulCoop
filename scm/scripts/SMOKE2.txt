@@ -1065,6 +1065,7 @@ Char.SetAnimGroup(35@, "FATMAN")
 Char.SetCantBeDraggedOut(35@, True)
 Char.SetStayInCarWhenJacked(35@, True)
 Char.SetGetOutUpsideDownCar(35@, False)
+gosub @SMOKE2_COOP_SEAT
 124@ = DecisionMakerChar.Copy(-1)
 DecisionMakerChar.ClearEventResponse(124@, 79)
 Char.SetDecisionMaker(35@, 124@)
@@ -2172,4 +2173,19 @@ $timer_mobile_start = Clock.GetGameTimer()
 $onmission = 0
 Mission.Finish
 return 
+
+:SMOKE2_COOP_SEAT
+// the other players ride along in the back (Smoke has the front seat, the host drives)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        if
+            not Car.IsDead(34@)
+        then
+            Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[$temp_int], 34@, 1)
+        end
+    end
+end
+return
 

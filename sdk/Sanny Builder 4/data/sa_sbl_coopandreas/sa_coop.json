@@ -64800,6 +64800,31 @@
                         "is_static": true
                     },
                     "short_desc": "Host only: a small '<nickname>: checkpoint passed/total' line for the other players"
+                },
+                {
+                    "input": [
+                        {
+                            "name": "player",
+                            "type": "Char"
+                        },
+                        {
+                            "name": "vehicle",
+                            "type": "Car"
+                        },
+                        {
+                            "name": "seat",
+                            "type": "int"
+                        }
+                    ],
+                    "id": "1D23",
+                    "name": "COOP_WARP_NETWORK_PLAYER_INTO_CAR",
+                    "num_params": 3,
+                    "class": "Coop",
+                    "member": "WarpNetworkPlayerIntoCar",
+                    "attrs": {
+                        "is_static": true
+                    },
+                    "short_desc": "Host only: puts another player into a seat of a car on their own game (-1 = driver)"
                 }
             ]
         }

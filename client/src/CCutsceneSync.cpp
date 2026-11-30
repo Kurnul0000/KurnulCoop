@@ -137,8 +137,48 @@ void DrawCentered(const std::string& text, int y, D3DCOLOR color)
 }
 }  // namespace
 
+namespace
+{
+// CJ in cutscenes is the character the host picked: the cutscene's CJ object (MODEL_CSPLAY) is
+// made with the host's model instead, with KURNULCOOP_CUTSCENE_SKIN=1 (try-out: it looks stretched).
+int HostModel()
+{
+    if (CLocalPlayer::m_bIsHost || !CNetwork::m_bAuthenticated)
+    {
+        CPlayerPed* me = FindPlayerPed(0);
+        return me ? me->m_nModelIndex : 0;
+    }
+    for (auto* player : CNetworkPlayerManager::m_pPlayers)
+        if (player->m_bIsHost && player->m_pPed)
+            return player->m_pPed->m_nModelIndex;
+    return 0;
+}
+
+CCutsceneObject* __cdecl CreateCutsceneObject_Hook(int modelId)
+{
+    static bool enabled = [] {
+        // off unless asked for: the cutscene animations are made for CJ's cutscene model, and
+        // on the regular character models they come out badly stretched
+        const char* v = getenv("KURNULCOOP_CUTSCENE_SKIN");
+        return v && v[0] == '1';
+    }();
+    if (enabled && modelId == MODEL_CSPLAY)
+    {
+        int model = HostModel();
+        CBaseModelInfo* info = model > 1 ? CModelInfo::GetModelInfo(model) : nullptr;
+        if (info && info->m_pRwObject && CStreaming::ms_aInfoForModel[model].m_nLoadState == LOADSTATE_LOADED)
+        {
+            logger::info("cutscene CJ is the host's character (model %d)", model);
+            modelId = model;
+        }
+    }
+    return CCutsceneMgr::CreateCutsceneObject(modelId);
+}
+}  // namespace (cutscene character)
+
 void CCutsceneSync::InstallHooks()
 {
+    patch::RedirectCall(0x5B1232, CreateCutsceneObject_Hook);
     patch::RedirectCall(0x4976BC, HasCutsceneLoaded_UpdateCompareFlag);
 }
 

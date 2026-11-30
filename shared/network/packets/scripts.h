@@ -204,6 +204,30 @@ private:
     }
 };
 
+// The host's mission puts another player into a car seat (they're in control of their own
+// character, so their own game does it): -1 = driver, 0+ = passenger seat.
+class WarpPlayerIntoCar : public Packet
+{
+    DEFINE_PACKET_TYPE(WarpPlayerIntoCar, ePacketType::WARP_PLAYER_INTO_CAR, ePacketChannel::SCRIPT);
+
+public:
+    playerid_t playerid{};
+    vehicleid_t vehicleid{};
+    int8_t seat = 0;
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_playerid(stream, playerid);
+        serialize_vehicleid(stream, vehicleid);
+        int s = seat;
+        serialize_int(stream, s, -1, 7);
+        seat = (int8_t)s;
+        return true;
+    }
+};
+
 class OpCodeSync : public Packet
 {
     DEFINE_PACKET_TYPE(OpCodeSync, ePacketType::OPCODE_SYNC, ePacketChannel::SCRIPT);

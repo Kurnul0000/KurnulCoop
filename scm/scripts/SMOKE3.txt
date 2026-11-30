@@ -806,6 +806,7 @@ if
 goto_if_false @SMOKE3_5820
 Text.ClearPrints
 54@ = Car.Create(468, 1778.624, -1939.905, 12.5598)
+gosub @SMOKE3_COOP_BIKE
 Car.SetHeading(54@, 176.7993)
 Car.SetHealth(54@, 10000)
 Car.SetCanBurstTires(54@, False)
@@ -1317,6 +1318,7 @@ if
   114@ == 0
 goto_if_false @SMOKE3_9177
 54@ = Car.Create(468, 1778.624, -1939.905, 12.5598)
+gosub @SMOKE3_COOP_BIKE
 Car.SetHeading(54@, 176.7993)
 Car.SetHealth(54@, 10000)
 Car.SetProofs(54@, True, True, True, True, True)
@@ -3203,3 +3205,26 @@ for $temp_int = 0 to 2
     end
 end
 return
+
+:SMOKE3_COOP_BIKE
+// Smoke rides on the back of CJ's bike, so the others get a bike of their own to chase the train
+if
+    Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[0])
+then
+    if
+        not Car.DoesExist(610@)
+    then
+        610@ = Car.Create(468, 1775.4, -1939.905, 12.5598)
+        Car.SetHeading(610@, 176.7993)
+        Car.SetHealth(610@, 10000)
+        Car.SetCanBurstTires(610@, False)
+        Car.ChangeColor(610@, 3, 3)
+    end
+    if
+        not Car.IsDead(610@)
+    then
+        Coop.WarpNetworkPlayerIntoCar($NETWORK_PLAYER[0], 610@, -1)
+    end
+end
+return
+

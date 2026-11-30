@@ -61,6 +61,25 @@ void __fastcall DamagedBy_UpdateCompareFlag(CRunningScript* script, int, bool re
     }
     script->UpdateCompareFlag(result);
 }
+// GET_GROUP_SIZE counts the members of a group (0x472F98 calls the counter). The other players
+// count as members of the host's own group: missions that want N recruits in the car are happy
+// with fewer when a player takes a seat ("you need 3 homies" = 2 homies and your friend).
+int __fastcall CountGroupMembers_Hook(void* group)
+{
+    int count = plugin::CallMethodAndReturn<int, 0x5F6AA0>(group);
+    if (!CLocalPlayer::m_bIsHost || !CNetwork::m_bAuthenticated)
+        return count;
+    CPlayerPed* host = FindPlayerPed(0);
+    if (!host || !host->m_pPlayerData)
+        return count;
+    uintptr_t hostGroup = 0xC09928 + host->m_pPlayerData->m_nPlayerGroup * 0x2D4;
+    if (reinterpret_cast<uintptr_t>(group) != hostGroup)
+        return count;
+    for (auto* player : CNetworkPlayerManager::m_pPlayers)
+        if (player->m_pPed)
+            count++;
+    return count;
+}
 }  // namespace
 
 void CMissionCoop::InstallHooks()
@@ -69,4 +88,5 @@ void CMissionCoop::InstallHooks()
     g_original1300 = table[13];
     patch::SetPointer(reinterpret_cast<uintptr_t>(&table[13]), reinterpret_cast<void*>(&Commands1300));
     patch::RedirectCall(0x48D07E, DamagedBy_UpdateCompareFlag);
+    patch::RedirectCall(0x472F98, CountGroupMembers_Hook);
 }

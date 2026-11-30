@@ -162,3 +162,10 @@ PACKET_HANDLER(ePacketType::CUTSCENE_TIME, Packets::Scripts::CutsceneTime* pCuts
     if (pNetworkPlayer->m_bIsHost)  // only the host's cutscene sets the pace
         GetPacketFactory().SendToAll(*pCutsceneTime, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::WARP_PLAYER_INTO_CAR, Packets::Scripts::WarpPlayerIntoCar* pWarp, CNetworkPlayer* pNetworkPlayer)
+{
+    if (pNetworkPlayer->m_bIsHost)
+        if (auto pTarget = CNetworkPlayerManager::GetPlayer(pWarp->playerid))
+            GetPacketFactory().Send(*pWarp, pTarget);
+}

@@ -3403,6 +3403,7 @@ SetBlipVisibleTo,1D1F,0,0,("blip: Blip" "char: Char")
 CanScriptControlTrain,1D20,1,0,("train: Car")
 AnnounceWinner,1D21,0,0,("winner: Char")
 AnnounceCheckpoint,1D22,0,0,("racer: Char" "passed: int" "total: int")
+WarpNetworkPlayerIntoCar,1D23,0,0,("player: Char" "vehicle: Car" "seat: int")
 $END
 
 #EOF

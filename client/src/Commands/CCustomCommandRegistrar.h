@@ -29,6 +29,7 @@
 #include "Commands/CCommandCanScriptControlTrain.h"
 #include "Commands/CCommandAnnounceWinner.h"
 #include "Commands/CCommandAnnounceCheckpoint.h"
+#include "Commands/CCommandWarpNetworkPlayerIntoCar.h"
 
 class CCustomCommandRegistrar
 {
@@ -63,5 +64,6 @@ public:
 		CCustomCommandMgr::RegisterCommand(0x1D20, new CCommandCanScriptControlTrain());
 		CCustomCommandMgr::RegisterCommand(0x1D21, new CCommandAnnounceWinner());
 		CCustomCommandMgr::RegisterCommand(0x1D22, new CCommandAnnounceCheckpoint());
+		CCustomCommandMgr::RegisterCommand(0x1D23, new CCommandWarpNetworkPlayerIntoCar());
 	}
 };
