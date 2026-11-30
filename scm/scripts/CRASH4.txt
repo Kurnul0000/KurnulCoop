@@ -3,6 +3,7 @@
 
 :CRASH4
 script_name 'CRASH4'
+Coop.EnableSyncingThisScript()
 gosub @CRASH4_47
 if 
   has_deatharrest_been_executed 
@@ -44,6 +45,7 @@ $flag_bought_gun_for_doberman = 0
 73@ = 0
 74@ = 0
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 wait 0
 Text.ClearThisPrintBigNow(TextStyle.Middle)
 wait 1000
@@ -115,6 +117,8 @@ goto @CRASH4_730
 
 :CRASH4_754
 Text.PrintNow('AMUHLP', 10000, 1)
+78@s = 'AMUHLP'
+gosub @CRASH4_COOP_PRINT
 skip_cutscene_start_internal @CRASH4_814
 TIMERA = 0
 
@@ -199,6 +203,8 @@ goto @CRASH4_1412
 
 :CRASH4_1436
 Text.PrintNow('CM2_10', 20000, 1)
+78@s = 'CM2_10'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_1459
@@ -213,6 +219,8 @@ Text.ClearThisPrint('CM2_10')
 Camera.SetFixedPosition(1916.77, -1130.479, 26.9978, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1917.738, -1130.27, 26.8593, SwitchType.JumpCut)
 Text.PrintNow('CM2_11', 20000, 1)
+78@s = 'CM2_11'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_1574
@@ -370,6 +378,8 @@ Game.CanTriggerGangWarWhenOnAMission(True)
 Game.SetGangWarsActive(True)
 $flag_gang_war_active = 1
 Text.PrintNow('CM2_3', 8000, 1)
+78@s = 'CM2_3'
+gosub @CRASH4_COOP_PRINT
 45@ = Blip.AddSpriteForCoord(62, 1932.351, -1189.647, 19.063)
 
 :CRASH4_2552
@@ -416,6 +426,8 @@ goto @CRASH4_2552
 :CRASH4_2804
 Blip.Remove(52@)
 Text.PrintNow('CM2_5', 8000, 1)
+78@s = 'CM2_5'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_2832
@@ -430,6 +442,8 @@ if
   46@ == 0
 goto_if_false @CRASH4_2915
 Text.PrintNow('CM2_6', 8000, 1)
+78@s = 'CM2_6'
+gosub @CRASH4_COOP_PRINT
 46@ = 1
 
 :CRASH4_2915
@@ -441,6 +455,8 @@ if
 goto_if_false @CRASH4_2974
 Text.ClearThisPrint('CM2_6')
 Text.PrintNow('CM2_5', 8000, 1)
+78@s = 'CM2_5'
+gosub @CRASH4_COOP_PRINT
 46@ = 0
 
 :CRASH4_2974
@@ -451,6 +467,8 @@ if
   TIMERA >= 60000
 goto_if_false @CRASH4_3036
 Text.PrintNow('CM2_5', 8000, 1)
+78@s = 'CM2_5'
+gosub @CRASH4_COOP_PRINT
 73@ = 1
 
 :CRASH4_3036
@@ -484,6 +502,8 @@ if
   46@ == 0
 goto_if_false @CRASH4_3234
 Text.PrintNow('CM2_6', 8000, 1)
+78@s = 'CM2_6'
+gosub @CRASH4_COOP_PRINT
 46@ = 1
 
 :CRASH4_3234
@@ -497,6 +517,8 @@ if
   66@ == 0
 goto_if_false @CRASH4_3306
 Text.PrintNow('CM2_17', 8000, 1)
+78@s = 'CM2_17'
+gosub @CRASH4_COOP_PRINT
 66@ = 1
 
 :CRASH4_3306
@@ -526,6 +548,8 @@ if
   65@ == 0
 goto_if_false @CRASH4_3435
 Text.PrintNow('CM2_16', 8000, 1)
+78@s = 'CM2_16'
+gosub @CRASH4_COOP_PRINT
 65@ = 1
 
 :CRASH4_3435
@@ -636,6 +660,8 @@ skip_cutscene_start_internal @CRASH4_4675
 
 :CRASH4_4145
 Text.PrintNow('CM2_12', 20000, 1)
+78@s = 'CM2_12'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_4168
@@ -650,6 +676,8 @@ Text.ClearThisPrint('CM2_12')
 Camera.SetFixedPosition(1891.889, -1163.394, 25.5792, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1892.865, -1163.187, 25.5167, SwitchType.JumpCut)
 Text.PrintNow('CM2_13', 20000, 1)
+78@s = 'CM2_13'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_4283
@@ -662,6 +690,8 @@ goto @CRASH4_4283
 :CRASH4_4313
 Text.ClearThisPrint('CM2_13')
 Text.PrintNow('CM2_14', 20000, 1)
+78@s = 'CM2_14'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_4347
@@ -676,6 +706,8 @@ Text.ClearThisPrint('CM2_14')
 Camera.SetFixedPosition(1859.828, -1136.18, 33.7679, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1860.751, -1136.463, 33.508, SwitchType.JumpCut)
 Text.PrintNow('CM2_15', 20000, 1)
+78@s = 'CM2_15'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_4462
@@ -688,6 +720,8 @@ goto @CRASH4_4462
 :CRASH4_4492
 Text.ClearThisPrint('CM2_15')
 Text.PrintNow('CM2_20', 20000, 1)
+78@s = 'CM2_20'
+gosub @CRASH4_COOP_PRINT
 TIMERA = 0
 
 :CRASH4_4526
@@ -813,6 +847,8 @@ if
   $flag_end_guy_audio_crash4 == 0
 goto_if_false @CRASH4_5205
 Text.PrintNow('CRA2_ZA', 10000, 1)
+78@s = 'CRA2_ZA'
+gosub @CRASH4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.StartFacialTalk(34@, 999999)
 goto @CRASH4_5308
@@ -822,6 +858,8 @@ if
   $flag_end_guy_audio_crash4 == 1
 goto_if_false @CRASH4_5260
 Text.PrintNow('CRA2_ZB', 10000, 1)
+78@s = 'CRA2_ZB'
+gosub @CRASH4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.StartFacialTalk(34@, 999999)
 goto @CRASH4_5308
@@ -831,6 +869,8 @@ if
   $flag_end_guy_audio_crash4 == 2
 goto_if_false @CRASH4_5308
 Text.PrintNow('CRA2_ZC', 10000, 1)
+78@s = 'CRA2_ZC'
+gosub @CRASH4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.StartFacialTalk(34@, 999999)
 
@@ -993,6 +1033,8 @@ $flag_end_guy_audio_crash4 = 0
 
 :CRASH4_6072
 Text.PrintNow('CM2_8', 8000, 1)
+78@s = 'CM2_8'
+gosub @CRASH4_COOP_PRINT
 
 :CRASH4_6088
 if 
@@ -1095,3 +1137,13 @@ DecisionMaker.Remove(43@)
 Mission.Finish
 return 
 
+:CRASH4_COOP_PRINT
+// the network players see the same text as the host (key in 78@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(78@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

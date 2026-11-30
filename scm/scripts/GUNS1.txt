@@ -3,6 +3,7 @@
 
 :GUNS1
 script_name 'GUNS1'
+Coop.EnableSyncingThisScript()
 gosub @GUNS1_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :GUNS1_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 Camera.SetFadingColor(0, 0, 0)
@@ -409,6 +411,7 @@ Text.ClearPrints
 51@ = 1
 Streaming.LoadScene(2475.0, -1699.0, 15.0)
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Char.SetCoordinates($scplayer, 2473.483, -1686.599, 12.5154)
 Char.SetHeading($scplayer, 14.9748)
 129@ = Sequence.Open()
@@ -634,6 +637,8 @@ Player.GiveClothesOutsideShop($player1, "BALACLAVA", "BALACLAVA", BodyPart.Speci
 Player.BuildModel($player1)
 Text.ClearThisBigPrint('BOXBURG')
 Text.Print('GUNS130', 5000, 1)
+282@s = 'GUNS130'
+gosub @GUNS1_COOP_PRINT
 Camera.DoFade(1, 1000)
 
 :GUNS1_4876
@@ -733,6 +738,8 @@ goto @GUNS1_5278
 
 :GUNS1_5302
 Text.Print('GUNS125', 5000, 1)
+282@s = 'GUNS125'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 
 :GUNS1_5325
@@ -765,6 +772,8 @@ goto @GUNS1_5424
 
 :GUNS1_5448
 Text.Print('GUNS122', 5000, 1)
+282@s = 'GUNS122'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 
 :GUNS1_5471
@@ -779,6 +788,8 @@ if
   not Player.IsWearing($player1, "BALACLAVA", BodyPart.SpecialCostume)
 goto_if_false @GUNS1_5564
 Text.Print('RYD1_37', 5000, 1)
+282@s = 'RYD1_37'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 
 :GUNS1_5564
@@ -794,6 +805,8 @@ Blip.Remove(104@)
 Text.ClearPrints
 105@ = Blip.AddForCoord(2819.9, -1181.7, 25.15)
 Text.Print('GUNS130', 5000, 1)
+282@s = 'GUNS130'
+gosub @GUNS1_COOP_PRINT
 56@ = 1
 51@ = 2
 
@@ -838,6 +851,8 @@ goto_if_false @GUNS1_5856
 :GUNS1_5856
 Text.ClearPrints
 Text.Print('GUNS128', 5000, 1)
+282@s = 'GUNS128'
+gosub @GUNS1_COOP_PRINT
 254@ = 76
 257@ = 0
 Audio.ClearMissionAudio(255@)
@@ -931,6 +946,8 @@ Blip.Remove(104@)
 55@ = 0
 Text.ClearPrints
 Text.Print('GUNS130', 5000, 1)
+282@s = 'GUNS130'
+gosub @GUNS1_COOP_PRINT
 105@ = Blip.AddForCoord(2819.9, -1181.7, 25.15)
 56@ = 1
 
@@ -989,6 +1006,8 @@ goto_if_false @GUNS1_6608
 :GUNS1_6608
 Text.ClearPrints
 Text.Print('GUNS143', 5000, 1)
+282@s = 'GUNS143'
+gosub @GUNS1_COOP_PRINT
 57@ = 1
 
 :GUNS1_6633
@@ -1019,6 +1038,8 @@ if
   8 > 43@
 goto_if_false @GUNS1_6836
 Text.Print('GUNS135', 4000, 1)
+282@s = 'GUNS135'
+gosub @GUNS1_COOP_PRINT
 43@ -= 1
 if 
   0 > 43@
@@ -1292,6 +1313,8 @@ Char.StopFacialTalk(98@)
 
 :GUNS1_8225
 Text.Print('GUNS130', 5000, 1)
+282@s = 'GUNS130'
+gosub @GUNS1_COOP_PRINT
 
 :GUNS1_8241
 goto @GUNS1_8248
@@ -1351,6 +1374,8 @@ goto @GUNS1_8543
 
 :GUNS1_8567
 Text.Print('RYD1_35', 5000, 1)
+282@s = 'RYD1_35'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 
 :GUNS1_8590
@@ -1797,6 +1822,8 @@ Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 109@ = Blip.AddForCoord(2808.0, -1177.0, 26.0)
 Text.Print('RYD1_39', 5000, 1)
+282@s = 'RYD1_39'
+gosub @GUNS1_COOP_PRINT
 if 
   not Char.IsDead(98@)
 goto_if_false @GUNS1_11405
@@ -2323,6 +2350,8 @@ if
 goto_if_false @GUNS1_14535
 Text.ClearPrints
 Text.Print('RYD1_40', 5000, 1)
+282@s = 'RYD1_40'
+gosub @GUNS1_COOP_PRINT
 Text.PrintWithNumber('RYD1_97', 3, 5000, 1)
 91@ = 1
 
@@ -2634,6 +2663,8 @@ goto @GUNS1_16208
 
 :GUNS1_16232
 Text.Print('RYD1_96', 5000, 1)
+282@s = 'RYD1_96'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 
 :GUNS1_16255
@@ -3029,6 +3060,8 @@ goto @GUNS1_17735
 
 :GUNS1_18340
 Text.Print('GUNS134', 3000, 1)
+282@s = 'GUNS134'
+gosub @GUNS1_COOP_PRINT
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
@@ -3140,6 +3173,8 @@ goto @GUNS1_19084
 
 :GUNS1_19054
 Text.Print('RYD1_36', 4000, 1)
+282@s = 'RYD1_36'
+gosub @GUNS1_COOP_PRINT
 278@ = 0
 277@ = 1
 
@@ -3384,6 +3419,8 @@ Hud.SwitchWidescreen(False)
 Camera.RestoreJumpcut
 Char.SetProofs($scplayer, False, False, False, False, False)
 Text.Print('RYD1_44', 4000, 1)
+282@s = 'RYD1_44'
+gosub @GUNS1_COOP_PRINT
 43@ = 0
 goto @GUNS1_21930
 
@@ -3901,6 +3938,8 @@ goto @GUNS1_23282
 
 :GUNS1_23306
 Text.Print('RYD1_96', 5000, 1)
+282@s = 'RYD1_96'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 
 :GUNS1_23329
@@ -3924,6 +3963,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @GUNS1_23457
 Text.Print('GUNS134', 4000, 1)
+282@s = 'GUNS134'
+gosub @GUNS1_COOP_PRINT
 44@ = 1
 
 :GUNS1_23457
@@ -3938,6 +3979,8 @@ if and
   44@ <> 2
 goto_if_false @GUNS1_23525
 Text.Print('GUNS134', 3000, 1)
+282@s = 'GUNS134'
+gosub @GUNS1_COOP_PRINT
 44@ = 2
 
 :GUNS1_23525
@@ -3955,6 +3998,8 @@ if
 goto_if_false @GUNS1_23617
 Text.ClearPrints
 Text.Print('GUNS1_7', 4000, 1)
+282@s = 'GUNS1_7'
+gosub @GUNS1_COOP_PRINT
 44@ = 3
 
 :GUNS1_23617
@@ -3968,6 +4013,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @GUNS1_23678
 Text.Print('GUNS1_7', 4000, 1)
+282@s = 'GUNS1_7'
+gosub @GUNS1_COOP_PRINT
 44@ = 3
 
 :GUNS1_23678
@@ -4066,10 +4113,14 @@ if
   97@ == 0
 goto_if_false @GUNS1_24215
 Text.PrintNow('GUNS147', 5000, 1)
+282@s = 'GUNS147'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_24231
 
 :GUNS1_24215
 Text.PrintNow('RYD1_2', 5000, 1)
+282@s = 'RYD1_2'
+gosub @GUNS1_COOP_PRINT
 
 :GUNS1_24231
 if 
@@ -4323,6 +4374,8 @@ World.SetPedDensityMultiplier(1.0)
 World.SetCarDensityMultiplier(1.0)
 Text.ClearPrints
 Text.Print('GUNS124', 10000, 1)
+282@s = 'GUNS124'
+gosub @GUNS1_COOP_PRINT
 107@ = Blip.AddForCoord(2742.0, -2008.0, 13.0)
 68@ = 1
 
@@ -4379,6 +4432,8 @@ goto @GUNS1_25818
 
 :GUNS1_25842
 Text.Print('RYD1_32', 5000, 1)
+282@s = 'RYD1_32'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40642
 goto @GUNS1_25897
 
@@ -4466,6 +4521,8 @@ if
   89@ == 0
 goto_if_false @GUNS1_26381
 Text.Print('GUNS146', 10000, 1)
+282@s = 'GUNS146'
+gosub @GUNS1_COOP_PRINT
 89@ = 1
 
 :GUNS1_26381
@@ -4512,10 +4569,14 @@ if
   97@ == 0
 goto_if_false @GUNS1_26613
 Text.Print('RYD1_40', 5000, 1)
+282@s = 'RYD1_40'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_26629
 
 :GUNS1_26613
 Text.Print('RYD1_2', 5000, 1)
+282@s = 'RYD1_2'
+gosub @GUNS1_COOP_PRINT
 
 :GUNS1_26629
 56@ = 1
@@ -5202,6 +5263,8 @@ goto @GUNS1_29257
 :GUNS1_30604
 264@ = 0
 Text.Print('GUNS123', 10000, 1)
+282@s = 'GUNS123'
+gosub @GUNS1_COOP_PRINT
 106@ = Blip.AddSpriteForCoord(63, 2067.4, -1831.2, 13.5)
 71@ = 1
 69@ = 1
@@ -5330,6 +5393,8 @@ goto @GUNS1_31057
 :GUNS1_31288
 Text.ClearPrints
 Text.Print('GUNS124', 10000, 1)
+282@s = 'GUNS124'
+gosub @GUNS1_COOP_PRINT
 107@ = Blip.AddForCoord(2742.0, -2008.0, 13.0)
 68@ = 1
 
@@ -5503,6 +5568,8 @@ goto @GUNS1_32167
 :GUNS1_32149
 Text.ClearPrints
 Text.Print('RYD1_44', 4000, 1)
+282@s = 'RYD1_44'
+gosub @GUNS1_COOP_PRINT
 
 :GUNS1_32167
 if 
@@ -6110,6 +6177,8 @@ goto_if_false @GUNS1_35290
 :GUNS1_35290
 Text.ClearPrints
 Text.Print('GUNS128', 2000, 1)
+282@s = 'GUNS128'
+gosub @GUNS1_COOP_PRINT
 Player.SetGroupToFollowNever($player1, True)
 104@ = Blip.AddForCar(102@)
 Blip.SetAsFriendly(104@, True)
@@ -6164,6 +6233,8 @@ goto_if_false @GUNS1_35557
 :GUNS1_35557
 Text.ClearPrints
 Text.Print('GUNS143', 2000, 1)
+282@s = 'GUNS143'
+gosub @GUNS1_COOP_PRINT
 108@ = Blip.AddForChar(98@)
 Blip.SetAsFriendly(108@, True)
 264@ = 99
@@ -6212,6 +6283,8 @@ if
 goto_if_false @GUNS1_39749
 Text.ClearPrints
 Text.Print('RYD1_34', 3000, 1)
+282@s = 'RYD1_34'
+gosub @GUNS1_COOP_PRINT
 if 
   Char.LocateStoppedInCar3D($scplayer, 2741.241, -2011.274, 13.5869, 2.9, 3.2, 5.0, False)
 goto_if_false @GUNS1_39672
@@ -6997,6 +7070,8 @@ Text.ClearPrints
 69@ = 1
 Text.ClearPrints
 Text.Print('GUNS123', 5000, 1)
+282@s = 'GUNS123'
+gosub @GUNS1_COOP_PRINT
 if 
   78@ == 1
 goto_if_false @GUNS1_40227
@@ -7015,6 +7090,8 @@ if
   11 > 43@
 goto_if_false @GUNS1_40332
 Text.Print('GUNS135', 4000, 1)
+282@s = 'GUNS135'
+gosub @GUNS1_COOP_PRINT
 43@ -= 1
 if 
   0 > 43@
@@ -7041,10 +7118,14 @@ if
 goto_if_false @GUNS1_40448
 wait 3000
 Text.Print('GUNS124', 5000, 1)
+282@s = 'GUNS124'
+gosub @GUNS1_COOP_PRINT
 goto @GUNS1_40464
 
 :GUNS1_40448
 Text.Print('GUNS124', 5000, 1)
+282@s = 'GUNS124'
+gosub @GUNS1_COOP_PRINT
 
 :GUNS1_40464
 if 
@@ -7174,3 +7255,13 @@ Path.SwitchPedRoadsBackToOriginal(2775.0, -1196.4, 20.0, 2840.0, -1141.0, 35.0)
 Mission.Finish
 return 
 
+:GUNS1_COOP_PRINT
+// the network players see the same text as the host (key in 282@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(282@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -1,11 +1,10 @@
 //-------------Mission 25---------------
 // Originally: Catalyst
-Coop.AddChatMessage("{ffff00}[CoopAndreas Warning]{ffffff} This mission is currently unsupported and not recommended to play!")
-Coop.AddChatMessage("{ffff00}[CoopAndreas Warning]{ffffff} It may cause desyncs, crashes, or other unexpected behavior!")
 
 
 :RYDER3
 script_name 'RYDER3'
+Coop.EnableSyncingThisScript()
 gosub @RYDER3_47
 if 
   has_deatharrest_been_executed 
@@ -18,6 +17,7 @@ terminate_this_script
 
 :RYDER3_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Game.MakeRoomInPlayerGangForMissionPeds(1)
 89@ = 0
@@ -284,6 +284,8 @@ Camera.SetFixedPosition(2473.642, -1674.005, 13.6679, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2473.833, -1674.969, 13.4843, SwitchType.JumpCut)
 gosub @RYDER3_19023
 Text.PrintNow('RYD3_Z', 6000, 1)
+186@s = 'RYD3_Z'
+gosub @RYDER3_COOP_PRINT
 TIMERB = 0
 
 :RYDER3_2200
@@ -439,6 +441,8 @@ goto_if_false @RYDER3_3681
 Blip.ChangeDisplay(99@, BlipDisplay.Neither)
 Blip.ChangeDisplay(34@, BlipDisplay.Both)
 Text.PrintNow('RYD3_Z', 6000, 1)
+186@s = 'RYD3_Z'
+gosub @RYDER3_COOP_PRINT
 101@ = 1
 
 :RYDER3_3681
@@ -492,6 +496,8 @@ if and
   101@ == 2
 goto_if_false @RYDER3_4007
 Text.PrintNow('RYD3_Q', 4000, 1)
+186@s = 'RYD3_Q'
+gosub @RYDER3_COOP_PRINT
 101@ = 0
 
 :RYDER3_4007
@@ -900,6 +906,8 @@ if
   not Char.IsInCar($scplayer, 108@)
 goto_if_false @RYDER3_6379
 Text.PrintNow('RYD3_Q', 5000, 1)
+186@s = 'RYD3_Q'
+gosub @RYDER3_COOP_PRINT
 if 
   39@ == 0
 goto_if_false @RYDER3_6372
@@ -1010,6 +1018,8 @@ if or
   not Char.IsDead(133@)
 goto_if_false @RYDER3_6917
 Text.PrintNow('RYD3_M', 5000, 1)
+186@s = 'RYD3_M'
+gosub @RYDER3_COOP_PRINT
 
 :RYDER3_6917
 89@ += 1
@@ -1207,6 +1217,8 @@ Sequence.Clear(159@)
 :RYDER3_8102
 gosub @RYDER3_19023
 Text.PrintNow('RYD3_2', 3000, 1)
+186@s = 'RYD3_2'
+gosub @RYDER3_COOP_PRINT
 wait 1000
 TIMERB = 0
 
@@ -1226,6 +1238,8 @@ goto @RYDER3_8137
 :RYDER3_8191
 gosub @RYDER3_18958
 Text.PrintNow('RYD3_DA', 3000, 1)
+186@s = 'RYD3_DA'
+gosub @RYDER3_COOP_PRINT
 set_lvar_text_label 106@s = 'RYD3_DA'
 set_lvar_int_to_constant 96@ = 34018
 gosub @RYDER3_20106
@@ -1358,6 +1372,8 @@ if and
   85@ == 0
 goto_if_false @RYDER3_9159
 Text.PrintNow('RYD3_1', 4000, 1)
+186@s = 'RYD3_1'
+gosub @RYDER3_COOP_PRINT
 85@ = 1
 
 :RYDER3_9159
@@ -1546,6 +1562,8 @@ goto @RYDER3_10266
 :RYDER3_10292
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_FA', 2000, 1)
+186@s = 'RYD3_FA'
+gosub @RYDER3_COOP_PRINT
 wait 2000
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(34023, 1)
@@ -1560,6 +1578,8 @@ goto @RYDER3_10330
 :RYDER3_10356
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_FB', 4000, 1)
+186@s = 'RYD3_FB'
+gosub @RYDER3_COOP_PRINT
 wait 4000
 if 
   not Car.IsDead(129@)
@@ -2151,6 +2171,8 @@ goto @RYDER3_14479
 :RYDER3_14505
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_JG', 2000, 1)
+186@s = 'RYD3_JG'
+gosub @RYDER3_COOP_PRINT
 goto @RYDER3_14591
 
 :RYDER3_14532
@@ -2167,6 +2189,8 @@ goto @RYDER3_14545
 :RYDER3_14571
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_HN', 2000, 1)
+186@s = 'RYD3_HN'
+gosub @RYDER3_COOP_PRINT
 
 :RYDER3_14591
 wait 4000
@@ -2244,6 +2268,8 @@ goto @RYDER3_14867
 :RYDER3_14908
 gosub @RYDER3_19023
 Text.PrintNow('RYD3_T', 4000, 1)
+186@s = 'RYD3_T'
+gosub @RYDER3_COOP_PRINT
 goto @RYDER3_18057
 
 :RYDER3_14938
@@ -2284,6 +2310,8 @@ Task.ToggleDuck($ryder, True)
 
 :RYDER3_15162
 Text.PrintNow('RYD3_13', 7000, 1)
+186@s = 'RYD3_13'
+gosub @RYDER3_COOP_PRINT
 89@ += 1
 39@ = 0
 
@@ -2298,6 +2326,8 @@ if
   not Char.IsInCar($scplayer, 108@)
 goto_if_false @RYDER3_15313
 Text.PrintNow('RYD3_Q', 5000, 1)
+186@s = 'RYD3_Q'
+gosub @RYDER3_COOP_PRINT
 if 
   39@ == 0
 goto_if_false @RYDER3_15306
@@ -2459,6 +2489,8 @@ Task.TogglePedThreatScanner($ryder, True, True, True)
 Char.SetDecisionMaker($ryder, 72@)
 Task.ToggleDuck($ryder, True)
 Text.PrintNow('RYD3_I', 7000, 1)
+186@s = 'RYD3_I'
+gosub @RYDER3_COOP_PRINT
 34@ = Blip.AddForCoord(2067.463, -1831.67, 12.5527)
 103@ = 0
 
@@ -2469,6 +2501,8 @@ if and
   104@ == 0
 goto_if_false @RYDER3_16374
 Text.PrintNow('RYD3101', 7000, 1)
+186@s = 'RYD3101'
+gosub @RYDER3_COOP_PRINT
 104@ = 1
 
 :RYDER3_16374
@@ -2541,6 +2575,8 @@ goto @RYDER3_16772
 :RYDER3_16798
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_MA', 8000, 1)
+186@s = 'RYD3_MA'
+gosub @RYDER3_COOP_PRINT
 TIMERB = 0
 
 :RYDER3_16825
@@ -2565,6 +2601,8 @@ goto @RYDER3_16866
 :RYDER3_16892
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_MB', 8000, 1)
+186@s = 'RYD3_MB'
+gosub @RYDER3_COOP_PRINT
 TIMERB = 0
 
 :RYDER3_16919
@@ -2589,6 +2627,8 @@ goto @RYDER3_16960
 :RYDER3_16986
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_MC', 8000, 1)
+186@s = 'RYD3_MC'
+gosub @RYDER3_COOP_PRINT
 TIMERB = 0
 
 :RYDER3_17013
@@ -2636,6 +2676,8 @@ goto @RYDER3_17237
 :RYDER3_17263
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_MD', 8000, 1)
+186@s = 'RYD3_MD'
+gosub @RYDER3_COOP_PRINT
 TIMERB = 0
 
 :RYDER3_17290
@@ -2716,6 +2758,8 @@ goto @RYDER3_17844
 :RYDER3_17870
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('RYD3_ME', 8000, 1)
+186@s = 'RYD3_ME'
+gosub @RYDER3_COOP_PRINT
 TIMERB = 0
 
 :RYDER3_17897
@@ -2743,6 +2787,8 @@ if
   Car.IsDead(108@)
 goto_if_false @RYDER3_18004
 Text.PrintNow('RYD3_14', 5000, 1)
+186@s = 'RYD3_14'
+gosub @RYDER3_COOP_PRINT
 goto @RYDER3_18057
 
 :RYDER3_18004
@@ -2750,6 +2796,8 @@ if
   Char.IsDead($ryder)
 goto_if_false @RYDER3_18043
 Text.PrintNow('RYD3_B', 5000, 1)
+186@s = 'RYD3_B'
+gosub @RYDER3_COOP_PRINT
 goto @RYDER3_18057
 
 :RYDER3_18043
@@ -3156,3 +3204,13 @@ Text.ClearThisPrint(106@s)
 :RYDER3_20207
 return 
 
+:RYDER3_COOP_PRINT
+// the network players see the same text as the host (key in 186@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(186@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

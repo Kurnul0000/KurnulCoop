@@ -3,6 +3,7 @@
 
 :SWEET7
 script_name 'SWEET7'
+Coop.EnableSyncingThisScript()
 gosub @SWEET7_54
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 
 :SWEET7_54
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('SWEET7')
 $onmission = 1
 wait 0
@@ -394,6 +396,7 @@ Streaming.MarkModelAsNoLongerNeeded(543)
 Hud.SwitchWidescreen(False)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 World.ClearArea(1, 2508.16, -1666.47, 13.0, 10.0)
 Camera.DoFade(1, 1000)
 260@ = Player.GetGroup($player1)
@@ -700,6 +703,8 @@ if
 goto_if_false @SWEET7_5798
 Text.ClearPrints
 Text.PrintNow('TWAR664', 6000, 1)
+552@s = 'TWAR664'
+gosub @SWEET7_COOP_PRINT
 goto @SWEET7_32404
 
 :SWEET7_5798
@@ -770,6 +775,8 @@ if
 goto_if_false @SWEET7_6244
 Text.ClearPrints
 Text.PrintNow('TWAR612', 6000, 1)
+552@s = 'TWAR612'
+gosub @SWEET7_COOP_PRINT
 282@ = 1
 TIMERB = 0
 
@@ -810,6 +817,8 @@ if
 goto_if_false @SWEET7_6450
 Text.ClearPrints
 Text.PrintNow('TWAR618', 6000, 1)
+552@s = 'TWAR618'
+gosub @SWEET7_COOP_PRINT
 goto @SWEET7_32404
 
 :SWEET7_6450
@@ -940,6 +949,8 @@ Blip.Remove(293@)
 Blip.Remove(294@)
 Text.ClearPrints
 Text.PrintNow('TWAR617', 6000, 1)
+552@s = 'TWAR617'
+gosub @SWEET7_COOP_PRINT
 if 
   not Car.IsDead(78@)
 goto_if_false @SWEET7_7160
@@ -1037,6 +1048,8 @@ goto @SWEET7_7682
 :SWEET7_7622
 534@ = 0
 Text.PrintNow('TWAR650', 6000, 1)
+552@s = 'TWAR650'
+gosub @SWEET7_COOP_PRINT
 if 
   not Char.IsDead($sweet)
 goto_if_false @SWEET7_7668
@@ -1080,6 +1093,8 @@ Char.ShutUpForScriptedSpeech($sweet, False)
 
 :SWEET7_7875
 Text.PrintNow('TWAR645', 6000, 1)
+552@s = 'TWAR645'
+gosub @SWEET7_COOP_PRINT
 541@ = 0
 goto @SWEET7_7905
 
@@ -1105,6 +1120,8 @@ goto @SWEET7_8080
 :SWEET7_8043
 534@ = 0
 Text.PrintNow('TWAR650', 6000, 1)
+552@s = 'TWAR650'
+gosub @SWEET7_COOP_PRINT
 542@ = 0
 goto @SWEET7_8080
 
@@ -1355,6 +1372,8 @@ goto @SWEET7_9588
 :SWEET7_9550
 534@ = 0
 Text.PrintNow('TWAR659', 6000, 1)
+552@s = 'TWAR659'
+gosub @SWEET7_COOP_PRINT
 543@ = 999
 goto @SWEET7_9588
 
@@ -1421,6 +1440,8 @@ goto @SWEET7_10115
 :SWEET7_10024
 534@ = 0
 Text.PrintNow('TWAR652', 6000, 1)
+552@s = 'TWAR652'
+gosub @SWEET7_COOP_PRINT
 if 
   not Car.IsDead(78@)
 goto_if_false @SWEET7_10101
@@ -1451,6 +1472,8 @@ goto_if_false @SWEET7_10303
 Text.ClearHelp
 Text.ClearPrints
 Text.PrintNow('TWAR654', 5500, 1)
+552@s = 'TWAR654'
+gosub @SWEET7_COOP_PRINT
 286@ = 1
 TIMERB = 0
 if 
@@ -1552,6 +1575,8 @@ if
 goto_if_false @SWEET7_10809
 Text.ClearPrints
 Text.PrintNow('TWAR638', 10000, 1)
+552@s = 'TWAR638'
+gosub @SWEET7_COOP_PRINT
 goto @SWEET7_32404
 
 :SWEET7_10809
@@ -1566,6 +1591,8 @@ if
 goto_if_false @SWEET7_10882
 Text.ClearPrints
 Text.PrintNow('TWAR648', 6000, 1)
+552@s = 'TWAR648'
+gosub @SWEET7_COOP_PRINT
 goto @SWEET7_32404
 
 :SWEET7_10882
@@ -1617,6 +1644,8 @@ goto @SWEET7_11207
 :SWEET7_11170
 534@ = 0
 Text.PrintNow('TWAR631', 6000, 1)
+552@s = 'TWAR631'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_11207
 
@@ -1648,6 +1677,8 @@ goto @SWEET7_11407
 :SWEET7_11370
 534@ = 0
 Text.PrintNow('TWAR632', 6000, 1)
+552@s = 'TWAR632'
+gosub @SWEET7_COOP_PRINT
 541@ = 0
 goto @SWEET7_11407
 
@@ -1673,6 +1704,8 @@ goto @SWEET7_11582
 :SWEET7_11545
 534@ = 0
 Text.PrintNow('TWAR631', 6000, 1)
+552@s = 'TWAR631'
+gosub @SWEET7_COOP_PRINT
 542@ = 0
 goto @SWEET7_11582
 
@@ -2042,6 +2075,8 @@ Player.SetControl($player1, True)
 133@ = 20
 Text.ClearPrints
 Text.PrintNow('TWAR635', 6000, 1)
+552@s = 'TWAR635'
+gosub @SWEET7_COOP_PRINT
 if 
   not Char.IsDead($sweet)
 goto_if_false @SWEET7_13858
@@ -2117,6 +2152,8 @@ if
 goto_if_false @SWEET7_14303
 Text.ClearPrints
 Text.PrintNow('TWAR633', 8000, 1)
+552@s = 'TWAR633'
+gosub @SWEET7_COOP_PRINT
 goto @SWEET7_32404
 
 :SWEET7_14303
@@ -2419,6 +2456,8 @@ goto @SWEET7_15820
 :SWEET7_15776
 534@ = 0
 Text.PrintNow('TWAR658', 6000, 1)
+552@s = 'TWAR658'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_32404
 goto @SWEET7_15820
@@ -2452,6 +2491,8 @@ goto @SWEET7_16034
 :SWEET7_15990
 534@ = 0
 Text.PrintNow('TWAR619', 6000, 1)
+552@s = 'TWAR619'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_32404
 goto @SWEET7_16034
@@ -2491,6 +2532,8 @@ goto @SWEET7_16273
 :SWEET7_16229
 534@ = 0
 Text.PrintNow('TWAR625', 6000, 1)
+552@s = 'TWAR625'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_32404
 goto @SWEET7_16273
@@ -2531,6 +2574,8 @@ goto @SWEET7_16519
 534@ = 0
 Text.ClearPrints
 Text.PrintNow('TWAR627', 8000, 1)
+552@s = 'TWAR627'
+gosub @SWEET7_COOP_PRINT
 Char.Delete(98@)
 539@ = 0
 goto @SWEET7_32404
@@ -2729,6 +2774,8 @@ goto @SWEET7_17914
 :SWEET7_17877
 534@ = 0
 Text.PrintNow('TWAR646', 6000, 1)
+552@s = 'TWAR646'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_17914
 
@@ -2763,6 +2810,8 @@ goto @SWEET7_18133
 534@ = 0
 Text.ClearPrints
 Text.PrintNow('TWAR646', 6000, 1)
+552@s = 'TWAR646'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_18133
 
@@ -2782,6 +2831,8 @@ Blip.SetAsFriendly(43@, True)
 Blip.Remove(271@)
 Text.ClearPrints
 Text.PrintNow('TWAR645', 6000, 1)
+552@s = 'TWAR645'
+gosub @SWEET7_COOP_PRINT
 44@ = 1
 
 :SWEET7_18238
@@ -2796,6 +2847,8 @@ Blip.Remove(43@)
 Game.SetPoliceIgnorePlayer($player1, False)
 Text.ClearPrints
 Text.PrintNow('TWAR647', 8000, 1)
+552@s = 'TWAR647'
+gosub @SWEET7_COOP_PRINT
 44@ = 0
 
 :SWEET7_18332
@@ -3371,6 +3424,8 @@ goto @SWEET7_21915
 
 :SWEET7_21878
 Text.PrintNow('TWAR636', 8000, 1)
+552@s = 'TWAR636'
+gosub @SWEET7_COOP_PRINT
 534@ = 0
 539@ = 0
 goto @SWEET7_21915
@@ -4145,6 +4200,8 @@ goto @SWEET7_26697
 :SWEET7_26660
 534@ = 0
 Text.PrintNow('TWAR626', 6000, 1)
+552@s = 'TWAR626'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_26697
 
@@ -4255,6 +4312,8 @@ goto @SWEET7_27333
 :SWEET7_27296
 534@ = 0
 Text.PrintNow('TWAR629', 6000, 1)
+552@s = 'TWAR629'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_27333
 
@@ -4316,6 +4375,8 @@ goto @SWEET7_27697
 534@ = 0
 Text.ClearPrints
 Text.PrintNow('TWAR629', 6000, 1)
+552@s = 'TWAR629'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_27697
 
@@ -4438,6 +4499,8 @@ goto @SWEET7_28441
 :SWEET7_28404
 534@ = 0
 Text.PrintNow('TWAR628', 6000, 1)
+552@s = 'TWAR628'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_28441
 
@@ -4455,6 +4518,8 @@ goto_if_false @SWEET7_28572
 Blip.SetAsFriendly(43@, True)
 Text.ClearPrints
 Text.PrintNow('TWAR644', 6000, 1)
+552@s = 'TWAR644'
+gosub @SWEET7_COOP_PRINT
 if 
   Char.IsSittingInCar($sweet, 79@)
 goto_if_false @SWEET7_28550
@@ -4516,6 +4581,8 @@ goto @SWEET7_28901
 534@ = 0
 Text.ClearPrints
 Text.PrintNow('TWAR640', 6000, 1)
+552@s = 'TWAR640'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_28901
 
@@ -4584,6 +4651,8 @@ goto @SWEET7_29309
 :SWEET7_29272
 534@ = 0
 Text.PrintNow('TWAR641', 6000, 1)
+552@s = 'TWAR641'
+gosub @SWEET7_COOP_PRINT
 539@ = 0
 goto @SWEET7_29309
 
@@ -4599,6 +4668,8 @@ Blip.SetAsFriendly(43@, True)
 Blip.Remove(40@)
 Text.ClearPrints
 Text.PrintNow('TWAR643', 6000, 1)
+552@s = 'TWAR643'
+gosub @SWEET7_COOP_PRINT
 44@ = 1
 
 :SWEET7_29391
@@ -4614,6 +4685,8 @@ if
 goto_if_false @SWEET7_29473
 40@ = Blip.AddForChar(98@)
 Text.PrintNow('TWAR641', 6000, 1)
+552@s = 'TWAR641'
+gosub @SWEET7_COOP_PRINT
 
 :SWEET7_29473
 44@ = 0
@@ -4680,6 +4753,8 @@ goto @SWEET7_29893
 :SWEET7_29856
 534@ = 0
 Text.PrintNow('TWAR649', 6000, 1)
+552@s = 'TWAR649'
+gosub @SWEET7_COOP_PRINT
 544@ = 0
 goto @SWEET7_29893
 
@@ -5236,3 +5311,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:SWEET7_COOP_PRINT
+// the network players see the same text as the host (key in 552@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(552@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

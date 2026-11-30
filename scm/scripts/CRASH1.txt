@@ -3,6 +3,7 @@
 
 :CRASH1
 script_name 'CRASH1'
+Coop.EnableSyncingThisScript()
 gosub @CRASH1_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :CRASH1_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 34@ = 0
 35@ = 0
@@ -284,6 +286,8 @@ if
   35@ == 0
 goto_if_false @CRASH1_1900
 Text.PrintNow('CRA1_00', 15000, 1)
+364@s = 'CRA1_00'
+gosub @CRASH1_COOP_PRINT
 gosub @CRASH1_16457
 349@ = 0
 204@ = 0
@@ -313,6 +317,8 @@ if
   35@ == 3
 goto_if_false @CRASH1_2055
 Text.PrintNow('CRA1_01', 5000, 1)
+364@s = 'CRA1_01'
+gosub @CRASH1_COOP_PRINT
 122@ = Blip.AddForCoord(2351.904, -1170.826, 28.5)
 35@ += 1
 
@@ -391,6 +397,8 @@ if
   35@ == 1
 goto_if_false @CRASH1_2533
 Text.PrintNow('CRA1_02', 6000, 1)
+364@s = 'CRA1_02'
+gosub @CRASH1_COOP_PRINT
 set_lvar_int_to_lvar_int 204@ = 45@
 204@ += 7000
 35@ += 1
@@ -429,6 +437,8 @@ if
   209@ == 5
 goto_if_false @CRASH1_2733
 Text.PrintNow('CRA1_04', 3000, 1)
+364@s = 'CRA1_04'
+gosub @CRASH1_COOP_PRINT
 35@ = 99
 
 :CRASH1_2733
@@ -724,6 +734,8 @@ gosub @CRASH1_25459
 56@ = 0
 gosub @CRASH1_33143
 Text.PrintNow('CRA1_05', 4600, 1)
+364@s = 'CRA1_05'
+gosub @CRASH1_COOP_PRINT
 set_lvar_int_to_lvar_int 200@ = 45@
 200@ += 4300
 35@ += 1
@@ -796,6 +808,8 @@ gosub @CRASH1_28246
 set_lvar_int_to_lvar_int 206@ = 45@
 206@ += 9000
 Text.Print('CRA1_06', 4000, 1)
+364@s = 'CRA1_06'
+gosub @CRASH1_COOP_PRINT
 35@ += 1
 
 :CRASH1_4824
@@ -888,6 +902,8 @@ gosub @CRASH1_28246
 set_lvar_int_to_lvar_int 206@ = 45@
 206@ += 9000
 Text.Print('CRA1_06', 4000, 1)
+364@s = 'CRA1_06'
+gosub @CRASH1_COOP_PRINT
 35@ = 9
 
 :CRASH1_5367
@@ -1352,6 +1368,8 @@ if
 goto_if_false @CRASH1_8070
 339@ = 0
 Text.PrintNow('CRA1_10', 5000, 1)
+364@s = 'CRA1_10'
+gosub @CRASH1_COOP_PRINT
 
 :CRASH1_8070
 World.ClearArea(0, 255@, 256@, 257@, 3.0)
@@ -1363,6 +1381,8 @@ if
 goto_if_false @CRASH1_8158
 327@ = 1
 Text.PrintNow('CRA1_09', 4000, 1)
+364@s = 'CRA1_09'
+gosub @CRASH1_COOP_PRINT
 Text.PrintHelp('FIRE_EX')
 
 :CRASH1_8158
@@ -2104,6 +2124,8 @@ goto @CRASH1_12765
 
 :CRASH1_12735
 Text.PrintNow('CRA1_10', 8000, 1)
+364@s = 'CRA1_10'
+gosub @CRASH1_COOP_PRINT
 Player.SetControl($player1, True)
 336@ = 1
 
@@ -2489,6 +2511,8 @@ if
 goto_if_false @CRASH1_15122
 336@ = 1
 Text.PrintNow('CRA1_12', 7000, 1)
+364@s = 'CRA1_12'
+gosub @CRASH1_COOP_PRINT
 Char.RemoveFromGroup(95@)
 Char.ClearTasksImmediately(95@)
 Task.StandStill(95@, -2)
@@ -3236,22 +3260,32 @@ switch_start 214@ total_jumps 5 default_jump 0 @CRASH1_20660 jumps 0 @CRASH1_205
 
 :CRASH1_20545
 Text.PrintNow('CRA1_30', 4000, 1)
+364@s = 'CRA1_30'
+gosub @CRASH1_COOP_PRINT
 goto @CRASH1_20660
 
 :CRASH1_20568
 Text.PrintNow('CRA1_31', 4000, 1)
+364@s = 'CRA1_31'
+gosub @CRASH1_COOP_PRINT
 goto @CRASH1_20660
 
 :CRASH1_20591
 Text.PrintNow('CRA1_32', 4000, 1)
+364@s = 'CRA1_32'
+gosub @CRASH1_COOP_PRINT
 goto @CRASH1_20660
 
 :CRASH1_20614
 Text.PrintNow('CRA1_33', 4000, 1)
+364@s = 'CRA1_33'
+gosub @CRASH1_COOP_PRINT
 goto @CRASH1_20660
 
 :CRASH1_20637
 Text.PrintNow('CRA1_34', 4000, 1)
+364@s = 'CRA1_34'
+gosub @CRASH1_COOP_PRINT
 goto @CRASH1_20660
 
 :CRASH1_20660
@@ -3305,6 +3339,8 @@ Blip.Remove(123@(213@,5i))
   213@ >= 5
 goto_if_false @CRASH1_20938
 Text.PrintNow('CRA1_03', 5000, 1)
+364@s = 'CRA1_03'
+gosub @CRASH1_COOP_PRINT
 313@ = 1
 
 :CRASH1_21013
@@ -4269,6 +4305,8 @@ return
 
 :CRASH1_28246
 Text.PrintNow('CRA1_07', 5000, 1)
+364@s = 'CRA1_07'
+gosub @CRASH1_COOP_PRINT
 $g_Crash1_counterKM1 = 100
 set_lvar_int_to_lvar_int 202@ = 45@
 202@ += 3000
@@ -4322,6 +4360,8 @@ Char.FreezePosition(95@, False)
 211@ = 99
 Hud.ClearCounter($g_Crash1_counterKM1)
 Text.PrintNow('CRA1_50', 5000, 1)
+364@s = 'CRA1_50'
+gosub @CRASH1_COOP_PRINT
 340@ = 1
 285@ = 180.0
 Char.SetHeading(95@, 285@)
@@ -5985,6 +6025,7 @@ goto @CRASH1_39020
 Cutscene.Clear
 Streaming.SetAreaVisible(0)
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 return 
@@ -6266,6 +6307,8 @@ if and
   Char.IsDead(95@)
 goto_if_false @CRASH1_41289
 Text.PrintNow('CRA1_51', 5000, 1)
+364@s = 'CRA1_51'
+gosub @CRASH1_COOP_PRINT
 
 :CRASH1_41289
 return 
@@ -6434,3 +6477,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:CRASH1_COOP_PRINT
+// the network players see the same text as the host (key in 364@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(364@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

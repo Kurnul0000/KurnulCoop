@@ -1,11 +1,10 @@
 //-------------Mission 26---------------
 // Originally: Robbing Uncle Sam
-Coop.AddChatMessage("{ffff00}[CoopAndreas Warning]{ffffff} This mission is currently unsupported and not recommended to play!")
-Coop.AddChatMessage("{ffff00}[CoopAndreas Warning]{ffffff} It may cause desyncs, crashes, or other unexpected behavior!")
 
 
 :RYDER2
 script_name 'RYDER2'
+Coop.EnableSyncingThisScript()
 gosub @RYDER2_47
 if 
   has_deatharrest_been_executed 
@@ -18,6 +17,7 @@ terminate_this_script
 
 :RYDER2_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 34@ = 0
 35@ = 0
@@ -538,6 +538,8 @@ Char.SetDecisionMaker($ryder, 235@)
 DecisionMakerChar.ClearEventResponse(235@, 79)
 Task.LookAtChar($ryder, $scplayer, 999999)
 Text.PrintNow('RY2_03', 7000, 1)
+480@s = 'RY2_03'
+gosub @RYDER2_COOP_PRINT
 49@ = 0
 Char.SetCantBeDraggedOut($ryder, True)
 Char.SetAnimGroup($ryder, "MAN")
@@ -545,6 +547,7 @@ Char.SetCoordinates($scplayer, 2474.87, -1698.465, 12.521)
 Char.SetHeading($scplayer, 4.8941)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, Fade.Out)
 
 :RYDER2_3979
@@ -613,6 +616,8 @@ goto_if_false @RYDER2_4689
 Blip.Remove(120@)
 120@ = Blip.AddForCoord(2699.293, -2395.013, 12.6172)
 Text.PrintNow('RY2_02', 7000, 1)
+480@s = 'RY2_02'
+gosub @RYDER2_COOP_PRINT
 54@ = 0
 35@ += 1
 49@ = 0
@@ -907,6 +912,8 @@ if
   TIMERA > 60000
 goto_if_false @RYDER2_6608
 Text.PrintNow('RY2_03', 7000, 1)
+480@s = 'RY2_03'
+gosub @RYDER2_COOP_PRINT
 49@ = 0
 TIMERA = 0
 
@@ -1660,6 +1667,8 @@ Object.FreezePosition(61@, True)
 
 :RYDER2_11816
 Text.Print('RY2_59', 7000, 1)
+480@s = 'RY2_59'
+gosub @RYDER2_COOP_PRINT
 Blip.Remove(122@)
 122@ = Blip.AddForCoord(2722.075, -2411.271, 12.6198)
 Blip.ChangeColor(122@, BlipColor.Red)
@@ -1848,6 +1857,8 @@ goto_if_false @RYDER2_12999
 123@ = Blip.AddForCoord(2773.101, -2423.418, 12.6269)
 Blip.ChangeColor(123@, BlipColor.Red)
 Text.Print('RY2_60', 7000, 1)
+480@s = 'RY2_60'
+gosub @RYDER2_COOP_PRINT
 54@ = 0
 49@ = 0
 35@ += 1
@@ -2120,6 +2131,8 @@ if
   not Char.IsInCar($scplayer, 99@)
 goto_if_false @RYDER2_14576
 Text.Print('RY2_55', 5000, 1)
+480@s = 'RY2_55'
+gosub @RYDER2_COOP_PRINT
 Blip.Remove(119@)
 119@ = Blip.AddForCar(99@)
 Blip.SetAsFriendly(119@, True)
@@ -2399,6 +2412,8 @@ Blip.Remove(120@)
 
 :RYDER2_16190
 Text.Print('RY2_55', 5000, 1)
+480@s = 'RY2_55'
+gosub @RYDER2_COOP_PRINT
 goto @RYDER2_16283
 
 :RYDER2_16213
@@ -2839,6 +2854,8 @@ Hud.SwitchWidescreen(False)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.PrintNow('RY2_67', 5000, 1)
+480@s = 'RY2_67'
+gosub @RYDER2_COOP_PRINT
 if 
   not Car.IsDead(95@)
 goto_if_false @RYDER2_19329
@@ -2949,6 +2966,8 @@ if
 goto_if_false @RYDER2_19946
 120@ = Blip.AddForCoord(2454.626, -1972.534, 12.5617)
 Text.PrintNow('RY2_66', 6000, 1)
+480@s = 'RY2_66'
+gosub @RYDER2_COOP_PRINT
 
 :RYDER2_19946
 TIMERA = 0
@@ -4806,6 +4825,8 @@ if
 goto_if_false @RYDER2_32115
 37@ = 1
 Text.PrintNow('RY2_22', 5000, 1)
+480@s = 'RY2_22'
+gosub @RYDER2_COOP_PRINT
 
 :RYDER2_32115
 if 
@@ -4825,6 +4846,8 @@ Task.Die($ryder)
 :RYDER2_32186
 37@ = 1
 Text.PrintNow('RY2_25', 5000, 1)
+480@s = 'RY2_25'
+gosub @RYDER2_COOP_PRINT
 
 :RYDER2_32209
 if 
@@ -4838,6 +4861,8 @@ if
 goto_if_false @RYDER2_32289
 37@ = 1
 Text.PrintNow('RY2_40', 5000, 1)
+480@s = 'RY2_40'
+gosub @RYDER2_COOP_PRINT
 goto @RYDER2_32328
 
 :RYDER2_32289
@@ -4846,6 +4871,8 @@ if
 goto_if_false @RYDER2_32328
 37@ = 1
 Text.PrintNow('RY2_40', 5000, 1)
+480@s = 'RY2_40'
+gosub @RYDER2_COOP_PRINT
 
 :RYDER2_32328
 if and
@@ -4902,6 +4929,8 @@ start_new_script @AUDIOL $ryder 0 1 1 0
 :RYDER2_32649
 wait 4000
 Text.PrintNow('RY2_58', 5000, 1)
+480@s = 'RY2_58'
+gosub @RYDER2_COOP_PRINT
 37@ = 1
 
 :RYDER2_32677
@@ -5496,6 +5525,8 @@ if
   301@ == 0
 goto_if_false @RYDER2_36245
 Text.PrintNow('RY2_61', 5000, 1)
+480@s = 'RY2_61'
+gosub @RYDER2_COOP_PRINT
 301@ += 1
 
 :RYDER2_36245
@@ -5521,6 +5552,8 @@ if
   302@ == 0
 goto_if_false @RYDER2_36398
 Text.PrintNow('RY2_62', 5000, 1)
+480@s = 'RY2_62'
+gosub @RYDER2_COOP_PRINT
 302@ += 1
 
 :RYDER2_36398
@@ -6488,3 +6521,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:RYDER2_COOP_PRINT
+// the network players see the same text as the host (key in 480@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(480@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

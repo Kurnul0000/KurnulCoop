@@ -3,6 +3,7 @@
 
 :MUSIC2
 script_name 'MUSIC2'
+Coop.EnableSyncingThisScript()
 gosub @MUSIC2_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :MUSIC2_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('STRAP2')
 Camera.SetFadingColor(0, 0, 0)
 Streaming.SetAreaVisible(10)
@@ -64,6 +66,7 @@ goto @MUSIC2_186
 Streaming.SetAreaVisible(0)
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.RestoreJumpcut
 Streaming.RequestModel(579)
 Streaming.RequestModel(580)
@@ -140,6 +143,8 @@ Camera.DoFade(1, 1500)
 96@ = 0
 97@ = 0
 Text.PrintNow('STP2_1', 10000, 1)
+100@s = 'STP2_1'
+gosub @MUSIC2_COOP_PRINT
 if 
   $tripskip_s2flag > 0
 goto_if_false @MUSIC2_745
@@ -169,6 +174,8 @@ Skip.Clear
 Blip.Remove(61@)
 61@ = Blip.AddForCoord(1298.66, -795.58, 83.84)
 Text.PrintNow('STP2_2', 5000, 1)
+100@s = 'STP2_2'
+gosub @MUSIC2_COOP_PRINT
 35@ = Car.Create(579, 1243.154, -805.76, 83.188)
 Car.SetHeading(35@, 1.533)
 36@ = Car.Create(580, 1255.024, -804.587, 83.934)
@@ -228,6 +235,8 @@ Char.SetAccuracy(37@, 90)
 Char.SetDropsWeaponsWhenDead(37@, False)
 Char.SetAreaVisible(37@, 5)
 Text.PrintNow('STP2_3', 7000, 1)
+100@s = 'STP2_3'
+gosub @MUSIC2_COOP_PRINT
 wait 2000
 skip_cutscene_start_internal @MUSIC2_1701
 wait 1000
@@ -248,11 +257,15 @@ wait 500
 Camera.SetFixedPosition(1260.744, -769.5749, 1085.258, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1259.781, -769.5841, 1084.988, SwitchType.JumpCut)
 Text.PrintNow('STP2_39', 7000, 1)
+100@s = 'STP2_39'
+gosub @MUSIC2_COOP_PRINT
 wait 7000
 Camera.SetNearClip(0.1)
 Camera.SetFixedPosition(1299.504, -793.3958, 1084.693, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1299.589, -792.3994, 1084.685, SwitchType.JumpCut)
 Text.PrintNow('STP2_5', 7000, 1)
+100@s = 'STP2_5'
+gosub @MUSIC2_COOP_PRINT
 wait 7000
 
 :MUSIC2_1701
@@ -412,6 +425,8 @@ Char.SetDropsWeaponsWhenDead(37@, False)
 
 :MUSIC2_2910
 Text.PrintNow('STP2_13', 6000, 1)
+100@s = 'STP2_13'
+gosub @MUSIC2_COOP_PRINT
 wait 2000
 skip_cutscene_start_internal @MUSIC2_2943
 wait 4000
@@ -430,6 +445,8 @@ Task.ToggleDuck($scplayer, True)
 96@ = 0
 Hud.SwitchWidescreen(False)
 Text.PrintNow('STP2_14', 5000, 1)
+100@s = 'STP2_14'
+gosub @MUSIC2_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 72@ = 1
@@ -497,10 +514,14 @@ Task.FollowPatrolRoute(38@, 4, RouteMode.Loop)
 
 :MUSIC2_3669
 Text.PrintNow('STP2_15', 3000, 1)
+100@s = 'STP2_15'
+gosub @MUSIC2_COOP_PRINT
 wait 2000
 skip_cutscene_start_internal @MUSIC2_3844
 wait 1000
 Text.PrintNow('STP2_16', 4000, 1)
+100@s = 'STP2_16'
+gosub @MUSIC2_COOP_PRINT
 Camera.SetFixedPosition(1267.405, -769.6973, 1084.667, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1266.412, -769.6685, 1084.551, SwitchType.JumpCut)
 if 
@@ -609,6 +630,8 @@ Sequence.Clear(49@)
 Camera.SetFixedPosition(1251.82, -788.354, 1084.502, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1252.463, -789.1154, 1084.42, SwitchType.JumpCut)
 Text.PrintNow('STP2_19', 5000, 1)
+100@s = 'STP2_19'
+gosub @MUSIC2_COOP_PRINT
 if 
   not Char.IsDead(38@)
 goto_if_false @MUSIC2_5002
@@ -661,6 +684,8 @@ wait 500
 Camera.SetFixedPosition(1274.983, -790.5506, 1084.063, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1275.575, -791.356, 1084.035, SwitchType.JumpCut)
 Text.PrintNow('LOC2_BA', 4000, 1)
+100@s = 'LOC2_BA'
+gosub @MUSIC2_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :MUSIC2_5294
@@ -674,6 +699,8 @@ goto @MUSIC2_5294
 Camera.SetFixedPosition(1276.301, -794.5306, 1084.231, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1276.292, -793.5345, 1084.143, SwitchType.JumpCut)
 Text.PrintNow('LOC2_BB', 4000, 1)
+100@s = 'LOC2_BB'
+gosub @MUSIC2_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 if 
   not Char.IsDead(41@)
@@ -787,6 +814,8 @@ Pad.SetPlayerCycleWeaponButton($player1, True)
 :MUSIC2_6324
 Blip.SetEntryExit(61@, 1298.78, -798.2, 1.0)
 Text.PrintNow('STP2_40', 7000, 1)
+100@s = 'STP2_40'
+gosub @MUSIC2_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 70@ = 3
@@ -1150,6 +1179,8 @@ Blip.Remove(66@)
 Blip.Remove(67@)
 Blip.Remove(68@)
 Text.PrintNow('STP2_30', 7000, 1)
+100@s = 'STP2_30'
+gosub @MUSIC2_COOP_PRINT
 70@ = 5
 TIMERA = 0
 
@@ -1269,6 +1300,8 @@ goto_if_false @MUSIC2_9924
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.StartFacialTalk($scplayer, 10000)
 Text.PrintNow('LOC2_CA', 5000, 1)
+100@s = 'LOC2_CA'
+gosub @MUSIC2_COOP_PRINT
 95@ = 2
 
 :MUSIC2_9924
@@ -1290,6 +1323,8 @@ if
 goto_if_false @MUSIC2_10035
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('LOC2_CB', 5000, 1)
+100@s = 'LOC2_CB'
+gosub @MUSIC2_COOP_PRINT
 Char.StartFacialTalk(52@, 10000)
 95@ = 4
 
@@ -1314,6 +1349,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @MUSIC2_10161
 Text.PrintNow('LOC2_CC', 5000, 1)
+100@s = 'LOC2_CC'
+gosub @MUSIC2_COOP_PRINT
 Char.StartFacialTalk($scplayer, 10000)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 95@ = 6
@@ -1337,6 +1374,8 @@ Camera.SetFixedPosition(773.2047, -1633.066, 17.7324, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(774.1813, -1632.908, 17.5877, SwitchType.JumpCut)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('LOC2_DC', 5000, 1)
+100@s = 'LOC2_DC'
+gosub @MUSIC2_COOP_PRINT
 Char.StartFacialTalk(52@, 4000)
 Task.GoStraightToCoord($scplayer, 806.1331, -1630.219, 12.3906, MoveState.Walk, 60000)
 Task.GoStraightToCoord(52@, 793.8177, -1625.155, 12.3828, MoveState.Walk, 60000)
@@ -1433,3 +1472,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:MUSIC2_COOP_PRINT
+// the network players see the same text as the host (key in 100@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(100@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

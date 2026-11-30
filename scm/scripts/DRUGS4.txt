@@ -3,6 +3,7 @@
 
 :DRUGS4
 script_name 'DRUGS4'
+Coop.EnableSyncingThisScript()
 gosub @DRUGS4_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DRUGS4_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('LAFIN1')
 $onmission = 1
 wait 0
@@ -54,6 +56,7 @@ goto @DRUGS4_151
 Streaming.SetAreaVisible(0)
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.SetFadingColor(0, 0, 0)
 wait 0
 Streaming.LoadScene(2517.237, -1671.341, 12.9)
@@ -253,6 +256,8 @@ Char.SetNeverTargeted($ryder, True)
 Char.SetSuffersCriticalHits($ryder, False)
 Char.SetGetOutUpsideDownCar($ryder, False)
 Text.PrintNow('LAF1_1', 10000, 1)
+334@s = 'LAF1_1'
+gosub @DRUGS4_COOP_PRINT
 Char.ShutUp($scplayer, True)
 Game.SetWantedMultiplier(0.0)
 Game.SetMaxFireGenerations(1)
@@ -300,6 +305,8 @@ Blip.Remove(183@)
 184@ = Blip.AddForCoord(2256.239, -1146.909, 25.121)
 Audio.SetRadioChannel(RadioChannel.CSR)
 Text.PrintNow('LAF1_3', 7000, 1)
+334@s = 'LAF1_3'
+gosub @DRUGS4_COOP_PRINT
 World.SwitchEntryExit('MOTEL2', False)
 TIMERA = 0
 130@ = 1
@@ -519,6 +526,8 @@ Blip.Remove(184@)
 Blip.SetAsFriendly(183@, True)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('SMOX_AD', 2000, 1)
+334@s = 'SMOX_AD'
+gosub @DRUGS4_COOP_PRINT
 128@ = 100
 130@ = 0
 
@@ -537,6 +546,8 @@ if
   178@ > 16
 goto_if_false @DRUGS4_3361
 Text.PrintNow('LAF1_3', 5000, 1)
+334@s = 'LAF1_3'
+gosub @DRUGS4_COOP_PRINT
 
 :DRUGS4_3361
 128@ = 1
@@ -554,6 +565,8 @@ if or
   Char.IsDead($ryder)
 goto_if_false @DRUGS4_3456
 Text.PrintNow('LAF1_71', 5000, 1)
+334@s = 'LAF1_71'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 
 :DRUGS4_3456
@@ -561,6 +574,8 @@ if
   Car.IsDead($sweet_car)
 goto_if_false @DRUGS4_3495
 Text.PrintNow('LAF1_72', 5000, 1)
+334@s = 'LAF1_72'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 
 :DRUGS4_3495
@@ -744,6 +759,8 @@ Task.PlayAnim($big_smoke, "CAR_SC1_FR", "CAR_CHAT", 6.0, False, False, False, Fa
 Task.PlayAnim($ryder, "CAR_SC1_BR", "CAR_CHAT", 6.0, False, False, False, False, -1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HA', 5000, 1)
+334@s = 'FIN1_HA'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($sweet, 10000)
 
 :DRUGS4_5039
@@ -765,6 +782,8 @@ Char.StopFacialTalk($sweet)
 Audio.LoadMissionAudio(15850, 1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_HB', 5000, 1)
+334@s = 'FIN1_HB'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($scplayer, 10000)
 
 :DRUGS4_5127
@@ -792,6 +811,8 @@ if
 goto_if_false @DRUGS4_5322
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HC', 5000, 1)
+334@s = 'FIN1_HC'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($sweet, 10000)
 
 :DRUGS4_5248
@@ -913,6 +934,8 @@ Task.PlayAnim($big_smoke, "CAR_SC3_FR", "CAR_CHAT", 4.0, False, False, False, Fa
 Task.PlayAnim($ryder, "CAR_SC3_BR", "CAR_CHAT", 4.0, False, False, False, False, -1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HD', 5000, 1)
+334@s = 'FIN1_HD'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($ryder)
 goto_if_false @DRUGS4_6153
@@ -955,6 +978,8 @@ Camera.SetFixedPosition(2224.392, -1148.606, 25.9857, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2224.396, -1149.605, 25.955, SwitchType.JumpCut)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_HE', 5000, 1)
+334@s = 'FIN1_HE'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($scplayer, 10000)
 
 :DRUGS4_6371
@@ -985,6 +1010,8 @@ if
 goto_if_false @DRUGS4_6693
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HG', 5000, 1)
+334@s = 'FIN1_HG'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($big_smoke)
 goto_if_false @DRUGS4_6527
@@ -1062,6 +1089,8 @@ Camera.PointAtCar(40@, CameraMode.Fixed, SwitchType.JumpCut)
 Searchlight.MoveBetweenCoords(58@, 2228.36, -1171.48, 25.82, 2215.41, -1142.51, 25.5, 0.5)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_HH', 5000, 1)
+334@s = 'FIN1_HH'
+gosub @DRUGS4_COOP_PRINT
 
 :DRUGS4_7044
 if 
@@ -1129,6 +1158,8 @@ if
 goto_if_false @DRUGS4_7528
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HI', 5000, 1)
+334@s = 'FIN1_HI'
+gosub @DRUGS4_COOP_PRINT
 Task.LeaveAnyCar($scplayer)
 if 
   not Char.IsDead($big_smoke)
@@ -1180,6 +1211,8 @@ Char.GiveWeapon(47@, WeaponType.Mp5, 9999)
 Char.SetAccuracy(47@, 30)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_CI', 3000, 1)
+334@s = 'FIN1_CI'
+gosub @DRUGS4_COOP_PRINT
 Audio.LoadMissionAudio(15857, 1)
 wait 100
 48@ = Char.CreateSwatRope(PedType.Mission4, 285, 2222.63, -1166.01, 32.25)
@@ -1238,6 +1271,8 @@ Camera.PointAtPoint(2223.403, -1150.139, 26.0591, SwitchType.JumpCut)
 TIMERA = 0
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HJ', 5000, 1)
+334@s = 'FIN1_HJ'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($ryder)
 goto_if_false @DRUGS4_8329
@@ -1272,6 +1307,8 @@ goto @DRUGS4_8400
 :DRUGS4_8426
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_HK', 5000, 1)
+334@s = 'FIN1_HK'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($big_smoke)
 goto_if_false @DRUGS4_8470
@@ -1408,6 +1445,8 @@ Streaming.RequestCarRecording(356)
 Task.ShuffleToNextCarSeat($big_smoke, $sweet_car)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_HL', 5000, 1)
+334@s = 'FIN1_HL'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($scplayer)
 goto_if_false @DRUGS4_9322
@@ -1448,6 +1487,8 @@ Car.StartPlayback($sweet_car, 356)
 :DRUGS4_9436
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_HM', 3000, 1)
+334@s = 'FIN1_HM'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($ryder)
 goto_if_false @DRUGS4_9480
@@ -1998,6 +2039,8 @@ Hud.SwitchWidescreen(False)
 Camera.SetBehindPlayer
 Player.SetControl($player1, True)
 Text.PrintNow('LAF1_17', 10000, 1)
+334@s = 'LAF1_17'
+gosub @DRUGS4_COOP_PRINT
 128@ = 24
 
 :DRUGS4_13313
@@ -2218,6 +2261,8 @@ Camera.SetBehindPlayer
 World.SwitchEntryExit('MOTEL1', False)
 Text.PrintHelp('LAF1_7')
 Text.PrintNow('LAF1_6', 5000, 1)
+334@s = 'LAF1_6'
+gosub @DRUGS4_COOP_PRINT
 178@ = 0
 179@ = 0
 128@ = 25
@@ -2678,6 +2723,8 @@ goto @DRUGS4_19017
 :DRUGS4_19043
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_DC', 3000, 1)
+334@s = 'FIN1_DC'
+gosub @DRUGS4_COOP_PRINT
 Task.PlayAnimNonInterruptable($scplayer, "PLAYA_KISS_03", "KISSING", 4.0, False, False, False, False, -1)
 if 
   not Char.IsDead(83@)
@@ -3195,6 +3242,8 @@ goto @DRUGS4_22719
 :DRUGS4_22745
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_DA', 3000, 1)
+334@s = 'FIN1_DA'
+gosub @DRUGS4_COOP_PRINT
 Task.PlayAnim($scplayer, "PLAYA_KISS_03", "KISSING", 4.0, False, False, False, False, -1)
 if 
   not Char.IsDead(82@)
@@ -3784,12 +3833,16 @@ goto @DRUGS4_26545
 
 :DRUGS4_26529
 Text.PrintNow('LAF1_21', 1000, 1)
+334@s = 'LAF1_21'
+gosub @DRUGS4_COOP_PRINT
 
 :DRUGS4_26545
 goto @DRUGS4_26568
 
 :DRUGS4_26552
 Text.PrintNow('LAF1_21', 1000, 1)
+334@s = 'LAF1_21'
+gosub @DRUGS4_COOP_PRINT
 
 :DRUGS4_26568
 if 
@@ -3817,6 +3870,8 @@ Char.SetHeading($scplayer, 269.764)
 Task.GoStraightToCoord($scplayer, 2201.188, -1156.93, 1028.844, MoveState.Walk, -1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_JH', 5000, 1)
+334@s = 'FIN1_JH'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($sweet, 10000)
 
 :DRUGS4_26881
@@ -3852,6 +3907,8 @@ TIMERA = 0
 :DRUGS4_27133
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_JI', 2000, 1)
+334@s = 'FIN1_JI'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($scplayer, 2000)
 skip_cutscene_start_internal @DRUGS4_27696
 171@ = 3
@@ -3882,6 +3939,8 @@ Char.StartFacialTalk($sweet, 10000)
 
 :DRUGS4_27294
 Text.PrintNow('FIN1_JK', 2000, 1)
+334@s = 'FIN1_JK'
+gosub @DRUGS4_COOP_PRINT
 182@ = 1
 
 :DRUGS4_27317
@@ -4071,6 +4130,8 @@ if
   Char.IsDead($sweet)
 goto_if_false @DRUGS4_28795
 Text.PrintNow('LAF1_70', 5000, 1)
+334@s = 'LAF1_70'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 
 :DRUGS4_28795
@@ -4222,6 +4283,8 @@ Task.LookAtChar($sweet, 44@, 3000)
 :DRUGS4_29639
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_AA', 3000, 1)
+334@s = 'FIN1_AA'
+gosub @DRUGS4_COOP_PRINT
 TIMERB = 0
 171@ = 7
 
@@ -4332,6 +4395,8 @@ Char.SetHeading($scplayer, 181.0915)
 Task.PlayAnim($scplayer, "SWT_WLLPK_L", "SWAT", 8.0, False, False, False, True, -1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_JL', 3000, 1)
+334@s = 'FIN1_JL'
+gosub @DRUGS4_COOP_PRINT
 Car.SetCoordinates(40@, 2185.43, -1172.69, 37.05)
 Heli.GotoCoords(40@, 2194.97, -1182.27, 37.0, 7.0, 7.0)
 TIMERB = 0
@@ -4545,6 +4610,8 @@ Audio.LoadMissionAudio(15819, 2)
 178@ = 0
 179@ = 0
 Text.PrintNow('LAF1_5', 5000, 1)
+334@s = 'LAF1_5'
+gosub @DRUGS4_COOP_PRINT
 172@ = 2
 171@ = 11
 
@@ -4556,6 +4623,8 @@ if
   Char.IsDead($sweet)
 goto_if_false @DRUGS4_32115
 Text.PrintNow('LAF1_70', 5000, 1)
+334@s = 'LAF1_70'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 
 :DRUGS4_32115
@@ -4571,6 +4640,8 @@ goto @DRUGS4_32194
 
 :DRUGS4_32171
 Text.PrintNow('LAF1_70', 5000, 1)
+334@s = 'LAF1_70'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 
 :DRUGS4_32194
@@ -4804,6 +4875,8 @@ Searchlight.Delete(58@)
 TIMERA = 0
 176@ = 1
 Text.PrintNow('LAF1_69', 5000, 1)
+334@s = 'LAF1_69'
+gosub @DRUGS4_COOP_PRINT
 172@ = 3
 171@ = 20
 
@@ -4812,6 +4885,8 @@ goto @DRUGS4_33686
 
 :DRUGS4_33651
 Text.PrintNow('LAF1_69', 1000, 1)
+334@s = 'LAF1_69'
+gosub @DRUGS4_COOP_PRINT
 Searchlight.Delete(58@)
 172@ = 3
 171@ = 20
@@ -4832,6 +4907,8 @@ goto @DRUGS4_33783
 
 :DRUGS4_33760
 Text.PrintNow('LAF1_70', 5000, 1)
+334@s = 'LAF1_70'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 
 :DRUGS4_33783
@@ -4875,6 +4952,8 @@ if
   TIMERB > 3500
 goto_if_false @DRUGS4_34125
 Text.PrintNow('LAF1_69', 1000, 1)
+334@s = 'LAF1_69'
+gosub @DRUGS4_COOP_PRINT
 World.ClearArea(0, 2197.78, -1194.0, 100.0, 100.0)
 
 :DRUGS4_34125
@@ -5288,6 +5367,8 @@ Car.StartPlayback($sweet_car, 330)
 Task.PlayAnim($sweet, "PRTIAL_GNGTLKE", "GANGS", 1000.0, False, True, True, True, -1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_KA', 2500, 1)
+334@s = 'FIN1_KA'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($sweet, 2000)
 TIMERA = 0
 294@ = 3
@@ -5332,6 +5413,8 @@ Text.ClearPrints
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Char.StartFacialTalk($scplayer, 2000)
 Text.PrintNow('FIN1_KB', 3000, 1)
+334@s = 'FIN1_KB'
+gosub @DRUGS4_COOP_PRINT
 Char.StopFacialTalk($sweet)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(15878, 1)
@@ -5373,6 +5456,8 @@ Audio.LoadMissionAudio(15879, 2)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.StartFacialTalk($big_smoke, 1000)
 Text.PrintNow('FIN1_KC', 2000, 1)
+334@s = 'FIN1_KC'
+gosub @DRUGS4_COOP_PRINT
 Camera.SetFixedPosition(2177.919, -1190.952, 24.4917, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2178.372, -1191.815, 24.2692, SwitchType.JumpCut)
 Task.LookAtChar($scplayer, $big_smoke, 5000)
@@ -5466,6 +5551,8 @@ Task.PlayAnim($sweet, "CAR_SC4_BL", "CAR_CHAT", 8.0, False, False, False, False,
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Char.StartFacialTalk($sweet, 1000)
 Text.PrintNow('FIN1_KE', 2000, 1)
+334@s = 'FIN1_KE'
+gosub @DRUGS4_COOP_PRINT
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(15880, 1)
 if 
@@ -5652,6 +5739,8 @@ Car.SetProofs($sweet_car, False, False, False, False, False)
 Char.SetProofs($scplayer, False, False, False, False, False)
 Car.Explode($sweet_car)
 Text.PrintNow('LAF1_4', 5000, 1)
+334@s = 'LAF1_4'
+gosub @DRUGS4_COOP_PRINT
 goto @DRUGS4_67705
 goto @DRUGS4_39789
 
@@ -6901,6 +6990,8 @@ Object.PlayAnim(230@, "DONUTDROP", "MD_CHASE", 4.0, False, True)
 :DRUGS4_47304
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_LE', 2250, 1)
+334@s = 'FIN1_LE'
+gosub @DRUGS4_COOP_PRINT
 295@ = 4
 
 :DRUGS4_47331
@@ -6915,6 +7006,8 @@ if
 goto_if_false @DRUGS4_47508
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_LF', 2000, 1)
+334@s = 'FIN1_LF'
+gosub @DRUGS4_COOP_PRINT
 Car.GotoCoordinates(212@, 2604.02, -1256.38, 48.84)
 Car.SetCruiseSpeed(212@, 25.0)
 Car.SetDrivingStyle(212@, DrivingMode.AvoidCars)
@@ -9480,6 +9573,8 @@ Camera.SetFixedPosition(2171.519, -1521.437, 23.7949, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2171.287, -1520.465, 23.8322, SwitchType.JumpCut)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_MU', 5000, 1)
+334@s = 'FIN1_MU'
+gosub @DRUGS4_COOP_PRINT
 Car.Delete(275@)
 Car.StopPlayback(273@)
 Car.StopPlayback(275@)
@@ -9511,6 +9606,8 @@ Char.StopFacialTalk($big_smoke)
 Audio.LoadMissionAudio(15945, 1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_MV', 4000, 1)
+334@s = 'FIN1_MV'
+gosub @DRUGS4_COOP_PRINT
 if 
   not Char.IsDead($sweet)
 goto_if_false @DRUGS4_65407
@@ -9539,6 +9636,8 @@ Text.ClearPrints
 Char.StopFacialTalk($sweet)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('FIN1_MW', 5000, 1)
+334@s = 'FIN1_MW'
+gosub @DRUGS4_COOP_PRINT
 Char.StartFacialTalk($ryder, 5000)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Audio.LoadMissionAudio(15946, 2)
@@ -9564,6 +9663,8 @@ Char.StopFacialTalk($ryder)
 Char.StartFacialTalk($sweet, 5000)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('FIN1_MX', 5000, 1)
+334@s = 'FIN1_MX'
+gosub @DRUGS4_COOP_PRINT
 330@ = 4
 
 :DRUGS4_65667
@@ -9965,3 +10066,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:DRUGS4_COOP_PRINT
+// the network players see the same text as the host (key in 334@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(334@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

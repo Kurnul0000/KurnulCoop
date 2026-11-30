@@ -3,6 +3,7 @@
 
 :LA1FIN2
 script_name 'LA1FIN2'
+Coop.EnableSyncingThisScript()
 gosub @LA1FIN2_339
 if 
   has_deatharrest_been_executed 
@@ -32,6 +33,7 @@ goto_if_false @LA1FIN2_339
 
 :LA1FIN2_339
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 84@ = 1
 494@ = 1
@@ -170,6 +172,8 @@ if
 goto_if_false @LA1FIN2_1040
 34@ = 1
 Text.Print('LA1_16', 4000, 1)
+496@s = 'LA1_16'
+gosub @LA1FIN2_COOP_PRINT
 
 :LA1FIN2_1040
 return 
@@ -256,6 +260,7 @@ Streaming.SetAreaVisible(0)
 Streaming.LoadScene(2518.789, -1677.22, 13.5079)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Char.SetCoordinates($scplayer, 2519.825, -1677.714, 13.7425)
 Char.SetHeading($scplayer, 67.0)
 Streaming.RequestModel(401)
@@ -357,6 +362,8 @@ Task.UseMobilePhone($scplayer, False)
 Streaming.MarkModelAsNoLongerNeeded(330)
 113@ = 0
 Text.Print('LA1_33', 7000, 1)
+496@s = 'LA1_33'
+gosub @LA1FIN2_COOP_PRINT
 Blip.Remove(50@)
 50@ = Blip.AddForCoord(1631.791, -1867.288, 12.5381)
 
@@ -388,6 +395,8 @@ Blip.SetAsFriendly(50@, True)
 
 :LA1FIN2_2293
 Text.Print('LA1_35', 4000, 1)
+496@s = 'LA1_35'
+gosub @LA1FIN2_COOP_PRINT
 101@ = 1
 
 :LA1FIN2_2316
@@ -488,6 +497,8 @@ Car.MarkAsNoLongerNeeded(40@)
 Blip.Remove(50@)
 50@ = Blip.AddForCoord(1648.714, -1050.094, 22.9141)
 Text.Print('LA1_8', 5000, 1)
+496@s = 'LA1_8'
+gosub @LA1FIN2_COOP_PRINT
 $l1f2_sweet_health = 100
 116@ = 1
 117@ = Math.RandomIntInRange(4000, 8000)
@@ -597,6 +608,8 @@ if
 goto_if_false @LA1FIN2_3416
 $l1f2_sweet_health = 0
 Text.Print('LA1_16', 4000, 1)
+496@s = 'LA1_16'
+gosub @LA1FIN2_COOP_PRINT
 34@ = 1
 
 :LA1FIN2_3416
@@ -1003,6 +1016,8 @@ Car.FreezePosition(237@, False)
 101@ = 0
 Text.ClearPrints
 Text.Print('LA1_31', 5000, 1)
+496@s = 'LA1_31'
+gosub @LA1FIN2_COOP_PRINT
 
 :LA1FIN2_6193
 return 
@@ -1029,6 +1044,8 @@ goto_if_false @LA1FIN2_6737
 46@ = Car.Create(413, 1553.697, -1046.83, 22.7992)
 Text.ClearPrints
 Text.Print('LA1_36', 5000, 1)
+496@s = 'LA1_36'
+gosub @LA1FIN2_COOP_PRINT
 269@ = 0
 
 :LA1FIN2_6339
@@ -1292,6 +1309,8 @@ goto_if_false @LA1FIN2_8476
 47@ = Car.Create(413, 1525.366, -1022.267, 22.9105)
 Text.ClearPrints
 Text.Print('LA1_37', 5000, 1)
+496@s = 'LA1_37'
+gosub @LA1FIN2_COOP_PRINT
 269@ = 0
 
 :LA1FIN2_8071
@@ -1468,6 +1487,8 @@ if
 goto_if_false @LA1FIN2_9339
 Text.ClearPrints
 Text.Print('LA1_38', 5000, 1)
+496@s = 'LA1_38'
+gosub @LA1FIN2_COOP_PRINT
 gosub @LA1FIN2_12014
 99@ -= 3
 101@ = 9
@@ -3244,3 +3265,13 @@ Mission.Finish
 Game.SetScriptLimitToGangSize(99)
 return 
 
+:LA1FIN2_COOP_PRINT
+// the network players see the same text as the host (key in 496@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(496@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

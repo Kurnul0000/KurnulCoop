@@ -3,6 +3,7 @@
 
 :DRUGS3
 script_name 'DRUGS3'
+Coop.EnableSyncingThisScript()
 gosub @DRUGS3_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :DRUGS3_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('CRASH3')
 World.SetPedDensityMultiplier(0.0)
 World.SetCarDensityMultiplier(0.0)
@@ -54,6 +56,7 @@ goto @DRUGS3_179
 Cutscene.Clear
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.RestoreJumpcut
 Streaming.RequestModel(530)
 Streaming.RequestModel(414)
@@ -163,6 +166,8 @@ if
 goto_if_false @DRUGS3_937
 137@ = Blip.AddForCoord(2247.639, -2202.144, 12.59)
 Text.PrintNow('CSH3_1', 7000, 1)
+190@s = 'CSH3_1'
+gosub @DRUGS3_COOP_PRINT
 141@ = 1
 
 :DRUGS3_937
@@ -402,6 +407,8 @@ Car.StartPlayback(56@, 328)
 Car.StartPlayback(57@, 329)
 Car.StartPlayback(54@, 309)
 Text.PrintNow('CSH3_2', 5000, 1)
+190@s = 'CSH3_2'
+gosub @DRUGS3_COOP_PRINT
 
 :DRUGS3_3391
 141@ = 2
@@ -477,6 +484,8 @@ if
   TIMERA > 3150
 goto_if_false @DRUGS3_4088
 Text.PrintNow('CSH3_3', 7000, 2)
+190@s = 'CSH3_3'
+gosub @DRUGS3_COOP_PRINT
 Camera.SetFixedPosition(2210.3, -2254.067, 16.7105, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2209.311, -2254.181, 16.6143, SwitchType.JumpCut)
 if 
@@ -982,6 +991,8 @@ if
 goto_if_false @DRUGS3_7512
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('CRA3_EA', 3000, 1)
+190@s = 'CRA3_EA'
+gosub @DRUGS3_COOP_PRINT
 145@ = 4
 
 :DRUGS3_7512
@@ -1001,6 +1012,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('CRA3_EC', 3000, 1)
+190@s = 'CRA3_EC'
+gosub @DRUGS3_COOP_PRINT
 145@ = 5
 
 :DRUGS3_7609
@@ -1399,6 +1412,8 @@ if
   150@ == 0
 goto_if_false @DRUGS3_10758
 Text.PrintNow('CSH3_13', 5000, 1)
+190@s = 'CSH3_13'
+gosub @DRUGS3_COOP_PRINT
 Object.Delete(51@)
 Streaming.MarkModelAsNoLongerNeeded(#SEC_KEYPAD)
 Sound.AddOneOffSound(65535, 2181.127, -2251.999, 14.036)
@@ -1982,6 +1997,8 @@ Streaming.MarkModelAsNoLongerNeeded(#IMCMPTRKDRL_LAS)
 Streaming.MarkModelAsNoLongerNeeded(#IMCMPTRKDRR_LAS)
 Streaming.MarkModelAsNoLongerNeeded(#IMCOMPMOVEDR1_LAS)
 Text.PrintNow('CSH3_53', 7000, 1)
+190@s = 'CSH3_53'
+gosub @DRUGS3_COOP_PRINT
 if 
   not Char.IsDead(109@)
 goto_if_false @DRUGS3_14178
@@ -2401,6 +2418,8 @@ if
   not Char.IsOnScreen(101@)
 goto_if_false @DRUGS3_16877
 Text.PrintNow('CSH3_55', 5000, 1)
+190@s = 'CSH3_55'
+gosub @DRUGS3_COOP_PRINT
 goto @DRUGS3_19343
 
 :DRUGS3_16877
@@ -2483,6 +2502,8 @@ if
   Char.LocateAnyMeansChar2D(101@, $scplayer, 60.0, 60.0, False)
 goto_if_false @DRUGS3_17400
 Text.PrintNow('CSH3_54', 5000, 1)
+190@s = 'CSH3_54'
+gosub @DRUGS3_COOP_PRINT
 Char.SetHealth(101@, 100)
 Char.SetSuffersCriticalHits(101@, True)
 Car.GotoCoordinates(54@, 2246.61, -2204.78, 13.65)
@@ -2951,3 +2972,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DRUGS3_COOP_PRINT
+// the network players see the same text as the host (key in 190@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(190@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

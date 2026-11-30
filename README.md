@@ -146,10 +146,14 @@ pick one.
 - [ ] Radar blip sizes
 - [ ] Gamepad support for the chat
 
-### Missions (11 of 93)
+### Missions (27 of 93)
 
 The story missions in order. A mission that isn't ticked still plays, but only the host gets
 the objectives, and the others mostly tag along.
+
+"(basic)" means the mission is synced for everyone, the others are brought to the host when the
+opening cutscene ends and they see the host's objective texts, but they don't get their own
+checkpoints and blips yet. `tools/coopify.py` does that part for a mission script.
 
 - [x] Big Smoke
 - [x] Ryder
@@ -162,22 +166,22 @@ the objectives, and the others mostly tag along.
 - [x] Cesar Vialpando (the bounce contest is the host's)
 - [x] OG Loc
 - [x] Running Dog
-- [ ] Wrong Side Of The Tracks
-- [ ] Just Business
-- [ ] Home Invasion
-- [ ] Catalyst
-- [ ] Robbing Uncle Sam
-- [ ] Life's A Beach
-- [ ] Madd Dogg's Rhymes
-- [ ] Management Issues
-- [ ] House Party
-- [ ] High Stakes, Low Rider
-- [ ] Burning Desire
-- [ ] Gray Imports
-- [ ] Doberman
-- [ ] Los Sepulcros
-- [ ] Reuniting The Families
-- [ ] The Green Sabre
+- [x] Wrong Side Of The Tracks (basic)
+- [x] Just Business (basic)
+- [x] Home Invasion (basic)
+- [x] Catalyst (basic)
+- [x] Robbing Uncle Sam (basic)
+- [x] Life's A Beach (basic)
+- [x] Madd Dogg's Rhymes (basic)
+- [x] Management Issues (basic)
+- [x] House Party (basic)
+- [x] High Stakes, Low Rider (basic)
+- [x] Burning Desire (basic)
+- [x] Gray Imports (basic)
+- [x] Doberman (basic)
+- [x] Los Sepulcros (basic)
+- [x] Reuniting The Families (basic)
+- [x] The Green Sabre (basic)
 - [ ] Badlands
 - [ ] Tanker Commander
 - [ ] Body Harvest
