@@ -247,7 +247,7 @@ Streaming.MarkModelAsNoLongerNeeded(206)
 if 
   1@ > 2
 goto_if_false @DEBT_1418
-16@ = Char.CreateAsPassenger(PedType.Mission1, 47, 12@, 2)
+01C8: 16@ 24 47 12@ 2 // 16@ = Char.CreateAsPassenger(PedType.Mission1, 47, 12@, 2), raw because Sanny Builder 4.2 rejects the named form here
 if 
   6@ == 1
 goto_if_false @DEBT_1418
