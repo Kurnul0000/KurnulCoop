@@ -394,4 +394,33 @@ private:
     }
 };
 
+// Which gangs hold a batch of territories, from the host's game (gang wars run there only).
+class ZoneGangDensities : public Packet
+{
+    DEFINE_PACKET_TYPE(ZoneGangDensities, ePacketType::ZONE_GANG_DENSITIES, ePacketChannel::EVENT);
+
+public:
+    static constexpr int MAX_ZONES = 50;
+    uint16_t first = 0;  // index of the first zone info
+    uint8_t count = 0;
+    uint8_t density[MAX_ZONES][10]{};
+    uint8_t colour[MAX_ZONES][4]{};
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        int f = first, c = count;
+        serialize_int(stream, f, 0, 1023);
+        serialize_int(stream, c, 0, MAX_ZONES);
+        first = (uint16_t)f, count = (uint8_t)c;
+        for (int i = 0; i < count; i++)
+        {
+            serialize_bytes(stream, density[i], 10);
+            serialize_bytes(stream, colour[i], 4);
+        }
+        return true;
+    }
+};
+
 }  // namespace Packets::World

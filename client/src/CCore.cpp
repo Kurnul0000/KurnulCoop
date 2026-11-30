@@ -6,6 +6,7 @@
 #include "CMarkerSync.h"
 #include "CCutsceneSync.h"
 #include "CMissionCoop.h"
+#include "CGangWarSync.h"
 #include "CCrashLog.h"
 #include "Commands/CCustomCommandRegistrar.h"
 #include "CDiscordRPC.h"
@@ -174,6 +175,7 @@ void CCore::Init()
     CSkinManager::InstallHooks();
     CPickupSync::InstallHooks();
     CMissionCoop::InstallHooks();
+    CGangWarSync::InstallHooks();
     CCheatSync::InstallHooks();
     CFireSync::InstallHooks();
     CMarkerSync::InstallHooks();

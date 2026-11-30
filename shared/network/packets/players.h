@@ -481,6 +481,31 @@ private:
 // The character a player picked in the launcher, by model name. Kept by the server for late joiners.
 // A joining player's own progress, kept by the host's server under their player code:
 // client -> server every few seconds, server -> client once when they come back.
+// A special animation a player is playing (idle animations, skydiving, the parachute) and
+// whether their parachute is on, so the others see it on that player too.
+class PlayerAnim : public Packet
+{
+    DEFINE_PACKET_TYPE(PlayerAnim, ePacketType::PLAYER_ANIM, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    int16_t group = -1;   // animation group, -1 = none
+    int16_t animId = -1;
+    bool parachute = false;
+
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        int g = group, a = animId;
+        serialize_int(stream, g, -1, 255);
+        serialize_int(stream, a, -1, 4095);
+        group = (int16_t)g, animId = (int16_t)a;
+        serialize_bool(stream, parachute);
+        return true;
+    }
+};
+
 class PlayerProgress : public Packet
 {
     DEFINE_PACKET_TYPE(PlayerProgress, ePacketType::PLAYER_PROGRESS, ePacketChannel::EVENT);

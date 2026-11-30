@@ -78,3 +78,9 @@ PACKET_HANDLER(ePacketType::ANNOUNCEMENT, Packets::World::Announcement* pAnnounc
     if (pNetworkPlayer->m_bIsHost)  // only the host's story script announces
         GetPacketFactory().SendToAll(*pAnnouncement, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::ZONE_GANG_DENSITIES, Packets::World::ZoneGangDensities* pZones, CNetworkPlayer* pNetworkPlayer)
+{
+    if (pNetworkPlayer->m_bIsHost)  // gang wars run on the host's game only
+        GetPacketFactory().SendToAll(*pZones, pNetworkPlayer);
+}

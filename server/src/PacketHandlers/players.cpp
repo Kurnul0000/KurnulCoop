@@ -99,3 +99,9 @@ PACKET_HANDLER(ePacketType::PLAYER_PROGRESS, Packets::Players::PlayerProgress* p
     if (!pNetworkPlayer->m_bIsHost && !pNetworkPlayer->m_sCode.empty())
         CPlayerSaves::Save(pNetworkPlayer->m_sCode, *pProgress);
 }
+
+PACKET_HANDLER(ePacketType::PLAYER_ANIM, Packets::Players::PlayerAnim* pPlayerAnim, CNetworkPlayer* pNetworkPlayer)
+{
+    pPlayerAnim->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pPlayerAnim, pNetworkPlayer);
+}

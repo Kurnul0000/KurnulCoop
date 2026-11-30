@@ -23,6 +23,9 @@
 #include "CCutsceneRoam.h"
 #include "CBeatDisplaySync.h"
 #include "CCutsceneSync.h"
+#include "CPlayerAnimSync.h"
+#include "CGangWarSync.h"
+#include "UI/CGamepadChat.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
 #include <CEntryExitMarkerSync.h>
@@ -145,6 +148,9 @@ public:
                 CNetworkVehicleManager::RetryPendingSpawns();
                 CBeatDisplaySync::Process();
                 CCutsceneSync::Process();
+                CPlayerAnimSync::Process();
+                CGangWarSync::Process();
+                CGamepadChat::Process();
                 CCutsceneRoam::Process();
                 CLaunchManager::ProcessDevTeleport();
 
@@ -299,6 +305,7 @@ public:
             CAnnounce::Draw();
             CChat::Draw();
             CChat::DrawInput();
+            CGamepadChat::Draw();
 
             if (FrontEndMenuManager.m_bPrefsShowHud)
             {

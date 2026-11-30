@@ -116,7 +116,8 @@ pick one.
 - [x] Launcher with nickname, server link and quick join
 - [x] Character picker with a 3D preview
 - [x] Story characters keep their own voice lines and pain sounds
-- [ ] Their own walk for every story character (only Big Smoke and T-Bone so far)
+- [x] Walks: Big Smoke walks fat, T-Bone muscular (players can only use the three player walks;
+      a regular ped walk crashes the game, so everyone else keeps CJ's)
 - [x] Cutscenes together: a "getting ready" screen shows who has it loaded, then a 5 second
       countdown and it starts on every screen at once, kept in step the whole way through
 - [x] Watching: in a mod shop or Pay'n'Spray the others watch through the host's camera from the
@@ -146,13 +147,13 @@ pick one.
 - [x] Fire
 - [x] Pickups (weapons, health, armour, horseshoes, oysters)
 - [x] Wanted level, shared by the whole crew
-- [ ] Idle animations
+- [x] Idle animations, skydiving and the parachute (the others see your chute open)
 - [x] Hydraulics
 - [x] Radio: passengers hear the station the driver picked
-- [ ] Gang wars
-- [ ] Parachute jumps
+- [x] Gang wars: they run on the host's game, everyone fights the same attackers, sees the same
+      territory map and gets a line on screen at the start, every wave and the end
 - [x] Radar arrows for other players are the same size and shape as yours
-- [ ] Gamepad support for the chat
+- [x] Gamepad quick chat: hold Back/Select, D-pad up/down to pick a phrase, right to say it
 
 ### Missions (93 of 93)
 
