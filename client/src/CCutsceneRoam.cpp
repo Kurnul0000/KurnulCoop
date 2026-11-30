@@ -86,7 +86,8 @@ CVector FindSpotNear(const CVector& target)
         for (float angle = 0.0f; angle < 6.28f; angle += 0.6f)
         {
             CVector pos = target + CVector(cosf(angle) * dist, sinf(angle) * dist, 1.0f);
-            if (CPedPlacement::FindZCoorForPed(&pos) && fabsf(pos.z - target.z) < 4.0f &&
+            // never on top of the host's car (or anything else): no higher than where they sit
+            if (CPedPlacement::FindZCoorForPed(&pos) && fabsf(pos.z - target.z) < 4.0f && pos.z < target.z + 0.3f &&
                 !CWorld::TestSphereAgainstWorld(pos, 0.35f, nullptr, true, true, true, true, true, false))
             {
                 return pos;

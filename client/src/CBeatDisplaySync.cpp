@@ -22,7 +22,8 @@ static unsigned char* FindBeatDisplayScript()
     {
         s_nOffset = -1;
         const unsigned char* space = reinterpret_cast<const unsigned char*>(CTheScripts::ScriptSpace);
-        static const unsigned char pattern[] = {0xA4, 0x03, 'B', 'D', 'I', 'S', 'P', 'L', 'Y', 0};
+        // script_name, then the 8-byte string type (09) and the name
+        static const unsigned char pattern[] = {0xA4, 0x03, 0x09, 'B', 'D', 'I', 'S', 'P', 'L', 'Y', 0};
         for (unsigned int i = 0; i + sizeof(pattern) < CTheScripts::MainScriptSize; i++)
         {
             if (memcmp(space + i, pattern, sizeof(pattern)) == 0)

@@ -117,9 +117,12 @@ pick one.
 - [x] Character picker with a 3D preview
 - [x] Story characters keep their own voice lines and pain sounds
 - [ ] Their own walk for every story character (only Big Smoke and T-Bone so far)
-- [x] Cutscene mode: the host watches, everyone else is moved next to CJ and keeps playing
-- [x] Watching: in a mod shop, Pay'n'Spray or the lowrider contest the others watch through the
-      host's camera (from the passenger seat if there's room) and can send quick suggestions (1-4)
+- [x] Cutscenes together: a "getting ready" screen shows who has it loaded, then a 5 second
+      countdown and it starts on every screen at once, kept in step the whole way through
+- [x] Watching: in a mod shop or Pay'n'Spray the others watch through the host's camera from the
+      passenger seat and can send quick suggestions (1-4)
+- [x] Beat games (lowrider contests, dancing in Life's a Beach): the others watch through the host's
+      camera with the same music, scores, ratings and arrows
 - [x] Races (High Stakes Low-Rider, Wu Zi Mu, Farewell My Love, the race tournament): everyone
       races, each with their own checkpoints, a blue marker over your crew, a line when someone
       passes a checkpoint, and if one of you wins before the NPCs it's a pass for all
@@ -271,8 +274,9 @@ On Linux:
 - If the game crashes on the intro videos, you're missing 32-bit GStreamer codecs. KurnulCoop skips
   those videos anyway, so this only matters for the plain game.
 
-On any system: the game runs on a single CPU core. Plain GTA SA sometimes freezes on a full loading
-bar on multi-core CPUs, and one core avoids that. If you'd rather not, set `KURNULCOOP_ALL_CORES=1`.
+On any system: plain GTA SA sometimes freezes on a full loading bar on multi-core CPUs. KurnulCoop
+fixes the cause, and also keeps the game on a single CPU core to be safe. If you'd rather not, set
+`KURNULCOOP_ALL_CORES=1`.
 
 ## Building
 

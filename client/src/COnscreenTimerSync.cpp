@@ -42,6 +42,9 @@ static void __fastcall COnscreenTimer__AddCounter_Hook(
     if (This->m_aCounters[counterIndex].m_nVarId == varId)
     {
         COnscreenTimerSync::ms_abCounterNetwork[counterIndex] = IsCreatedBySyncedMission();
+        CRunningScript* script = COpCodeSync::GetLastProcessedScript();
+        logger::info("counter %d '%s' added by %.8s: %s", counterIndex, gxt ? gxt : "", script ? script->m_szName : "?",
+            COnscreenTimerSync::ms_abCounterNetwork[counterIndex] ? "synced" : "not synced");
     }
 }
 
@@ -223,7 +226,10 @@ void COnscreenTimerSync::HandlePacket(const Packets::Scripts::OnscreenTimerSync&
             entry.m_bFlashWhenFirstDisplayed = counter.bFlash;
             entry.m_nColourId = counter.colour;
             strncpy_s(entry.m_szDescriptionTextKey, counter.textKey, _TRUNCATE);
+            if (!ms_abCounterNetwork[i])
+                logger::info("host's counter %d '%s' shown here", i, counter.textKey);
             ms_abCounterNetwork[i] = true;
+            timer.m_bDisplay = true;
         }
         else if (ms_abCounterNetwork[i])
         {
