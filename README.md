@@ -16,7 +16,7 @@ It's still early. Expect bugs, and expect some missions not to work in co-op yet
 
 ## What you need
 
-- GTA San Andreas **v1.0 US**. Steam and Rockstar Launcher versions need a downgrader first.
+- GTA San Andreas **v1.0 US**.
 - Windows, or Linux with Wine (tested with Wine 9).
 
 ## How it works
