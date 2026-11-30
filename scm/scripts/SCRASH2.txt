@@ -901,7 +901,7 @@ if and
 goto_if_false @SCRASH2_5269
 Task.EnterCarAsPassenger(78@, 87@, 2, -2)
 set_lvar_int_to_lvar_int 980@ = 87@
-981@ = 2
+981@ = 1
 gosub @SCRASH2_COOP_RIDE
 154@ = 1
 35@ += 1

@@ -105,3 +105,9 @@ PACKET_HANDLER(ePacketType::PLAYER_ANIM, Packets::Players::PlayerAnim* pPlayerAn
     pPlayerAnim->senderPlayerid = pNetworkPlayer->m_playerId;
     GetPacketFactory().SendToAll(*pPlayerAnim, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::STAND_IN, Packets::Players::StandIn* pStandIn, CNetworkPlayer* pNetworkPlayer)
+{
+    pStandIn->senderPlayerid = pNetworkPlayer->m_playerId;
+    GetPacketFactory().SendToAll(*pStandIn, pNetworkPlayer);
+}

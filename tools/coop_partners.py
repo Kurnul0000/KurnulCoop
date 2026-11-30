@@ -19,7 +19,7 @@ SEAT_VAR = "981@"
 PASSENGER = [
     re.compile(r"^\s*\S+\s*=\s*Char\.CreateAsPassenger\([^,]+,\s*[^,]+,\s*([^,()\s]+),\s*(-?\d+)\)"),
     re.compile(r"^\s*Char\.WarpIntoCarAsPassenger\(([^,]+),\s*([^,()\s]+),\s*(-?\d+)\)"),
-    re.compile(r"^\s*Task\.EnterCarAsPassenger\(([^,]+),\s*([^,()\s]+),\s*[^,]+,\s*(-?\d+)\)"),
+    re.compile(r"^\s*Task\.EnterCarAsPassenger\(([^,]+),\s*([^,()\s]+),\s*(-?\d+),"),  # (char, car, seat, time)
 ]
 
 

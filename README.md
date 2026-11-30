@@ -134,10 +134,12 @@ pick one.
       server under your player code and comes back when you rejoin
 - [x] Riding along: Ctrl+Z puts you in the host's car (and keeps you there if you're knocked
       off), F gets you out; you can aim and shoot from the seat
-- [ ] Story partners: in 26 missions the others ride along with the partners in a seat none of
-      them wants (Running Dog: back seat; Wrong Side of the Tracks: a bike of their own); where the
-      partners fill the car (Drive-Thru, Drive-By, OG Loc, Wear Flowers...) a player can't take a
-      partner's place yet
+- [x] Story partners: in 25 missions the others ride along with the partners in a seat none of
+      them wants (Running Dog: back seat; Wrong Side of the Tracks: a bike of their own). When the
+      partners fill the host's car (Drive-Thru, Drive-By, OG Loc...), a player near it on foot takes
+      one partner's place: the partner stays in the seat hidden (so the mission goes on), the player
+      rides up through the roof and can aim all round; F, the mission ending, the partner getting
+      out or a cutscene puts everything back
 
 ### Syncing
 

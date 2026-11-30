@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CMissionCoop.h"
+#include "CStandIn.h"
 #include <CCutsceneMgr.h>
 #include <CPad.h>
 
@@ -161,7 +162,6 @@ static bool TakeSeat()
     if (seat < 0)
     {
         logger::info("the car is full, we stay out");
-        CChat::AddMessage("{c7a6ff}[Car] {d6dce8}There's no free seat.");
         return false;
     }
     Command<Commands::WARP_CHAR_INTO_CAR_AS_PASSENGER>(pedRef, carRef, seat);
@@ -203,7 +203,7 @@ static void ProcessGlue()
 
     static bool s_keyWasDown = false;
     bool keyDown = focused && (GetAsyncKeyState(VK_CONTROL) & 0x8000) && (GetAsyncKeyState('Z') & 0x8000);
-    if (keyDown && !s_keyWasDown)
+    if (keyDown && !s_keyWasDown && !CStandIn::IsActive())
     {
         CNetworkPlayer* host = HostPlayer();
         CNetworkVehicle* car = nullptr;
@@ -222,12 +222,16 @@ static void ProcessGlue()
             if (TakeSeat())
                 CChat::AddMessage("{c7a6ff}[Car] {d6dce8}You're riding with the host. F to get out.");
             else
+            {
                 g_bGlued = false;
+                if (!CStandIn::TryStart())  // full of partners: take one's place
+                    CChat::AddMessage("{c7a6ff}[Car] {d6dce8}There's no free seat.");
+            }
         }
     }
     s_keyWasDown = keyDown;
 
-    if (!g_bGlued)
+    if (!g_bGlued || CStandIn::IsActive())
         return;
     CNetworkVehicle* car = CNetworkVehicleManager::GetVehicle(g_gluedVehicle);
     if (!car || !car->m_pVehicle)

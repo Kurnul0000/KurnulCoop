@@ -506,6 +506,33 @@ public:
     }
 };
 
+// A player takes a story partner's place in a full car: the partner stays in their seat, hidden,
+// and the player rides in that spot (attached to the car, free to aim and shoot).
+class StandIn : public Packet
+{
+    DEFINE_PACKET_TYPE(StandIn, ePacketType::STAND_IN, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    bool on = false;
+    vehicleid_t vehicleid{};
+    pedid_t pedid{};     // the partner
+    float x = 0, y = 0, z = 0;  // where the player rides, in the car's own space
+
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        serialize_bool(stream, on);
+        serialize_vehicleid(stream, vehicleid);
+        serialize_pedid(stream, pedid);
+        serialize_float(stream, x);
+        serialize_float(stream, y);
+        serialize_float(stream, z);
+        return true;
+    }
+};
+
 class PlayerProgress : public Packet
 {
     DEFINE_PACKET_TYPE(PlayerProgress, ePacketType::PLAYER_PROGRESS, ePacketChannel::EVENT);

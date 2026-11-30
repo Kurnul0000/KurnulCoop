@@ -26,6 +26,7 @@
 #include "CPlayerAnimSync.h"
 #include "CGangWarSync.h"
 #include "CMissionCoop.h"
+#include "CStandIn.h"
 #include "UI/CGamepadChat.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
@@ -153,6 +154,7 @@ public:
                 CGangWarSync::Process();
                 CGamepadChat::Process();
                 CMissionCoop::Process();
+                CStandIn::Process();
                 CCutsceneRoam::Process();
                 CLaunchManager::ProcessDevTeleport();
 
