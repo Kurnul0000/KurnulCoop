@@ -349,7 +349,7 @@ goto_if_false @SWEET6_2034
 Streaming.LoadScene(2519.575, -1677.88, 13.7661)
 Char.SetCoordinates($scplayer, 2519.575, -1677.88, 13.7661)
 Char.SetHeading($scplayer, 107.8934)
-//Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
 Camera.RestoreJumpcut
@@ -365,6 +365,8 @@ goto @SWEET6_1967
 
 :SWEET6_1991
 Text.Print('S6_01', 10000, 1)
+600@s = 'S6_01'
+gosub @SWEET6_COOP_PRINT
 105@ = Blip.AddForCoord(2653.016, -2009.172, 12.5547)
 35@ += 1
 
@@ -1119,6 +1121,8 @@ Blip.Remove(105@)
 105@ = Blip.AddForCoord(2645.112, -2045.745, 12.607)
 Garage.Activate('MODLAST')
 Text.PrintNow('S6_38', 7000, 1)
+600@s = 'S6_38'
+gosub @SWEET6_COOP_PRINT
 35@ += 1
 
 :SWEET6_6719
@@ -1152,6 +1156,8 @@ goto_if_false @SWEET6_6879
 106@ = Blip.AddForCar(71@)
 Blip.SetAsFriendly(106@, True)
 Text.PrintNow('S6_23', 5000, 1)
+600@s = 'S6_23'
+gosub @SWEET6_COOP_PRINT
 
 :SWEET6_6879
 goto @SWEET6_6970
@@ -1169,6 +1175,8 @@ if
 goto_if_false @SWEET6_6970
 105@ = Blip.AddForCoord(2645.112, -2045.745, 12.607)
 Text.PrintNow('S6_38', 7000, 1)
+600@s = 'S6_38'
+gosub @SWEET6_COOP_PRINT
 
 :SWEET6_6970
 if 
@@ -1289,6 +1297,8 @@ if
   Char.IsInCar($scplayer, 71@)
 goto_if_false @SWEET6_7559
 Text.PrintNow('S6_03', 7000, 1)
+600@s = 'S6_03'
+gosub @SWEET6_COOP_PRINT
 goto @SWEET6_7559
 
 :SWEET6_7559
@@ -1465,6 +1475,8 @@ if
   not Blip.DoesExist(106@)
 goto_if_false @SWEET6_8903
 Text.PrintNow('S6_35', 5000, 1)
+600@s = 'S6_35'
+gosub @SWEET6_COOP_PRINT
 106@ = Blip.AddForCar(71@)
 Blip.SetAsFriendly(106@, True)
 
@@ -1476,6 +1488,8 @@ if
   not Blip.DoesExist(105@)
 goto_if_false @SWEET6_8962
 Text.PrintNow('S6_03', 7000, 1)
+600@s = 'S6_03'
+gosub @SWEET6_COOP_PRINT
 105@ = Blip.AddForCoord(1793.068, -1904.254, 12.3989)
 
 :SWEET6_8962
@@ -2319,14 +2333,18 @@ goto_if_false @SWEET6_15593
 if 
   not Car.IsDead(72@(43@,7i))
 goto_if_false @SWEET6_15563
-if 
+gosub @SWEET6_COOP_CAR_HIT
+if or
   Car.HasBeenDamagedByChar(72@(43@,7i), $scplayer)
+  602@ == 1 // or one of the network players did
 goto_if_false @SWEET6_15556
 44@ = Car.GetHealth(72@(43@,7i))
 if 
   950 > 44@
 goto_if_false @SWEET6_15556
 Text.PrintNow('S6_32', 5000, 1)
+600@s = 'S6_32'
+gosub @SWEET6_COOP_PRINT
 130@ = 1
 43@ = 7
 
@@ -2335,6 +2353,8 @@ goto @SWEET6_15593
 
 :SWEET6_15563
 Text.PrintNow('S6_32', 5000, 1)
+600@s = 'S6_32'
+gosub @SWEET6_COOP_PRINT
 130@ = 1
 43@ = 7
 
@@ -2358,10 +2378,14 @@ goto_if_false @SWEET6_15769
 if 
   not Char.IsDead(80@(43@,22i))
 goto_if_false @SWEET6_15739
-if 
+gosub @SWEET6_COOP_PED_HIT
+if or
   Char.HasBeenDamagedByChar(80@(43@,22i), $scplayer)
+  602@ == 1 // or one of the network players did
 goto_if_false @SWEET6_15732
 Text.PrintNow('S6_04', 5000, 1)
+600@s = 'S6_04'
+gosub @SWEET6_COOP_PRINT
 130@ = 1
 43@ = 22
 
@@ -2370,6 +2394,8 @@ goto @SWEET6_15769
 
 :SWEET6_15739
 Text.PrintNow('S6_04', 5000, 1)
+600@s = 'S6_04'
+gosub @SWEET6_COOP_PRINT
 130@ = 1
 43@ = 22
 
@@ -4333,6 +4359,8 @@ goto @SWEET6_28482
 
 :SWEET6_28459
 Text.PrintNow('S6_33', 5000, 1)
+600@s = 'S6_33'
+gosub @SWEET6_COOP_PRINT
 37@ = 1
 
 :SWEET6_28482
@@ -4363,6 +4391,8 @@ if
   Car.IsDead(71@)
 goto_if_false @SWEET6_28607
 Text.PrintNow('S6_34', 5000, 1)
+600@s = 'S6_34'
+gosub @SWEET6_COOP_PRINT
 37@ = 1
 
 :SWEET6_28607
@@ -5571,3 +5601,45 @@ $onmission = 0
 Mission.Finish
 return 
 
+:SWEET6_COOP_PRINT
+// the network players see the same objective text as the host (key in 600@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(600@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
+
+:SWEET6_COOP_CAR_HIT
+// 602@ = 1 when a network player damaged the meet lowrider 72@(43@,7i)
+602@ = 0
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        if
+            Car.HasBeenDamagedByChar(72@(43@,7i), $NETWORK_PLAYER[$temp_int])
+        then
+            602@ = 1
+        end
+    end
+end
+return
+
+:SWEET6_COOP_PED_HIT
+// 602@ = 1 when a network player hurt the lowrider gang member 80@(43@,22i)
+602@ = 0
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        if
+            Char.HasBeenDamagedByChar(80@(43@,22i), $NETWORK_PLAYER[$temp_int])
+        then
+            602@ = 1
+        end
+    end
+end
+return

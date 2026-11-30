@@ -362,6 +362,25 @@ int main(int argc, char** argv)
                     ss.kind == 2 ? "CUTSCENE started" : ss.kind == 1 ? "SCRIPTED scene started" : "ENDED", ss.x, ss.y, ss.z,
                     ss.area);
         }
+        else if (t == (uint32_t)ePacketType::ADD_MESSAGE_GXT)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Scripts::AddMessageGXT msg;
+            if (static_cast<Packet&>(msg).SerializeRead(rs))
+                printf("mission text %s (type %d, %u ms)\n", msg.gxt, (int)msg.type, msg.time);
+        }
+        else if (t == (uint32_t)ePacketType::TELEPORT_PLAYER_SCRIPTED)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Scripts::TeleportPlayerScripted tp;
+            if (static_cast<Packet&>(tp).SerializeRead(rs))
+            {
+                CVector p = tp.pos;
+                printf("host teleports player %u to %.1f %.1f %.1f\n", tp.playerid.value(), p.x, p.y, p.z);
+            }
+        }
         else if (t == (uint32_t)ePacketType::OPCODE_SYNC)
         {
             uint32_t serverTime = 0;
