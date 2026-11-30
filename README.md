@@ -143,10 +143,10 @@ pick one.
 - [x] Wanted level, shared by the whole crew
 - [ ] Idle animations
 - [x] Hydraulics
-- [ ] Radio
+- [x] Radio: passengers hear the station the driver picked
 - [ ] Gang wars
 - [ ] Parachute jumps
-- [ ] Radar blip sizes
+- [x] Radar arrows for other players are the same size and shape as yours
 - [ ] Gamepad support for the chat
 
 ### Missions (93 of 93)

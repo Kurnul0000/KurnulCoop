@@ -461,6 +461,25 @@ private:
 
 // Whether a lowrider's hydraulics are raised (the horn button toggles it). The bouncing itself comes
 // from the driver's synced right stick; the toggle is too short a key press to survive key syncing.
+// The radio station the driver listens to, so passengers hear the same one.
+class VehicleRadio : public Packet
+{
+    DEFINE_PACKET_TYPE(VehicleRadio, ePacketType::VEHICLE_RADIO, ePacketChannel::EVENT);
+
+public:
+    vehicleid_t vehicleid{};
+    int8_t station = 0;
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_vehicleid(stream, vehicleid);
+        serialize_int(stream, station, -1, 32);
+        return true;
+    }
+};
+
 class VehicleHydraulics : public Packet
 {
     DEFINE_PACKET_TYPE(VehicleHydraulics, ePacketType::VEHICLE_HYDRAULICS, ePacketChannel::EVENT);

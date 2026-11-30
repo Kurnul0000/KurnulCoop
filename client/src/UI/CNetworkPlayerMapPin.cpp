@@ -53,13 +53,16 @@ void CNetworkPlayerMapPin::Process()
 		CVector2D pos = GetPlayerMarkerPosition();
 		float angle = CalculateMarkerAngle(player);
 
+		// same size as the game's own player arrow (CRadar::DrawBlips, 0x5886C0): square, 8 px at 640 wide.
+		// It used to be 5*W/640 by 5*H/360, which came out stretched and smaller than ours.
+		unsigned int size = (unsigned int)(RsGlobal.maximumWidth * (1.0f / 640.0f) * 8.0f);
 		CRadar::DrawRotatingRadarSprite(
 			&CRadar::RadarBlipSprites[RADAR_SPRITE_CENTRE],
 			pos.x,
 			pos.y,
 			angle,
-			5 * RsGlobal.maximumWidth / 640,
-			5 * RsGlobal.maximumHeight / 360,
+			size,
+			size,
 			player->m_pPed->IsHidden() ? CRGBA{ 50, 50, 50, 255 } : CRGBA{ 255, 255, 255, 255 }
 		);
 	}

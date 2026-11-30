@@ -18,6 +18,7 @@
 #include "CMarkerSync.h"
 #include "CProgressSync.h"
 #include "CAnnounce.h"
+#include "CRadioSync.h"
 #include "CCutsceneRoam.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
@@ -136,6 +137,7 @@ public:
                 CCheatSync::Process();
                 CHydraulicsSync::Process();
                 CProgressSync::Process();
+                CRadioSync::Process();
                 CCutsceneRoam::Process();
                 CLaunchManager::ProcessDevTeleport();
 

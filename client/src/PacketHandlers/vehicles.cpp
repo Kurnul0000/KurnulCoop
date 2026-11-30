@@ -4,6 +4,12 @@
 #include <CCarEnterExit.h>
 #include <CTaskSimpleCarSetPedOut.h>
 #include "CHydraulicsSync.h"
+#include "CRadioSync.h"
+
+PACKET_HANDLER(ePacketType::VEHICLE_RADIO, Packets::Vehicles::VehicleRadio* pRadio)
+{
+    CRadioSync::HandlePacket(pRadio);
+}
 
 PACKET_HANDLER(ePacketType::VEHICLE_HYDRAULICS, Packets::Vehicles::VehicleHydraulics* pHydraulics)
 {

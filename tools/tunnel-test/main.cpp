@@ -493,6 +493,14 @@ int main(int argc, char** argv)
             if (static_cast<Packet&>(an).SerializeRead(rs))
                 printf("ANNOUNCEMENT: %s\n", an.text);
         }
+        else if (t == (uint32_t)ePacketType::VEHICLE_RADIO)
+        {
+            uint32_t serverTime = 0;
+            rs.SerializeBits(serverTime, 32);
+            Packets::Vehicles::VehicleRadio vr;
+            if (static_cast<Packet&>(vr).SerializeRead(rs))
+                printf("driver's radio station %d\n", (int)vr.station);
+        }
         else if (t == (uint32_t)ePacketType::VEHICLE_HYDRAULICS)
         {
             uint32_t serverTime = 0;

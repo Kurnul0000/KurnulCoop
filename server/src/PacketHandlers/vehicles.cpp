@@ -280,3 +280,9 @@ PACKET_HANDLER(ePacketType::VEHICLE_HYDRAULICS, Packets::Vehicles::VehicleHydrau
     if (CNetworkVehicleManager::GetVehicle(pHydraulics->vehicleid))
         GetPacketFactory().SendToAll(*pHydraulics, pNetworkPlayer);
 }
+
+PACKET_HANDLER(ePacketType::VEHICLE_RADIO, Packets::Vehicles::VehicleRadio* pRadio, CNetworkPlayer* pNetworkPlayer)
+{
+    if (CNetworkVehicleManager::GetVehicle(pRadio->vehicleid))
+        GetPacketFactory().SendToAll(*pRadio, pNetworkPlayer);
+}
