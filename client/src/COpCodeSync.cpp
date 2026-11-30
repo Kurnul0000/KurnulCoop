@@ -85,6 +85,9 @@ const SSyncedOpCode syncedOpcodes[] = {
     {0x02E7},  // start_cutscene
     {0x02EA},  // clear_cutscene
     {COMMAND_REQUEST_COLLISION},
+    // the host's script loads the detail around where things are about to happen (before
+    // cutscenes, mostly behind a fade); without it the others see blurry far-away buildings there
+    {COMMAND_LOAD_SCENE},
     {COMMAND_MAKE_PLAYER_SAFE_FOR_CUTSCENE},
     // beat tracks (lowrider contest, dancing): the others hear the music and see the moves too
     {COMMAND_PRELOAD_BEAT_TRACK}, {COMMAND_PLAY_BEAT_TRACK}, {COMMAND_STOP_BEAT_TRACK}, {COMMAND_PAUSE_CURRENT_BEAT_TRACK},
@@ -978,7 +981,27 @@ void COpCodeSync::HandlePacket(const uint8_t* buffer, int bufferSize)
     // switch the area back while everyone gets ready; put it back right before it starts.
     static int s_nCutsceneArea = 0;
     if (!CLocalPlayer::m_bIsHost && header.opcode == 0x02E4)
+    {
         s_nCutsceneArea = CGame::currArea;
+
+        // Most cutscenes play where the host's character stands, so the host's game already has
+        // the detailed buildings there and the script never asks for them. This player is usually
+        // somewhere else and would see the blurry far-away versions: load the detail around the
+        // host's character first, before the cutscene itself loads.
+        for (auto* player : CNetworkPlayerManager::m_pPlayers)
+        {
+            if (player->m_bIsHost && player->m_pPed)
+            {
+                CVector where = player->m_pPed->GetPosition();
+                if ((where - FindPlayerCoors(0)).Magnitude() > 50.0f)
+                {
+                    CStreaming::LoadScene(&where);
+                    logger::info("loaded the scene around the host (%.0f %.0f %.0f) for the cutscene", where.x, where.y, where.z);
+                }
+                break;
+            }
+        }
+    }
     if (!CLocalPlayer::m_bIsHost && header.opcode == 0x02E7 && CGame::currArea != s_nCutsceneArea)
     {
         logger::info("cutscene area was switched to %d meanwhile, back to %d", CGame::currArea, s_nCutsceneArea);

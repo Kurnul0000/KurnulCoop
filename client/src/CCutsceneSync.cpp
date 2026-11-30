@@ -3,6 +3,10 @@
 #include "UI/CDXFont.h"
 #include "CServerTime.h"
 #include <CCutsceneMgr.h>
+#include <CWeather.h>
+#include <CClock.h>
+#include <vector>
+#include <CPedPlacement.h>
 #include <CStreaming.h>
 #include <CTimeCycle.h>
 #include <CTimer.h>
@@ -164,15 +168,6 @@ void CCutsceneSync::Process()
             GetPacketFactory().Send(packet);
             logger::info("cutscene %s loaded here, told the others", name.c_str());
 
-            // The host's script loads the full detail around where the cutscene happens; that
-            // isn't run here, so the buildings would show their blurry far-away versions. Load it
-            // now, while everyone gets ready.
-            if (!CLocalPlayer::m_bIsHost)
-            {
-                CVector where = CCutsceneMgr::ms_cutsceneOffset;
-                CStreaming::LoadScene(&where);
-                logger::info("loaded the scene around the cutscene at %.0f %.0f %.0f", where.x, where.y, where.z);
-            }
         }
     }
     else if (CCutsceneMgr::ms_cutsceneLoadStatus == 0)
@@ -189,6 +184,30 @@ void CCutsceneSync::Process()
         logger::info("area %d -> %d (cutscene load status %d, running %d)", s_nLastArea, CGame::currArea,
             CCutsceneMgr::ms_cutsceneLoadStatus, CCutsceneMgr::ms_running);
         s_nLastArea = CGame::currArea;
+    }
+
+    // nobody's character wanders through a cutscene: the other players are hidden while it plays
+    static std::vector<CPed*> s_hidden;
+    if (CCutsceneMgr::ms_running && s_hidden.empty())
+    {
+        for (auto* player : CNetworkPlayerManager::m_pPlayers)
+        {
+            if (player->m_pPed && player->m_pPed->m_bIsVisible)
+            {
+                player->m_pPed->m_bIsVisible = false;
+                s_hidden.push_back(player->m_pPed);
+            }
+        }
+    }
+    else if (!CCutsceneMgr::ms_running && !s_hidden.empty())
+    {
+        for (CPed* ped : s_hidden)
+        {
+            for (auto* player : CNetworkPlayerManager::m_pPlayers)
+                if (player->m_pPed == ped)  // still around
+                    ped->m_bIsVisible = true;
+        }
+        s_hidden.clear();
     }
 
     if (CLocalPlayer::m_bIsHost)
@@ -208,23 +227,6 @@ void CCutsceneSync::Process()
 
     KeepPace();
 
-    // The game streams detail around the player, and this player is usually nowhere near where
-    // the host's cutscene happens, so its buildings showed their blurry far-away versions. While
-    // it plays, stream around the camera instead (the game's own "around the camera" switch).
-    static bool s_bCameraFocus = false;
-    static uint8_t s_nPrevFocus = 0;
-    uint8_t& aroundCamera = *reinterpret_cast<uint8_t*>(0x9690C1);  // CCarCtrl::bCarsGeneratedAroundCamera
-    if (CCutsceneMgr::ms_running && !s_bCameraFocus)
-    {
-        s_nPrevFocus = aroundCamera;
-        aroundCamera = 1;
-        s_bCameraFocus = true;
-    }
-    else if (!CCutsceneMgr::ms_running && s_bCameraFocus)
-    {
-        aroundCamera = s_nPrevFocus;
-        s_bCameraFocus = false;
-    }
 
     // backstop: once a cutscene is gone, the lighting is what it was before it
     static bool s_bWasInCutscene = false;
