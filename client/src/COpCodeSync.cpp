@@ -144,6 +144,10 @@ const SSyncedOpCode syncedOpcodes[] = {
     {COMMAND_TASK_TIRED, true, eSyncedParamType::PED}, {COMMAND_TASK_PLAY_ANIM_SECONDARY, true, eSyncedParamType::PED},
     {COMMAND_TASK_CHAR_SLIDE_TO_COORD_AND_PLAY_ANIM, true, eSyncedParamType::PED},
     {COMMAND_TASK_PLAY_ANIM, true, eSyncedParamType::PED},
+    // peds the script holds in place (like the beach party's dancers): without it they drop and
+    // stay lying on the ground on the other players' screens
+    {COMMAND_FREEZE_CHAR_POSITION, true, {eSyncedParamType::PED}},
+    {COMMAND_FREEZE_CHAR_POSITION_AND_DONT_LOAD_COLLISION, true, {eSyncedParamType::PED}},
     {COMMAND_TASK_TURN_CHAR_TO_FACE_CHAR, true, eSyncedParamType::PED, eSyncedParamType::PED},
     {COMMAND_TASK_SHOOT_AT_COORD, true, eSyncedParamType::PED},
     {COMMAND_TASK_LOOK_AT_CHAR, true, eSyncedParamType::PED, eSyncedParamType::PED},
