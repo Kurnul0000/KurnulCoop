@@ -1,11 +1,10 @@
 //-------------Mission 29---------------
 // Originally: Wrong Side of the Tracks
-Coop.AddChatMessage("{ffff00}[CoopAndreas Warning]{ffffff} This mission is currently unsupported and not recommended to play!")
-Coop.AddChatMessage("{ffff00}[CoopAndreas Warning]{ffffff} It may cause desyncs, crashes, or other unexpected behavior!")
 
 
 :SMOKE3
 script_name 'SMOKE3'
+Coop.EnableSyncingThisScript()
 gosub @SMOKE3_47
 if 
   has_deatharrest_been_executed 
@@ -18,6 +17,7 @@ terminate_this_script
 
 :SMOKE3_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 Text.LoadMissionText('SMOKE3')
@@ -95,6 +95,7 @@ goto @SMOKE3_338
 
 :SMOKE3_362
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Streaming.RequestModel(538)
 Streaming.RequestModel(570)
@@ -290,6 +291,8 @@ goto_if_false @SMOKE3_1625
 Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SMK3_1', 5000, 1)
+600@s = 'SMK3_1'
+gosub @SMOKE3_COOP_PRINT
 103@ = 5
 
 :SMOKE3_1625
@@ -316,6 +319,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('SMOX_AD', 2000, 1)
+600@s = 'SMOX_AD'
+gosub @SMOKE3_COOP_PRINT
 80@ = 10
 92@ = 1
 
@@ -335,6 +340,8 @@ if
   103@ == 5
 goto_if_false @SMOKE3_1893
 Text.PrintNow('SMK3_1', 12000, 1)
+600@s = 'SMK3_1'
+gosub @SMOKE3_COOP_PRINT
 
 :SMOKE3_1893
 80@ = 1
@@ -349,6 +356,8 @@ if
   Char.IsDead($big_smoke)
 goto_if_false @SMOKE3_1971
 Text.PrintNow('SMK3_21', 5000, 1)
+600@s = 'SMK3_21'
+gosub @SMOKE3_COOP_PRINT
 goto @SMOKE3_20097
 
 :SMOKE3_1971
@@ -1421,6 +1430,8 @@ Path.SwitchRoadsOff(2261.14, -1141.45, 18.0, 2308.19, -1156.38, 35.0)
 Path.SwitchRoadsOff(1956.91, -1936.01, 10.07, 1965.61, -1978.99, 14.45)
 Path.SwitchRoadsOff(2181.3, -1892.0, 10.0, 2222.36, -1897.71, 15.0)
 Text.PrintNow('SMK3_2', 7000, 1)
+600@s = 'SMK3_2'
+gosub @SMOKE3_COOP_PRINT
 Streaming.RemoveAnimation("GANGS")
 Streaming.MarkModelAsNoLongerNeeded(109)
 96@ = 1
@@ -2115,6 +2126,8 @@ goto @SMOKE3_14507
 :SMOKE3_14484
 115@ = 2
 Text.PrintNow('SMK3_18', 5000, 1)
+600@s = 'SMK3_18'
+gosub @SMOKE3_COOP_PRINT
 
 :SMOKE3_14507
 World.SetRailtrackResistanceMult(-1.0)
@@ -2148,6 +2161,8 @@ if
   Char.IsDead($big_smoke)
 goto_if_false @SMOKE3_14946
 Text.PrintNow('SMK3_21', 5000, 1)
+600@s = 'SMK3_21'
+gosub @SMOKE3_COOP_PRINT
 goto @SMOKE3_20097
 
 :SMOKE3_14946
@@ -2273,6 +2288,8 @@ Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Char.Delete($big_smoke)
 Text.PrintNow('SMK3_13', 5000, 1)
+600@s = 'SMK3_13'
+gosub @SMOKE3_COOP_PRINT
 goto @SMOKE3_20097
 
 :SMOKE3_15587
@@ -2349,6 +2366,8 @@ Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Char.Delete($big_smoke)
 Text.PrintNow('SMK3_20', 10000, 1)
+600@s = 'SMK3_20'
+gosub @SMOKE3_COOP_PRINT
 goto @SMOKE3_20097
 
 :SMOKE3_16048
@@ -2538,6 +2557,8 @@ if
   TIMERB > 500
 goto_if_false @SMOKE3_17185
 Text.PrintNow('SMK3_22', 6000, 1)
+600@s = 'SMK3_22'
+gosub @SMOKE3_COOP_PRINT
 TIMERB = 0
 113@ = 4
 
@@ -2741,6 +2762,8 @@ if
   Char.IsDead($big_smoke)
 goto_if_false @SMOKE3_18401
 Text.PrintNow('SMK3_21', 5000, 1)
+600@s = 'SMK3_21'
+gosub @SMOKE3_COOP_PRINT
 goto @SMOKE3_20097
 
 :SMOKE3_18401
@@ -2880,6 +2903,8 @@ if
   not Char.IsGroupMember($big_smoke, $Players_Group)
 goto_if_false @SMOKE3_19327
 Text.PrintNow('SMK3_18', 5000, 1)
+600@s = 'SMK3_18'
+gosub @SMOKE3_COOP_PRINT
 118@ = Blip.AddForChar($big_smoke)
 Blip.SetAsFriendly(118@, True)
 if 
@@ -2946,6 +2971,8 @@ goto_if_false @SMOKE3_19553
 
 :SMOKE3_19553
 Text.PrintNow('SMK3_3', 5000, 1)
+600@s = 'SMK3_3'
+gosub @SMOKE3_COOP_PRINT
 
 :SMOKE3_19569
 if 
@@ -2955,6 +2982,8 @@ if
   115@ == 1
 goto_if_false @SMOKE3_19648
 Text.PrintNow('SMK3_22', 5000, 1)
+600@s = 'SMK3_22'
+gosub @SMOKE3_COOP_PRINT
 124@ = Blip.AddForCoord(2061.68, -1694.71, 12.554)
 107@ = 1
 
@@ -3014,6 +3043,8 @@ if
   117@ == 1
 goto_if_false @SMOKE3_19936
 Text.PrintNow('SMK3_25', 6000, 1)
+600@s = 'SMK3_25'
+gosub @SMOKE3_COOP_PRINT
 117@ = 2
 
 :SMOKE3_19936
@@ -3162,3 +3193,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:SMOKE3_COOP_PRINT
+// the network players see the same objective text as the host (key in 600@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(600@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
