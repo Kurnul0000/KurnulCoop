@@ -299,8 +299,10 @@ int CSkinManager::ResolveModel(const std::string& skin)
 
 bool CSkinManager::Apply(CPlayerPed* ped, int playerIndex, const std::string& skin)
 {
-    if (!ped || ped->m_pVehicle)
-        return false;  // switching models in a car confuses the seat tasks, wait until on foot
+    // switching models in a car confuses the seat tasks, wait until on foot
+    // (m_pVehicle alone isn't enough: it keeps pointing at the last car after getting out)
+    if (!ped || (ped->m_pVehicle && ped->m_nPedFlags.bInVehicle))
+        return false;
 
     int model = ResolveModel(skin);
     if (model == -1)
@@ -310,6 +312,8 @@ bool CSkinManager::Apply(CPlayerPed* ped, int playerIndex, const std::string& sk
 
     if (ped->m_nModelIndex != model)
     {
+        if (playerIndex != 0)
+            logger::info("player slot %d now uses skin %s (model %d)", playerIndex, skin.c_str(), model);
         Command<Commands::SET_PLAYER_MODEL>(playerIndex, model);
         if (model == 0)
             CClothes::RebuildPlayer(ped, false);  // back to CJ: put his clothes back on

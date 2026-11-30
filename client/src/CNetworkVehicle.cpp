@@ -73,6 +73,9 @@ bool CNetworkVehicle::CreateVehicle(vehicleid_t vehicleid, int modelid, CVector 
 
     if (!m_pVehicle)
         return false;
+    if (reinterpret_cast<uintptr_t>(m_pVehicle) < 0x10000)
+        logger::info("BAD vehicle pointer %p from new (model %d, pool first free %d)", m_pVehicle, modelid,
+            *reinterpret_cast<int*>(reinterpret_cast<uintptr_t>(CPools::ms_pVehiclePool) + 0xC));
 
     m_pVehicle->RegisterReference((CEntity**)&m_pVehicle);
 
@@ -93,6 +96,10 @@ CNetworkVehicle::~CNetworkVehicle()
     {
         m_pVehicle->CleanUpOldReference((CEntity**)&m_pVehicle);
     }
+
+    if (m_pVehicle && reinterpret_cast<uintptr_t>(m_pVehicle) < 0x10000)
+        logger::info("BAD vehicle pointer %p in ~CNetworkVehicle (id %s, model %d)", m_pVehicle,
+            to_string(m_vehicleId).c_str(), m_nModelId);
 
     if (m_bSyncing)
     {

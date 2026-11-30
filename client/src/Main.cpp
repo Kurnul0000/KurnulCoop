@@ -19,6 +19,7 @@
 #include "CProgressSync.h"
 #include "CAnnounce.h"
 #include "CRadioSync.h"
+#include "Debug/CPoolWatch.h"
 #include "CCutsceneRoam.h"
 #include "CLaunchManager.h"
 #include <CEntryExitManager.h>
@@ -138,6 +139,7 @@ public:
                 CHydraulicsSync::Process();
                 CProgressSync::Process();
                 CRadioSync::Process();
+                CPoolWatch::Process();
                 CCutsceneRoam::Process();
                 CLaunchManager::ProcessDevTeleport();
 

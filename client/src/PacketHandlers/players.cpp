@@ -266,6 +266,11 @@ PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSk
     if (auto pNetworkPlayer = CNetworkPlayerManager::GetPlayer(pPlayerSkin->senderPlayerid))
     {
         pNetworkPlayer->m_sSkin = pPlayerSkin->skin;  // CSkinManager::Process applies it
+        logger::info("%s picked skin %s", pNetworkPlayer->GetName().c_str(), pPlayerSkin->skin);
+    }
+    else
+    {
+        logger::info("skin %s for a player we don't know (yet)", pPlayerSkin->skin);
     }
 }
 

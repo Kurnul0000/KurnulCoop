@@ -126,6 +126,16 @@ void CPacketFactory::Receive(const uint8_t* data, int dataSize, CNetworkPlayer* 
             logger::warn("SerializeBits couldn't read serverTime");
             return;
         }
+
+        // A player who just joined hasn't synced their clock yet and stamps packets with their own
+        // uptime, which can be far ahead of ours. The others hold a packet until its time comes, so
+        // one sent right after joining (like the chosen skin) would never be applied. Anything in
+        // the future or more than a minute old gets our own time instead.
+        server_time_t stamp = pPacket->serverTime;
+        bool future = stamp > g_serverTime && stamp - g_serverTime > 2000;
+        bool stale = stamp < g_serverTime && g_serverTime - stamp > 60000;
+        if (future || stale)
+            pPacket->serverTime = g_serverTime;
     }
 
     if (!pPacket->SerializeRead(readStream))
