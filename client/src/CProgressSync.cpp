@@ -82,22 +82,27 @@ static void Apply(CPlayerPed* ped, const Packets::Players::PlayerProgress& p)
     }
     ped->SetCurrentWeapon(0);
 
-    int pedRef = CPools::GetPedRef(ped);
-    if (ped->m_pVehicle && ped->m_nPedFlags.bInVehicle)
-        Command<Commands::WARP_CHAR_FROM_CAR_TO_COORD>(pedRef, p.x, p.y, p.z);
-    Command<Commands::SET_AREA_VISIBLE>((int)p.area);
-    Command<Commands::SET_CHAR_AREA_VISIBLE>(pedRef, (int)p.area);
-    CVector target(p.x, p.y, p.z);
-    CStreaming::LoadScene(&target);
-    ped->Teleport(CVector(p.x, p.y, p.z), false);
-    ped->m_fCurrentRotation = ped->m_fAimingRotation = p.heading;
-    ped->SetHeading(p.heading);
+    // During the host's mission the player belongs next to the host, not where they last saved
+    bool onMission = CTheScripts::OnAMissionFlag && CTheScripts::ScriptSpace[CTheScripts::OnAMissionFlag];
+    if (!onMission)
+    {
+        int pedRef = CPools::GetPedRef(ped);
+        if (ped->m_pVehicle && ped->m_nPedFlags.bInVehicle)
+            Command<Commands::WARP_CHAR_FROM_CAR_TO_COORD>(pedRef, p.x, p.y, p.z);
+        Command<Commands::SET_AREA_VISIBLE>((int)p.area);
+        Command<Commands::SET_CHAR_AREA_VISIBLE>(pedRef, (int)p.area);
+        CVector target(p.x, p.y, p.z);
+        CStreaming::LoadScene(&target);
+        ped->Teleport(CVector(p.x, p.y, p.z), false);
+        ped->m_fCurrentRotation = ped->m_fAimingRotation = p.heading;
+        ped->SetHeading(p.heading);
+    }
 
     ped->m_fHealth = p.health > 1.0f ? p.health : 100.0f;
     ped->m_fArmour = p.armour;
 
-    logger::info("restored saved progress: %.1f %.1f %.1f area %d, %d weapons, $%d", p.x, p.y, p.z, p.area,
-        p.weaponCount, p.money);
+    logger::info("restored saved progress: %.1f %.1f %.1f area %d%s, %d weapons, $%d", p.x, p.y, p.z, p.area,
+        onMission ? " (position kept: the host is on a mission)" : "", p.weaponCount, p.money);
     CChat::AddMessage("{d6dce8}Welcome back, your progress was loaded.");
 }
 

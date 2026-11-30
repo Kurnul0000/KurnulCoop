@@ -68,6 +68,13 @@ void CPickupSync::HandlePacket(Packets::World::PickupCollected* packet)
         return;
 
     s_bApplyingRemote = true;
+
+    // A mission pickup another player took counts as collected for the mission script too
+    // (HAS_PICKUP_BEEN_COLLECTED reads this list), or the mission would wait for it forever.
+    int index = (int)(pickup - CPickups::aPickUps);
+    CPickups::aPickUpsCollected[CPickups::CollectedPickUpIndex] = CPickups::GetUniquePickupIndex(index);
+    CPickups::CollectedPickUpIndex = (CPickups::CollectedPickUpIndex + 1) % 20;
+
     if (packet->removed)
     {
         // collectibles count for everyone (the game shows the "x of 50" message and pays out too)

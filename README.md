@@ -127,6 +127,8 @@ pick one.
       races, each with their own checkpoints, a blue marker over your crew, a line when someone
       passes a checkpoint, and if one of you wins before the NPCs it's a pass for all
 - [x] Mission markers wait for everyone nearby (the host alone counts after 6 seconds)
+- [x] Mission objectives for everyone: kills, hits "by the player" and mission pickups count
+      whoever does them ([what each mission asks and what the others can do](docs/MISSIONS.md))
 - [x] Your progress (position, health, armour, money, weapons, skills) is saved on the host's
       server under your player code and comes back when you rejoin
 - [ ] Story partners: where a mission's NPC partner has a job (driving, shooting), the second
