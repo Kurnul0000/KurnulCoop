@@ -3,6 +3,7 @@
 
 :DSKOOL
 script_name 'DSKOOL'
+Coop.EnableSyncingThisScript()
 gosub @DSKOOL_47
 if 
   has_deatharrest_been_executed 
@@ -19,6 +20,7 @@ if
   $driving_test_passed == 0
 goto_if_false @DSKOOL_74
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 
 :DSKOOL_74
 Text.LoadMissionText('DS')
@@ -742,6 +744,8 @@ $finish_rightx = Car.GetOffsetInWorldCoords($finish_righty, $perfect_positionz, 
 Text.ClearPrints
 Text.PrintBig('DS1_88', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_44', 5000, 4)
+94@s = 'DS1_44'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_4067
@@ -768,6 +772,8 @@ if
 goto_if_false @DSKOOL_4202
 Text.PrintBig('DS1_88', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_44', 5000, 4)
+94@s = 'DS1_44'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_4202
 gosub @DSKOOL_31215
@@ -1038,6 +1044,8 @@ $finish_rightx = Car.GetOffsetInWorldCoords($finish_righty, $perfect_positionz, 
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_45', 5000, 4)
+94@s = 'DS1_45'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_5698
@@ -1064,6 +1072,8 @@ if
 goto_if_false @DSKOOL_5833
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_45', 5000, 4)
+94@s = 'DS1_45'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_5833
 gosub @DSKOOL_31215
@@ -1294,6 +1304,8 @@ $finish_leftx = Car.GetOffsetInWorldCoords($finish_lefty, $perfect_positionz, $i
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_32', 5000, 4)
+94@s = 'DS1_32'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_7074
@@ -1320,6 +1332,8 @@ if
 goto_if_false @DSKOOL_7209
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_32', 5000, 4)
+94@s = 'DS1_32'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_7209
 gosub @DSKOOL_31215
@@ -1577,6 +1591,8 @@ $finish_rightx = Car.GetOffsetInWorldCoords($finish_righty, $perfect_positionz, 
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_30', 5000, 4)
+94@s = 'DS1_30'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_8665
@@ -1603,6 +1619,8 @@ if
 goto_if_false @DSKOOL_8800
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_30', 5000, 4)
+94@s = 'DS1_30'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_8800
 gosub @DSKOOL_31215
@@ -1867,6 +1885,8 @@ return
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_29', 5000, 4)
+94@s = 'DS1_29'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_10646
@@ -1893,6 +1913,8 @@ if
 goto_if_false @DSKOOL_10781
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_29', 5000, 4)
+94@s = 'DS1_29'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_10781
 gosub @DSKOOL_31215
@@ -1956,6 +1978,8 @@ goto @DSKOOL_11143
 
 :DSKOOL_11127
 Text.PrintNow('DS1_74', 5000, 4)
+94@s = 'DS1_74'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_11143
 if or
@@ -2152,6 +2176,8 @@ $finish_rightx = Car.GetOffsetInWorldCoords($finish_righty, $perfect_positionz, 
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_36', 5000, 4)
+94@s = 'DS1_36'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_12275
@@ -2178,6 +2204,8 @@ if
 goto_if_false @DSKOOL_12410
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_36', 5000, 4)
+94@s = 'DS1_36'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_12410
 gosub @DSKOOL_31215
@@ -2419,6 +2447,8 @@ return
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_1', 5000, 4)
+94@s = 'DS1_1'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_13788
@@ -2445,6 +2475,8 @@ if
 goto_if_false @DSKOOL_13923
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_1', 5000, 4)
+94@s = 'DS1_1'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_13923
 gosub @DSKOOL_31215
@@ -2749,6 +2781,8 @@ Text.ClearPrints
 $finish_rightx = Car.GetOffsetInWorldCoords($finish_righty, $perfect_positionz, $instructor_car, 0.0, 100.0, 0.0)
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_34', 5000, 4)
+94@s = 'DS1_34'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_15691
@@ -2775,6 +2809,8 @@ if
 goto_if_false @DSKOOL_15826
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_34', 5000, 4)
+94@s = 'DS1_34'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_15826
 gosub @DSKOOL_31215
@@ -3026,6 +3062,8 @@ $finish_leftx = Car.GetOffsetInWorldCoords($finish_lefty, $perfect_positionz, $i
 Text.ClearPrints
 Text.PrintBig('DSREVE', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_28', 5000, 4)
+94@s = 'DS1_28'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_17240
@@ -3052,6 +3090,8 @@ if
 goto_if_false @DSKOOL_17375
 Text.PrintBig('DSREVE', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_28', 5000, 4)
+94@s = 'DS1_28'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_17375
 gosub @DSKOOL_31215
@@ -3284,6 +3324,8 @@ return
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_35', 5000, 4)
+94@s = 'DS1_35'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_18739
@@ -3310,6 +3352,8 @@ if
 goto_if_false @DSKOOL_18874
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_35', 5000, 4)
+94@s = 'DS1_35'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_18874
 gosub @DSKOOL_31215
@@ -3583,6 +3627,8 @@ return
 Text.ClearPrints
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_33', 5000, 4)
+94@s = 'DS1_33'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_20440
@@ -3609,6 +3655,8 @@ if
 goto_if_false @DSKOOL_20575
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_33', 5000, 4)
+94@s = 'DS1_33'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_20575
 gosub @DSKOOL_31215
@@ -4061,6 +4109,8 @@ Streaming.LoadScene($perfect_positionx, $perfect_positiony, $perfect_positionz)
 42@ = Checkpoint.Create($cone_coords_x, $cone_coords_y, $cone_coords_z, $perfect_positionx, $perfect_positiony, $perfect_positionz, 0, 5.0)
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_31', 5000, 4)
+94@s = 'DS1_31'
+gosub @DSKOOL_COOP_PRINT
 gosub @DSKOOL_31041
 
 :DSKOOL_23034
@@ -4093,6 +4143,8 @@ if
 goto_if_false @DSKOOL_23194
 Text.PrintBig('DSTART', 5000, TextStyle.MiddleSmaller)
 Text.PrintNow('DS1_31', 5000, 4)
+94@s = 'DS1_31'
+gosub @DSKOOL_COOP_PRINT
 
 :DSKOOL_23194
 gosub @DSKOOL_31215
@@ -7250,3 +7302,13 @@ return
 //-------------Mission 72---------------
 // Originally: Air Raid
 
+:DSKOOL_COOP_PRINT
+// the network players see the same text as the host (key in 94@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(94@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

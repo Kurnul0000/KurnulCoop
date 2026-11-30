@@ -3,6 +3,7 @@
 
 :DES3
 script_name 'DES3'
+Coop.EnableSyncingThisScript()
 gosub @DES3_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DES3_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 34@ = 0
 35@ = 0
@@ -430,9 +432,12 @@ Char.SetCoordinates($scplayer, -688.7614, 946.5271, 12.0312)
 Char.SetHeading($scplayer, 94.6779)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Weather.Force(WeatherType.ExtraSunnyDesert)
 101@ = Blip.AddForCoord(-429.025, 2226.223, 41.4297)
 Text.Print('AIR1_13', 5000, 1)
+288@s = 'AIR1_13'
+gosub @DES3_COOP_PRINT
 Streaming.RequestModel(568)
 Streaming.RequestModel(471)
 Streaming.RequestModel(468)
@@ -761,6 +766,8 @@ goto_if_false @DES3_5260
 97@ = Pickup.CreateWithAmmo(359, 3, 40, -431.3719, 2240.132, 42.6177)
 106@ = Blip.AddForPickup(97@)
 Text.PrintNow('AIR1_15', 5000, 1)
+288@s = 'AIR1_15'
+gosub @DES3_COOP_PRINT
 TIMERA = 0
 35@ += 1
 
@@ -776,6 +783,8 @@ Blip.Remove(106@)
 Blip.Remove(101@)
 101@ = Blip.AddForCoord(-804.5877, 2377.843, 151.7558)
 Text.PrintNow('AIR1_16', 7000, 1)
+288@s = 'AIR1_16'
+gosub @DES3_COOP_PRINT
 Streaming.RequestAnimation("BOMBER")
 
 :DES3_5358
@@ -1711,6 +1720,8 @@ set_lvar_int_to_constant 110@ = 0
 Weather.ForceNow(WeatherType.ExtraSunnyDesert)
 $pheli_health = 100
 Text.PrintNow('AIR1_06', 7000, 1)
+288@s = 'AIR1_06'
+gosub @DES3_COOP_PRINT
 Hud.DisplayCounterWithString($pheli_health, CounterDisplay.Bar, 'AIR1_17')
 if 
   not Car.IsDead(71@)
@@ -2200,6 +2211,8 @@ if
   35@ == 0
 goto_if_false @DES3_14308
 Text.PrintNow('AIR1_09', 7000, 1)
+288@s = 'AIR1_09'
+gosub @DES3_COOP_PRINT
 Streaming.RequestModel(487)
 Streaming.RequestModel(61)
 Streaming.RequestModel(355)
@@ -2373,6 +2386,8 @@ if
   35@ == 7
 goto_if_false @DES3_15195
 Text.PrintNow('AIR1_10', 7000, 1)
+288@s = 'AIR1_10'
+gosub @DES3_COOP_PRINT
 101@ = Blip.AddForCoord(-394.8462, 2226.622, 41.4259)
 198@ = 0
 35@ += 1
@@ -2433,6 +2448,8 @@ if
   TIMERA > 60000
 goto_if_false @DES3_15594
 Text.PrintNow('AIR1_11', 7000, 1)
+288@s = 'AIR1_11'
+gosub @DES3_COOP_PRINT
 TIMERA = 0
 
 :DES3_15594
@@ -2489,6 +2506,8 @@ $des3_heat = 100
 Hud.DisplayCounterWithString($des3_heat, CounterDisplay.Bar, 'AIR1_12')
 132@ = 1
 Text.PrintNow('AIR1_11', 7000, 1)
+288@s = 'AIR1_11'
+gosub @DES3_COOP_PRINT
 
 :DES3_15906
 if 
@@ -2535,6 +2554,8 @@ goto_if_false @DES3_16195
 set_lvar_int_to_constant 109@ = 99
 112@ = 0
 Text.PrintNow('AIR1_10', 7000, 1)
+288@s = 'AIR1_10'
+gosub @DES3_COOP_PRINT
 132@ = 2
 Hud.ClearCounter($des3_heat)
 
@@ -2543,6 +2564,8 @@ goto @DES3_16230
 
 :DES3_16202
 Text.PrintNow('AIR1_10', 7000, 1)
+288@s = 'AIR1_10'
+gosub @DES3_COOP_PRINT
 132@ = 2
 Hud.ClearCounter($des3_heat)
 
@@ -2607,6 +2630,8 @@ if
 goto_if_false @DES3_16505
 37@ = 1
 Text.PrintNow('AIR1_08', 5000, 1)
+288@s = 'AIR1_08'
+gosub @DES3_COOP_PRINT
 
 :DES3_16505
 if 
@@ -4368,3 +4393,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DES3_COOP_PRINT
+// the network players see the same text as the host (key in 288@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(288@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

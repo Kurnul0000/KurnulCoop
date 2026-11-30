@@ -14,7 +14,9 @@ $onmission = 1
 World.DisableAllEntryExits(True)
 Game.SetScriptLimitToGangSize(0)
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 script_name 'ZERO1'
+Coop.EnableSyncingThisScript()
 Player.SetControl($player1, False)
 Text.LoadMissionText('ZERO1')
 Camera.SetFadingColor(0, 0, 0)
@@ -209,6 +211,7 @@ goto @ZERO1_1342
 
 :ZERO1_1378
 wait 1000
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 Camera.SetFadingColor(0, 0, 0)
 
@@ -257,6 +260,8 @@ goto @ZERO1_1710
 
 :ZERO1_1736
 Text.PrintNow('ZER1_AA', 10000, 1)
+372@s = 'ZER1_AA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_1756
@@ -431,6 +436,8 @@ goto @ZERO1_3139
 
 :ZERO1_3165
 Text.PrintNow('ZER1_BD', 10000, 1)
+372@s = 'ZER1_BD'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_3185
@@ -474,6 +481,8 @@ goto @ZERO1_3319
 
 :ZERO1_3345
 Text.PrintNow('ZER1_AB', 10000, 1)
+372@s = 'ZER1_AB'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_3365
@@ -496,6 +505,8 @@ goto @ZERO1_3411
 
 :ZERO1_3437
 Text.PrintNow('ZER1_AC', 10000, 1)
+372@s = 'ZER1_AC'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_3457
@@ -532,6 +543,8 @@ goto @ZERO1_3625
 
 :ZERO1_3651
 Text.PrintNow('ZER1_BA', 10000, 1)
+372@s = 'ZER1_BA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_3671
@@ -584,6 +597,8 @@ goto @ZERO1_3940
 
 :ZERO1_3966
 Text.PrintNow('ZER1_BB', 10000, 1)
+372@s = 'ZER1_BB'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_3986
@@ -625,6 +640,8 @@ goto @ZERO1_4165
 
 :ZERO1_4191
 Text.PrintNow('ZER1_AD', 10000, 1)
+372@s = 'ZER1_AD'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_4211
@@ -647,6 +664,8 @@ goto @ZERO1_4257
 
 :ZERO1_4283
 Text.PrintNow('ZER1_AE', 10000, 1)
+372@s = 'ZER1_AE'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_4303
@@ -679,6 +698,8 @@ Task.LookAtObject($scplayer, 34@, 3000)
 Camera.SetFixedPosition(-2239.688, 122.1658, 57.6384, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2239.237, 121.2862, 57.7886, SwitchType.JumpCut)
 Text.PrintNow('ZER1_22', 5000, 1)
+372@s = 'ZER1_22'
+gosub @ZERO1_COOP_PRINT
 
 :ZERO1_4515
 if 
@@ -765,6 +786,8 @@ goto @ZERO1_4962
 
 :ZERO1_4988
 Text.PrintNow('ZER1_BE', 10000, 1)
+372@s = 'ZER1_BE'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_5008
@@ -865,6 +888,8 @@ goto_if_false @ZERO1_5477
 150@ = 1
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('ZER1_25', 5000, 1)
+372@s = 'ZER1_25'
+gosub @ZERO1_COOP_PRINT
 return 
 
 :ZERO1_5477
@@ -927,6 +952,8 @@ goto @ZERO1_5829
 
 :ZERO1_5855
 Text.PrintNow('ZER1_DB', 5000, 1)
+372@s = 'ZER1_DB'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 364@ = 0
 
@@ -953,6 +980,8 @@ goto_if_false @ZERO1_6007
 150@ = 1
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('ZER1_25', 5000, 1)
+372@s = 'ZER1_25'
+gosub @ZERO1_COOP_PRINT
 return 
 
 :ZERO1_6007
@@ -960,6 +989,8 @@ goto @ZERO1_5936
 
 :ZERO1_6014
 Text.PrintNow('ZER1_DA', 5000, 1)
+372@s = 'ZER1_DA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 364@ = 1
 
@@ -971,6 +1002,8 @@ goto @ZERO1_6084
 150@ = 1
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('ZER1_25', 5000, 1)
+372@s = 'ZER1_25'
+gosub @ZERO1_COOP_PRINT
 return 
 
 :ZERO1_6084
@@ -1173,6 +1206,8 @@ goto @ZERO1_7490
 
 :ZERO1_7516
 Text.PrintNow('ZER1_BN', 10000, 1)
+372@s = 'ZER1_BN'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_7536
@@ -1223,6 +1258,8 @@ goto @ZERO1_7845
 
 :ZERO1_7871
 Text.PrintNow('ZER1_EA', 10000, 1)
+372@s = 'ZER1_EA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_7891
@@ -1239,6 +1276,8 @@ Text.ClearThisPrint('ZER1_EA')
 Hud.ClearCounter($transmitter_overallhealth)
 Hud.ClearTimer($mission_countdown_zero1)
 Text.PrintNow('ZER1_19', 5000, 1)
+372@s = 'ZER1_19'
+gosub @ZERO1_COOP_PRINT
 return 
 
 :ZERO1_7956
@@ -1281,6 +1320,8 @@ goto @ZERO1_8109
 
 :ZERO1_8135
 Text.PrintNow('ZER1_BK', 10000, 1)
+372@s = 'ZER1_BK'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_8155
@@ -1303,6 +1344,8 @@ goto @ZERO1_8201
 
 :ZERO1_8227
 Text.PrintNow('ZER1_BL', 10000, 1)
+372@s = 'ZER1_BL'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_8247
@@ -1325,6 +1368,8 @@ goto @ZERO1_8293
 
 :ZERO1_8319
 Text.PrintNow('ZER1_BM', 10000, 1)
+372@s = 'ZER1_BM'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_8339
@@ -1374,6 +1419,8 @@ goto @ZERO1_8513
 
 :ZERO1_8539
 Text.PrintNow('ZER1_BJ', 10000, 1)
+372@s = 'ZER1_BJ'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_8559
@@ -1423,6 +1470,8 @@ goto @ZERO1_8733
 
 :ZERO1_8759
 Text.PrintNow('ZER1_BG', 10000, 1)
+372@s = 'ZER1_BG'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_8779
@@ -1673,6 +1722,8 @@ goto @ZERO1_9990
 
 :ZERO1_10016
 Text.PrintNow('ZER1_CA', 10000, 1)
+372@s = 'ZER1_CA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_10036
@@ -2007,6 +2058,8 @@ goto @ZERO1_11991
 
 :ZERO1_12017
 Text.PrintNow('ZER1_BC', 10000, 1)
+372@s = 'ZER1_BC'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_12037
@@ -2083,6 +2136,8 @@ goto @ZERO1_12568
 
 :ZERO1_12594
 Text.PrintNow('ZER1_BG', 10000, 1)
+372@s = 'ZER1_BG'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_12614
@@ -2139,6 +2194,8 @@ goto @ZERO1_12865
 
 :ZERO1_12891
 Text.PrintNow('ZER1_BJ', 10000, 1)
+372@s = 'ZER1_BJ'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_12911
@@ -2195,6 +2252,8 @@ goto @ZERO1_13162
 
 :ZERO1_13188
 Text.PrintNow('ZER1_BK', 10000, 1)
+372@s = 'ZER1_BK'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_13208
@@ -2249,6 +2308,8 @@ goto @ZERO1_13549
 
 :ZERO1_13575
 Text.PrintNow('ZER1_EA', 10000, 1)
+372@s = 'ZER1_EA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_13595
@@ -2265,6 +2326,8 @@ Text.ClearThisPrint('ZER1_EA')
 Hud.ClearCounter($transmitter_overallhealth)
 Hud.ClearTimer($mission_countdown_zero1)
 Text.PrintNow('ZER1_19', 5000, 1)
+372@s = 'ZER1_19'
+gosub @ZERO1_COOP_PRINT
 return 
 
 :ZERO1_13660
@@ -2303,6 +2366,8 @@ goto @ZERO1_13893
 
 :ZERO1_13919
 Text.PrintNow('ZER1_EA', 10000, 1)
+372@s = 'ZER1_EA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_13939
@@ -2319,6 +2384,8 @@ Text.ClearThisPrint('ZER1_EA')
 Hud.ClearCounter($transmitter_overallhealth)
 Hud.ClearTimer($mission_countdown_zero1)
 Text.PrintNow('ZER1_19', 5000, 1)
+372@s = 'ZER1_19'
+gosub @ZERO1_COOP_PRINT
 return 
 goto @ZERO1_14043
 
@@ -2548,6 +2615,8 @@ goto @ZERO1_15707
 
 :ZERO1_15733
 Text.PrintNow('ZER1_FA', 10000, 1)
+372@s = 'ZER1_FA'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_15753
@@ -2570,6 +2639,8 @@ goto @ZERO1_15799
 
 :ZERO1_15825
 Text.PrintNow('ZER1_FB', 10000, 1)
+372@s = 'ZER1_FB'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_15845
@@ -2623,6 +2694,8 @@ Char.StartFacialTalk(55@, 10000)
 
 :ZERO1_16113
 Text.PrintNow('ZER1_FC', 10000, 1)
+372@s = 'ZER1_FC'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_16133
@@ -2657,6 +2730,8 @@ Char.StartFacialTalk(55@, 10000)
 
 :ZERO1_16250
 Text.PrintNow('ZER1_FD', 10000, 1)
+372@s = 'ZER1_FD'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_16270
@@ -2717,6 +2792,8 @@ goto @ZERO1_16553
 
 :ZERO1_16579
 Text.PrintNow('ZER1_FE', 10000, 1)
+372@s = 'ZER1_FE'
+gosub @ZERO1_COOP_PRINT
 if 
   not Char.IsDead(55@)
 goto_if_false @ZERO1_16619
@@ -2751,6 +2828,8 @@ goto @ZERO1_16690
 
 :ZERO1_16716
 Text.PrintNow('ZER1_FG', 10000, 1)
+372@s = 'ZER1_FG'
+gosub @ZERO1_COOP_PRINT
 if 
   not Char.IsDead(55@)
 goto_if_false @ZERO1_16756
@@ -2797,6 +2876,8 @@ Char.StartFacialTalk(55@, 10000)
 
 :ZERO1_16898
 Text.PrintNow('ZER1_FF', 10000, 1)
+372@s = 'ZER1_FF'
+gosub @ZERO1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :ZERO1_16918
@@ -3017,3 +3098,13 @@ return
 //-------------Mission 73---------------
 // Originally: Supply Lines...
 
+:ZERO1_COOP_PRINT
+// the network players see the same text as the host (key in 372@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(372@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :CASINO1
 script_name 'CASINO1'
+Coop.EnableSyncingThisScript()
 gosub @CASINO1_484
 if 
   has_deatharrest_been_executed 
@@ -84,6 +85,7 @@ return
 
 :CASINO1_484
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 34@ = -1
@@ -319,6 +321,7 @@ gosub @CASINO1_125
 Streaming.LoadSceneInDirection(1908.156, 977.3071, 10.2294, 136.9741)
 Hud.SwitchWidescreen(True)
 wait 150
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1500)
 
 :CASINO1_2548
@@ -733,6 +736,8 @@ if and
   38@ == 0
 goto_if_false @CASINO1_4924
 Text.Print('CAS1_10', 5000, 1)
+342@s = 'CAS1_10'
+gosub @CASINO1_COOP_PRINT
 Player.AlterWantedLevelNoDrop($player1, 3)
 38@ = 1
 
@@ -826,7 +831,11 @@ if and
 goto_if_false @CASINO1_5473
 Text.ClearPrints
 Text.Print('CAS1_11', 5000, 1)
+342@s = 'CAS1_11'
+gosub @CASINO1_COOP_PRINT
 Text.Print('CAS1_12', 5000, 1)
+342@s = 'CAS1_12'
+gosub @CASINO1_COOP_PRINT
 98@ = 2
 34@ = 2
 36@ = 1
@@ -892,6 +901,8 @@ Blip.Remove(50@)
 
 :CASINO1_5771
 Text.PrintNow('CAS1_01', 7500, 2)
+342@s = 'CAS1_01'
+gosub @CASINO1_COOP_PRINT
 36@ = 0
 
 :CASINO1_5794
@@ -965,6 +976,8 @@ goto_if_false @CASINO1_6214
 Task.Die(324@)
 Char.DetachFromCar(324@)
 Text.PrintNow('CAS1_04', 5000, 1)
+342@s = 'CAS1_04'
+gosub @CASINO1_COOP_PRINT
 goto @CASINO1_19524
 
 :CASINO1_6214
@@ -2953,6 +2966,8 @@ if and
   305@ == 0
 goto_if_false @CASINO1_18229
 Text.Print('CAS1_03', 7000, 1)
+342@s = 'CAS1_03'
+gosub @CASINO1_COOP_PRINT
 $ca1_random_dialogue += 1
 
 :CASINO1_18229
@@ -3147,6 +3162,8 @@ goto_if_false @CASINO1_19460
 Task.Die(324@)
 Char.DetachFromCar(324@)
 Text.PrintNow('CAS1_04', 5000, 1)
+342@s = 'CAS1_04'
+gosub @CASINO1_COOP_PRINT
 goto @CASINO1_19524
 
 :CASINO1_19460
@@ -3157,6 +3174,8 @@ $ca1_test = 999
 Task.Die(324@)
 Char.DetachFromCar(324@)
 Text.PrintNow('CAS1_04', 5000, 1)
+342@s = 'CAS1_04'
+gosub @CASINO1_COOP_PRINT
 goto @CASINO1_19524
 
 :CASINO1_19517
@@ -3214,3 +3233,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:CASINO1_COOP_PRINT
+// the network players see the same text as the host (key in 342@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(342@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :STEAL4
 script_name 'STEAL4'
+Coop.EnableSyncingThisScript()
 gosub @STEAL4_47
 if 
   has_deatharrest_been_executed 
@@ -348,6 +349,7 @@ Char.SetCoordinates($scplayer, -2035.53, 180.7482, 27.8359)
 Char.SetHeading($scplayer, 209.6339)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Game.SwitchRandomTrains(False)
 Player.SetGroupRecruitment($player1, False)
@@ -399,6 +401,8 @@ if
   35@ == 1
 goto_if_false @STEAL4_2501
 Text.PrintNow('ST4_05', 5000, 1)
+196@s = 'ST4_05'
+gosub @STEAL4_COOP_PRINT
 TIMERA = 0
 34@ += 1
 35@ = 0
@@ -491,6 +495,8 @@ goto_if_false @STEAL4_3072
 Blip.Remove(108@)
 108@ = Blip.AddForCoord(-1585.63, 90.3697, 2.7752)
 Text.PrintNow('ST4_43', 7000, 1)
+196@s = 'ST4_43'
+gosub @STEAL4_COOP_PRINT
 56@ = 0
 TIMERA = 0
 
@@ -629,6 +635,8 @@ if
 goto_if_false @STEAL4_3834
 108@ = Blip.AddForCoord(-1585.63, 90.3697, 2.7752)
 Text.PrintNow('ST4_43', 7000, 1)
+196@s = 'ST4_43'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_3834
 return 
@@ -639,6 +647,8 @@ if
 goto_if_false @STEAL4_3900
 Text.ClearPrints
 Text.PrintNow('ST4_13', 5000, 1)
+196@s = 'ST4_13'
+gosub @STEAL4_COOP_PRINT
 $disable_crane = 0
 56@ = 0
 TIMERA = 0
@@ -677,6 +687,8 @@ if
 goto_if_false @STEAL4_4088
 108@ = Blip.AddForCoord(-1585.63, 90.3697, 2.7752)
 Text.PrintNow('ST4_13', 7000, 1)
+196@s = 'ST4_13'
+gosub @STEAL4_COOP_PRINT
 $disable_crane = 0
 
 :STEAL4_4088
@@ -961,6 +973,8 @@ $disable_manual_control = 0
 $disable_crane_slide = 0
 128@ = 0
 Text.PrintNow('ST4_T01', 5000, 1)
+196@s = 'ST4_T01'
+gosub @STEAL4_COOP_PRINT
 109@ = Blip.AddForObject(92@)
 110@ = Blip.AddForObject(93@)
 111@ = Blip.AddForObject(94@)
@@ -1004,6 +1018,8 @@ $disable_crane_rotate = 0
 $disable_manual_control = 0
 Text.ClearHelp
 Text.PrintNow('ST4_T02', 5000, 1)
+196@s = 'ST4_T02'
+gosub @STEAL4_COOP_PRINT
 132@ = 0
 61@ = 500
 TIMERA = 20000
@@ -1228,6 +1244,8 @@ goto @STEAL4_7225
 :STEAL4_7251
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('STL4_FA', 5000, 1)
+196@s = 'STL4_FA'
+gosub @STEAL4_COOP_PRINT
 TIMERA = 0
 35@ += 1
 
@@ -1283,6 +1301,8 @@ Sequence.Clear(49@)
 :STEAL4_7516
 Text.ClearPrints
 Text.Print('ST4_T04', 7000, 1)
+196@s = 'ST4_T04'
+gosub @STEAL4_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 132@ = 0
@@ -1384,6 +1404,8 @@ $disable_manual_control = 0
 128@ = 1
 Text.ClearPrints
 Text.PrintNow('ST4_T06', 7000, 1)
+196@s = 'ST4_T06'
+gosub @STEAL4_COOP_PRINT
 if 
   Blip.DoesExist(109@)
 goto_if_false @STEAL4_8053
@@ -1424,6 +1446,8 @@ goto_if_false @STEAL4_8233
 TIMERA = 20000
 35@ += 1
 Text.PrintNow('ST4_T06', 7000, 1)
+196@s = 'ST4_T06'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_8233
 goto @STEAL4_8292
@@ -1436,6 +1460,8 @@ goto_if_false @STEAL4_8292
 TIMERA = 20000
 35@ += 1
 Text.PrintNow('ST4_T06', 7000, 1)
+196@s = 'ST4_T06'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_8292
 if 
@@ -1686,6 +1712,8 @@ goto @STEAL4_9603
 :STEAL4_9629
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('STL4_FB', 5000, 1)
+196@s = 'STL4_FB'
+gosub @STEAL4_COOP_PRINT
 if 
   not Car.IsDead(85@)
 goto_if_false @STEAL4_9839
@@ -1881,6 +1909,8 @@ Sequence.Clear(49@)
 :STEAL4_10790
 Text.ClearPrints
 Text.Print('ST4_T04', 7000, 1)
+196@s = 'ST4_T04'
+gosub @STEAL4_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 132@ = 0
@@ -1933,6 +1963,8 @@ $disable_manual_control = 0
 128@ = 1
 Text.ClearPrints
 Text.PrintNow('ST4_T06', 7000, 1)
+196@s = 'ST4_T06'
+gosub @STEAL4_COOP_PRINT
 if 
   Blip.DoesExist(109@)
 goto_if_false @STEAL4_11127
@@ -1970,6 +2002,8 @@ goto_if_false @STEAL4_11289
 TIMERA = 20000
 35@ += 1
 Text.PrintNow('ST4_T06', 7000, 1)
+196@s = 'ST4_T06'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_11289
 if 
@@ -2569,6 +2603,8 @@ goto @STEAL4_14585
 :STEAL4_14611
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('STL4_EA', 5000, 1)
+196@s = 'STL4_EA'
+gosub @STEAL4_COOP_PRINT
 if 
   not Car.IsDead(86@)
 goto_if_false @STEAL4_14730
@@ -3645,6 +3681,8 @@ goto @STEAL4_20284
 :STEAL4_20310
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('STL4_GC', 5000, 1)
+196@s = 'STL4_GC'
+gosub @STEAL4_COOP_PRINT
 35@ += 1
 
 :STEAL4_20337
@@ -3855,6 +3893,8 @@ if
   TIMERA > 35000
 goto_if_false @STEAL4_21546
 Text.PrintNow('ST4_29', 5000, 1)
+196@s = 'ST4_29'
+gosub @STEAL4_COOP_PRINT
 TIMERA = 0
 
 :STEAL4_21546
@@ -3889,6 +3929,8 @@ if
   TIMERA > 30000
 goto_if_false @STEAL4_21759
 Text.PrintNow('ST4_28', 5000, 1)
+196@s = 'ST4_28'
+gosub @STEAL4_COOP_PRINT
 TIMERA = 0
 
 :STEAL4_21759
@@ -3996,6 +4038,8 @@ if
   35@ == 0
 goto_if_false @STEAL4_22362
 Text.PrintNow('ST4_26', 5000, 1)
+196@s = 'ST4_26'
+gosub @STEAL4_COOP_PRINT
 Blip.Remove(108@)
 108@ = Blip.AddForCoord(-2024.7, 179.4, 27.4)
 if 
@@ -4114,6 +4158,8 @@ goto @STEAL4_22859
 
 :STEAL4_22843
 Text.PrintNow('ST4_27', 6000, 1)
+196@s = 'ST4_27'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_22859
 if 
@@ -4149,6 +4195,8 @@ goto_if_false @STEAL4_23055
 119@ = Blip.AddForCar(86@)
 Blip.SetAsFriendly(119@, True)
 Text.PrintNow('ST4_05', 5000, 1)
+196@s = 'ST4_05'
+gosub @STEAL4_COOP_PRINT
 goto @STEAL4_23055
 
 :STEAL4_23055
@@ -4230,6 +4278,8 @@ if
 goto_if_false @STEAL4_23612
 108@ = Blip.AddForCoord(-2024.7, 179.4, 27.4)
 Text.PrintNow('ST4_26', 7000, 1)
+196@s = 'ST4_26'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_23612
 if 
@@ -4270,6 +4320,8 @@ if
   TIMERB > 20000
 goto_if_false @STEAL4_23818
 Text.PrintNow('ST4_27', 7000, 1)
+196@s = 'ST4_27'
+gosub @STEAL4_COOP_PRINT
 TIMERB = 0
 
 :STEAL4_23818
@@ -4287,6 +4339,8 @@ if
 goto_if_false @STEAL4_23898
 108@ = Blip.AddForCoord(-2024.7, 179.4, 27.4)
 Text.PrintNow('ST4_26', 7000, 1)
+196@s = 'ST4_26'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_23898
 if 
@@ -4406,6 +4460,8 @@ goto @STEAL4_24579
 :STEAL4_24605
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('STL4_NA', 5000, 1)
+196@s = 'STL4_NA'
+gosub @STEAL4_COOP_PRINT
 goto @STEAL4_24691
 
 :STEAL4_24632
@@ -4422,6 +4478,8 @@ goto @STEAL4_24645
 :STEAL4_24671
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('STL4_NB', 5000, 1)
+196@s = 'STL4_NB'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_24691
 TIMERA = 0
@@ -4543,8 +4601,12 @@ goto @STEAL4_25288
 :STEAL4_25312
 Text.ClearHelp
 Text.PrintNow('ST4_45', 5000, 1)
+196@s = 'ST4_45'
+gosub @STEAL4_COOP_PRINT
 wait 5000
 Text.PrintNow('ST4_46', 5000, 1)
+196@s = 'ST4_46'
+gosub @STEAL4_COOP_PRINT
 wait 5000
 Camera.DoFade(0, 500)
 
@@ -4570,8 +4632,12 @@ goto @STEAL4_25467
 
 :STEAL4_25491
 Text.PrintNow('ST4_47', 5000, 1)
+196@s = 'ST4_47'
+gosub @STEAL4_COOP_PRINT
 wait 5000
 Text.PrintNow('ST4_48', 5000, 1)
+196@s = 'ST4_48'
+gosub @STEAL4_COOP_PRINT
 wait 5000
 Camera.DoFade(0, 500)
 
@@ -5023,6 +5089,8 @@ if
   $player_is_in_crane <> 2
 goto_if_false @STEAL4_28134
 Text.PrintNow('ST4_42', 5000, 1)
+196@s = 'ST4_42'
+gosub @STEAL4_COOP_PRINT
 
 :STEAL4_28134
 126@ += 1
@@ -5269,11 +5337,15 @@ switch_start 131@ total_jumps 2 default_jump 1 @STEAL4_29767 jumps 0 @STEAL4_297
 
 :STEAL4_29707
 Text.PrintNow('ST4_11', 6000, 1)
+196@s = 'ST4_11'
+gosub @STEAL4_COOP_PRINT
 131@ += 1
 goto @STEAL4_29767
 
 :STEAL4_29737
 Text.PrintNow('ST4_12', 6000, 1)
+196@s = 'ST4_12'
+gosub @STEAL4_COOP_PRINT
 131@ += 1
 goto @STEAL4_29767
 
@@ -5447,14 +5519,20 @@ switch_start 140@ total_jumps 3 default_jump 0 @STEAL4_30707 jumps 1 @STEAL4_306
 
 :STEAL4_30638
 Text.PrintNow('ST4_44', 5000, 1)
+196@s = 'ST4_44'
+gosub @STEAL4_COOP_PRINT
 goto @STEAL4_30707
 
 :STEAL4_30661
 Text.PrintNow('ST4_03', 5000, 1)
+196@s = 'ST4_03'
+gosub @STEAL4_COOP_PRINT
 goto @STEAL4_30707
 
 :STEAL4_30684
 Text.PrintNow('ST4_02', 5000, 1)
+196@s = 'ST4_02'
+gosub @STEAL4_COOP_PRINT
 goto @STEAL4_30707
 
 :STEAL4_30707
@@ -6432,3 +6510,13 @@ goto @STEAL4_35969
 :STEAL4_35969
 return 
 
+:STEAL4_COOP_PRINT
+// the network players see the same text as the host (key in 196@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(196@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

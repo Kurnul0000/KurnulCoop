@@ -3,6 +3,7 @@
 
 :STEAL1
 script_name 'STEAL1'
+Coop.EnableSyncingThisScript()
 gosub @STEAL1_581
 if 
   has_deatharrest_been_executed 
@@ -97,6 +98,7 @@ return
 
 :STEAL1_581
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 34@ = 0
@@ -372,6 +374,7 @@ gosub @STEAL1_439
 gosub @STEAL1_47
 gosub @STEAL1_7974
 Streaming.LoadSceneInDirection(-2029.904, 179.7978, 29.0075, 130.0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :STEAL1_2489
@@ -619,6 +622,8 @@ if
 goto_if_false @STEAL1_4090
 Player.SetControl($player1, True)
 Text.Print('STL1_03', 7000, 1)
+464@s = 'STL1_03'
+gosub @STEAL1_COOP_PRINT
 StuckCarCheck.AddWithWarp(435@, 1.0, 2000, True, True, True, 2)
 Task.CarDriveToCoord(443@, 435@, 126@, 186@, 246@, 35.0, DriveMode.Normal, 0, DrivingMode.AvoidCars)
 34@ = 2
@@ -629,6 +634,8 @@ if
 goto_if_false @STEAL1_4131
 Text.ClearPrints
 Text.PrintNow('STL1_07', 5000, 1)
+464@s = 'STL1_07'
+gosub @STEAL1_COOP_PRINT
 goto @STEAL1_7641
 
 :STEAL1_4131
@@ -702,6 +709,8 @@ if
   87@ > 200.0
 goto_if_false @STEAL1_4667
 Text.PrintNow('STL1_09', 5000, 1)
+464@s = 'STL1_09'
+gosub @STEAL1_COOP_PRINT
 goto @STEAL1_7641
 
 :STEAL1_4667
@@ -772,6 +781,8 @@ Text.ClearPrints
 Char.ClearTasks(443@)
 Car.SetCruiseSpeed(435@, 0.0)
 Text.PrintNow('STL1_05', 5000, 1)
+464@s = 'STL1_05'
+gosub @STEAL1_COOP_PRINT
 StuckCarCheck.Remove(435@)
 Blip.Remove(436@)
 436@ = Blip.AddForCar(435@)
@@ -820,6 +831,8 @@ if
   52@ == 0
 goto_if_false @STEAL1_5453
 Text.Print('STL1_03', 8000, 1)
+464@s = 'STL1_03'
+gosub @STEAL1_COOP_PRINT
 52@ = 1
 
 :STEAL1_5453
@@ -858,6 +871,8 @@ if
   51@ == 1
 goto_if_false @STEAL1_5703
 Text.PrintNow('STL1_02', 12000, 1)
+464@s = 'STL1_02'
+gosub @STEAL1_COOP_PRINT
 51@ = 2
 
 :STEAL1_5703
@@ -865,12 +880,16 @@ if
   128 > 65@
 goto_if_false @STEAL1_5737
 Text.PrintNow('STL1_10', 100, 1)
+464@s = 'STL1_10'
+gosub @STEAL1_COOP_PRINT
 
 :STEAL1_5737
 if 
   is_int_lvar_equal_to_int_lvar 65@ == 69@
 goto_if_false @STEAL1_5779
 Text.PrintNow('STL1_09', 7000, 1)
+464@s = 'STL1_09'
+gosub @STEAL1_COOP_PRINT
 goto @STEAL1_7641
 
 :STEAL1_5779
@@ -933,6 +952,8 @@ if
 goto_if_false @STEAL1_6152
 Blip.Remove(436@)
 Text.PrintNow('STL1_06', 5000, 1)
+464@s = 'STL1_06'
+gosub @STEAL1_COOP_PRINT
 53@ = Blip.AddForCoord(352@, 353@, 354@)
 Garage.ChangeType('HBGDSFS', GarageType.ForScriptToOpenAndClose)
 Streaming.RequestCarRecording(171)
@@ -1078,8 +1099,12 @@ Camera.SetFixedPosition(-2689.916, 206.5855, 7.399, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2690.908, 206.6429, 7.2879, SwitchType.JumpCut)
 Camera.DoFade(1, 500)
 Text.PrintNow('JAP_MOD', 6000, 1)
+464@s = 'JAP_MOD'
+gosub @STEAL1_COOP_PRINT
 wait 6000
 Text.PrintNow('WANG_C', 6000, 1)
+464@s = 'WANG_C'
+gosub @STEAL1_COOP_PRINT
 wait 6000
 Camera.DoFade(0, 500)
 
@@ -1153,12 +1178,16 @@ if
   35@ == 0
 goto_if_false @STEAL1_7565
 Text.PrintNow('STL1_11', 100, 1)
+464@s = 'STL1_11'
+gosub @STEAL1_COOP_PRINT
 if 
   Char.IsInCar($scplayer, 435@)
 goto_if_false @STEAL1_7565
 Blip.Remove(436@)
 Blip.Remove(53@)
 Text.PrintNow('STL1_06', 5000, 1)
+464@s = 'STL1_06'
+gosub @STEAL1_COOP_PRINT
 53@ = Blip.AddForCoord(352@, 353@, 354@)
 35@ = 1
 
@@ -1418,3 +1447,13 @@ return
 301@ = 4.5491
 return 
 
+:STEAL1_COOP_PRINT
+// the network players see the same text as the host (key in 464@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(464@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

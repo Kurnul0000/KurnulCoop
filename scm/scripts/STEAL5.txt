@@ -3,6 +3,7 @@
 
 :STEAL5
 script_name 'STEAL5'
+Coop.EnableSyncingThisScript()
 gosub @STEAL5_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :STEAL5_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('STEAL5')
 if 
   $onmission == 0
@@ -139,11 +141,14 @@ Char.SetLoadCollisionFlag(35@, True)
 Char.SetCanBeShotInVehicle(35@, False)
 Hud.DisplayCounterWithString($s5_stingers_left, CounterDisplay.Number, 'STE5_04')
 Text.PrintNow('STE5_12', 7000, 1)
+92@s = 'STE5_12'
+gosub @STEAL5_COOP_PRINT
 World.ClearArea(1, -2028.6, 162.9, 27.8, 1.0)
 Char.SetCoordinates($scplayer, -2028.6, 162.9, 27.8)
 Char.SetHeading($scplayer, 336.6)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Garage.ChangeType('AMUMIS', GarageType.ForScriptToOpenAndClose)
 Camera.DoFade(1, 500)
@@ -189,6 +194,8 @@ if
   TIMERB > 14000
 goto_if_false @STEAL5_1182
 Text.PrintNow('STE5_06', 4000, 1)
+92@s = 'STE5_06'
+gosub @STEAL5_COOP_PRINT
 
 :STEAL5_1182
 Text.ClearHelp
@@ -208,6 +215,8 @@ if
   TIMERB > 14000
 goto_if_false @STEAL5_1283
 Text.PrintNow('STE5_07', 4000, 1)
+92@s = 'STE5_07'
+gosub @STEAL5_COOP_PRINT
 
 :STEAL5_1283
 45@ = 1
@@ -249,6 +258,8 @@ if
 goto_if_false @STEAL5_1457
 Text.ClearPrints
 Text.PrintNow('STE5_05', 4000, 1)
+92@s = 'STE5_05'
+gosub @STEAL5_COOP_PRINT
 goto @STEAL5_5099
 
 :STEAL5_1457
@@ -262,6 +273,8 @@ if
   Char.IsInCar($scplayer, 39@)
 goto_if_false @STEAL5_1563
 Text.PrintNow('STE5_01', 7000, 1)
+92@s = 'STE5_01'
+gosub @STEAL5_COOP_PRINT
 Text.PrintWithNumber('STE5_02', 3, 7000, 1)
 TIMERB = 0
 42@ = 1
@@ -289,6 +302,8 @@ Blip.Remove(40@)
 Blip.SetAsFriendly(40@, True)
 Car.SetWatertight(34@, False)
 Text.PrintNow('STE5_13', 7000, 1)
+92@s = 'STE5_13'
+gosub @STEAL5_COOP_PRINT
 TIMERA = 0
 42@ = 0
 41@ = 1
@@ -499,6 +514,8 @@ Blip.Remove(40@)
 45@ = 1
 Text.ClearPrints
 Text.PrintNow('STE5_11', 7000, 1)
+92@s = 'STE5_11'
+gosub @STEAL5_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :STEAL5_2762
@@ -716,6 +733,8 @@ Blip.Remove(40@)
 Blip.SetAsFriendly(40@, True)
 Text.ClearPrints
 Text.PrintNow('STE5_08', 4000, 1)
+92@s = 'STE5_08'
+gosub @STEAL5_COOP_PRINT
 45@ = 0
 
 :STEAL5_4123
@@ -734,6 +753,8 @@ goto_if_false @STEAL5_4203
 :STEAL5_4203
 Text.ClearPrints
 Text.PrintNow('STE5_11', 7000, 1)
+92@s = 'STE5_11'
+gosub @STEAL5_COOP_PRINT
 45@ = 1
 
 :STEAL5_4228
@@ -792,6 +813,8 @@ Car.SetHeading(34@, 233.8)
 Camera.SetFixedPosition(-2106.0, -2465.7, 30.8, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2112.2, -2461.1, 29.6, SwitchType.JumpCut)
 Text.PrintNow('STE5_14', 5000, 1)
+92@s = 'STE5_14'
+gosub @STEAL5_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :STEAL5_4647
@@ -869,6 +892,8 @@ Player.SetControl($player1, True)
 Text.ClearPrints
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 Text.PrintNow('STE5_14', 5500, 1)
+92@s = 'STE5_14'
+gosub @STEAL5_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :STEAL5_5054
@@ -938,6 +963,8 @@ if
 goto_if_false @STEAL5_5344
 Text.ClearPrints
 Text.PrintNow('STE5_09', 4000, 1)
+92@s = 'STE5_09'
+gosub @STEAL5_COOP_PRINT
 44@ = 1
 
 :STEAL5_5344
@@ -949,6 +976,8 @@ if
 goto_if_false @STEAL5_5403
 Text.ClearPrints
 Text.PrintNow('STE5_10', 7000, 1)
+92@s = 'STE5_10'
+gosub @STEAL5_COOP_PRINT
 44@ = 1
 
 :STEAL5_5403
@@ -1581,3 +1610,13 @@ Text.ClearThisPrint(55@(53@,6s))
 :STEAL5_9260
 return 
 
+:STEAL5_COOP_PRINT
+// the network players see the same text as the host (key in 92@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(92@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -12,6 +12,7 @@ terminate_this_script
 :FINALEC_36
 $onmission = 1
 script_name 'FINALEC'
+Coop.EnableSyncingThisScript()
 wait 0
 Text.LoadMissionText('RIOT4')
 97@ = DecisionMakerChar.Load(DecisionMakerType.Empty)
@@ -365,7 +366,11 @@ Player.SetControl($player1, True)
 151@ = 1
 Text.ClearPrints
 Text.PrintNow('RM4_41', 8000, 1)
+300@s = 'RM4_41'
+gosub @FINALEC_COOP_PRINT
 Text.Print('RM4_42', 5000, 1)
+300@s = 'RM4_42'
+gosub @FINALEC_COOP_PRINT
 World.SetPedDensityMultiplier(0.2)
 Car.MarkAsNoLongerNeeded($sweet_car)
 Streaming.MarkModelAsNoLongerNeeded(492)
@@ -512,6 +517,8 @@ goto_if_false @FINALEC_3973
 202@ = 1
 goto @FINALEC_57329
 Text.PrintNow('RM4_50', 5000, 1)
+300@s = 'RM4_50'
+gosub @FINALEC_COOP_PRINT
 
 :FINALEC_3973
 if 
@@ -524,6 +531,8 @@ Blip.Remove(115@)
 115@ = Blip.AddForCar(153@)
 Blip.SetAsFriendly(115@, True)
 Text.PrintNow('RM4_48', 5000, 1)
+300@s = 'RM4_48'
+gosub @FINALEC_COOP_PRINT
 200@ = 1
 
 :FINALEC_4053
@@ -544,6 +553,8 @@ Blip.ChangeDisplay(115@, BlipDisplay.Both)
 
 :FINALEC_4142
 Text.PrintNow('RM4_49', 5000, 1)
+300@s = 'RM4_49'
+gosub @FINALEC_COOP_PRINT
 200@ = 0
 
 :FINALEC_4165
@@ -653,6 +664,8 @@ goto_if_false @FINALEC_5096
 Task.PlayAnimNonInterruptable(158@, "FIN_COP1_STOMP", "FINALE", 8.0, False, False, False, True, -1)
 TIMERB = 0
 Text.PrintNow('RM4_43', 7000, 1)
+300@s = 'RM4_43'
+gosub @FINALEC_COOP_PRINT
 196@ = 5
 
 :FINALEC_5096
@@ -2127,6 +2140,8 @@ Task.Die($sweet)
 :FINALEC_16590
 Car.Explode(153@)
 Text.PrintNow('RM4_53', 5000, 1)
+300@s = 'RM4_53'
+gosub @FINALEC_COOP_PRINT
 goto @FINALEC_57329
 goto @FINALEC_16632
 
@@ -2138,6 +2153,8 @@ if
   Char.IsDead($sweet)
 goto_if_false @FINALEC_16671
 Text.PrintNow('RM4_53', 5000, 1)
+300@s = 'RM4_53'
+gosub @FINALEC_COOP_PRINT
 goto @FINALEC_57329
 
 :FINALEC_16671
@@ -4196,6 +4213,8 @@ Task.Die($sweet)
 :FINALEC_30798
 Car.Explode(153@)
 Text.PrintNow('RM4_53', 5000, 1)
+300@s = 'RM4_53'
+gosub @FINALEC_COOP_PRINT
 goto @FINALEC_57329
 goto @FINALEC_30840
 
@@ -4207,6 +4226,8 @@ if
   Char.IsDead($sweet)
 goto_if_false @FINALEC_30879
 Text.PrintNow('RM4_53', 5000, 1)
+300@s = 'RM4_53'
+gosub @FINALEC_COOP_PRINT
 goto @FINALEC_57329
 
 :FINALEC_30879
@@ -5829,6 +5850,7 @@ goto @FINALEC_41312
 
 :FINALEC_41336
 Cutscene.Start
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :FINALEC_41345
@@ -7819,18 +7841,24 @@ if
   201@ == 1
 goto_if_false @FINALEC_57381
 Text.PrintNow('RM4_46', 5000, 1)
+300@s = 'RM4_46'
+gosub @FINALEC_COOP_PRINT
 
 :FINALEC_57381
 if 
   198@ == 7
 goto_if_false @FINALEC_57415
 Text.PrintNow('RM4_45', 7000, 1)
+300@s = 'RM4_45'
+gosub @FINALEC_COOP_PRINT
 
 :FINALEC_57415
 if 
   202@ == 1
 goto_if_false @FINALEC_57449
 Text.PrintNow('RM4_50', 5000, 1)
+300@s = 'RM4_50'
+gosub @FINALEC_COOP_PRINT
 
 :FINALEC_57449
 return 
@@ -7931,3 +7959,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:FINALEC_COOP_PRINT
+// the network players see the same text as the host (key in 300@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(300@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

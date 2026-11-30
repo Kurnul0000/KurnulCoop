@@ -3,6 +3,7 @@
 
 :MANSON5
 script_name 'MANSON5'
+Coop.EnableSyncingThisScript()
 gosub @MANSON5_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :MANSON5_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Text.LoadMissionText('MAN_5')
 Player.SetGroupRecruitment($player1, False)
@@ -169,6 +171,7 @@ set_lvar_text_label 214@s = 'MAN5_EB'
 set_lvar_int_to_constant 143@ = 24424
 set_lvar_int_to_var_int 167@ = $scplayer
 Player.SetControl($player1, True)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Hud.SwitchWidescreen(False)
 Camera.DoFade(1, Fade.Out)
 68@ = 0
@@ -177,6 +180,8 @@ Camera.DoFade(1, Fade.Out)
 54@ = 0
 TIMERB = 0
 Text.PrintNow('MAN5_G0', 7500, 1)
+216@s = 'MAN5_G0'
+gosub @MANSON5_COOP_PRINT
 
 :MANSON5_1350
 wait 0
@@ -353,6 +358,8 @@ if
   $distance > 75.0
 goto_if_false @MANSON5_2381
 Text.PrintNow('MAN5_G1', 8000, 1)
+216@s = 'MAN5_G1'
+gosub @MANSON5_COOP_PRINT
 TIMERA = 0
 68@ += 1
 
@@ -370,6 +377,8 @@ goto @MANSON5_2491
 
 :MANSON5_2421
 Text.PrintNow('MAN5_G2', 8000, 1)
+216@s = 'MAN5_G2'
+gosub @MANSON5_COOP_PRINT
 TIMERA = 0
 68@ += 1
 goto @MANSON5_2491
@@ -802,6 +811,8 @@ Camera.DoFade(1, Fade.Out)
 
 :MANSON5_5056
 Text.PrintNow('MAN5_G4', 8000, 1)
+216@s = 'MAN5_G4'
+gosub @MANSON5_COOP_PRINT
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
 Camera.RestoreJumpcut
@@ -1302,6 +1313,8 @@ Hud.SwitchWidescreen(False)
 Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.PrintNow('MAN5_G5', 8000, 1)
+216@s = 'MAN5_G5'
+gosub @MANSON5_COOP_PRINT
 TIMERA = 0
 
 :MANSON5_7989
@@ -2212,3 +2225,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:MANSON5_COOP_PRINT
+// the network players see the same text as the host (key in 216@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(216@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

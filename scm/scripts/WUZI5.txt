@@ -3,6 +3,7 @@
 
 :WUZI5
 script_name 'WUZI5'
+Coop.EnableSyncingThisScript()
 gosub @WUZI5_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :WUZI5_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('WUZI4')
 if 
   $onmission == 0
@@ -171,6 +173,7 @@ Sequence.Close(156@)
 Char.PerformSequence($scplayer, 156@)
 Sequence.Clear(156@)
 Streaming.LoadSceneInDirection(-2168.7, 634.9, 70.3, 248.0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :WUZI5_1234
@@ -688,6 +691,8 @@ if
   113@ == 0
 goto_if_false @WUZI5_4355
 Text.PrintNow('WUZ4_02', 7000, 1)
+162@s = 'WUZ4_02'
+gosub @WUZI5_COOP_PRINT
 114@ = 1
 
 :WUZI5_4355
@@ -994,6 +999,8 @@ Char.SetCoordinates($scplayer, -2323.1, 1531.7, 16.3)
 Char.SetHeading($scplayer, 85.2)
 Text.ClearPrints
 Text.PrintNow('WUZ4_10', 7000, 1)
+162@s = 'WUZ4_10'
+gosub @WUZI5_COOP_PRINT
 Blip.Remove(80@)
 80@ = Blip.AddForCoord(-2437.6, 1541.5, 6.4)
 Car.MarkAsNoLongerNeeded(34@)
@@ -1542,6 +1549,8 @@ Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.ClearPrints
 Text.PrintNow('WUZ4_05', 4000, 1)
+162@s = 'WUZ4_05'
+gosub @WUZI5_COOP_PRINT
 if 
   92@ == 1
 goto_if_false @WUZI5_10867
@@ -1607,6 +1616,8 @@ if
 goto_if_false @WUZI5_11155
 Text.ClearPrints
 Text.PrintNow('WUZ4_03', 4000, 1)
+162@s = 'WUZ4_03'
+gosub @WUZI5_COOP_PRINT
 goto @WUZI5_20666
 
 :WUZI5_11155
@@ -1753,6 +1764,8 @@ if
   999 <= 160@
 goto_if_false @WUZI5_12134
 Text.PrintNow('WUZ4_09', 11000, 1)
+162@s = 'WUZ4_09'
+gosub @WUZI5_COOP_PRINT
 
 :WUZI5_12134
 91@ = 4
@@ -2250,6 +2263,8 @@ Player.MakeGangReappear
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.PrintNow('BRIDGE', 7000, 1)
+162@s = 'BRIDGE'
+gosub @WUZI5_COOP_PRINT
 if 
   92@ == 1
 goto_if_false @WUZI5_16177
@@ -2288,6 +2303,8 @@ if
 goto_if_false @WUZI5_16290
 Text.ClearPrints
 Text.PrintNow('WUZ4_03', 4000, 1)
+162@s = 'WUZ4_03'
+gosub @WUZI5_COOP_PRINT
 goto @WUZI5_20666
 
 :WUZI5_16290
@@ -2665,6 +2682,8 @@ Blip.SetAsFriendly(80@, True)
 
 :WUZI5_18772
 Text.PrintNow('WUZ4_11', 4000, 1)
+162@s = 'WUZ4_11'
+gosub @WUZI5_COOP_PRINT
 91@ = 0
 TIMERA = 0
 90@ = 6
@@ -2684,6 +2703,8 @@ if
 goto_if_false @WUZI5_18908
 Text.ClearPrints
 Text.PrintNow('WUZ4_03', 4000, 1)
+162@s = 'WUZ4_03'
+gosub @WUZI5_COOP_PRINT
 goto @WUZI5_20666
 
 :WUZI5_18908
@@ -2833,6 +2854,8 @@ Blip.Remove(80@)
 80@ = Blip.AddForCoord(-2329.1, 1528.7, 0.0)
 Text.ClearPrints
 Text.PrintNow('WUZ4_02', 7000, 1)
+162@s = 'WUZ4_02'
+gosub @WUZI5_COOP_PRINT
 103@ = 1
 
 :WUZI5_19797
@@ -2910,6 +2933,8 @@ if
 goto_if_false @WUZI5_20363
 80@ = Blip.AddForCoord(-2437.9, 1551.9, 16.3)
 Text.PrintNow('WUZ4_01', 7000, 1)
+162@s = 'WUZ4_01'
+gosub @WUZI5_COOP_PRINT
 
 :WUZI5_20363
 if 
@@ -2923,6 +2948,8 @@ if
 goto_if_false @WUZI5_20439
 80@ = Blip.AddForChar(45@)
 Text.PrintNow('WUZ4_05', 4000, 1)
+162@s = 'WUZ4_05'
+gosub @WUZI5_COOP_PRINT
 
 :WUZI5_20439
 goto @WUZI5_20486
@@ -2933,6 +2960,8 @@ if
 goto_if_false @WUZI5_20486
 80@ = Blip.AddForObject(79@)
 Text.PrintNow('WUZ4_09', 11000, 1)
+162@s = 'WUZ4_09'
+gosub @WUZI5_COOP_PRINT
 
 :WUZI5_20486
 if 
@@ -2946,6 +2975,8 @@ Blip.ChangeScale(80@, 1)
 
 :WUZI5_20535
 Text.PrintNow('BRIDGE', 7000, 1)
+162@s = 'BRIDGE'
+gosub @WUZI5_COOP_PRINT
 
 :WUZI5_20551
 if 
@@ -2959,6 +2990,8 @@ Blip.SetAsFriendly(80@, True)
 
 :WUZI5_20600
 Text.PrintNow('WUZ4_11', 4000, 1)
+162@s = 'WUZ4_11'
+gosub @WUZI5_COOP_PRINT
 
 :WUZI5_20616
 Streaming.MarkModelAsNoLongerNeeded(#KMB_CONTAINER_RED)
@@ -3062,6 +3095,8 @@ if
 goto_if_false @WUZI5_21104
 Text.ClearPrints
 Text.PrintNow('WUZ4_07', 7000, 1)
+162@s = 'WUZ4_07'
+gosub @WUZI5_COOP_PRINT
 93@ = 1
 
 :WUZI5_21104
@@ -3070,6 +3105,8 @@ if
 goto_if_false @WUZI5_21145
 Text.ClearPrints
 Text.PrintNow('WUZ4_08', 7000, 1)
+162@s = 'WUZ4_08'
+gosub @WUZI5_COOP_PRINT
 93@ = 1
 
 :WUZI5_21145
@@ -4169,3 +4206,13 @@ Text.ClearThisPrint(117@(115@,6s))
 :WUZI5_28703
 return 
 
+:WUZI5_COOP_PRINT
+// the network players see the same text as the host (key in 162@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(162@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :HEIST3
 script_name 'HEIST3'
+Coop.EnableSyncingThisScript()
 gosub @HEIST3_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :HEIST3_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Camera.SetFadingColor(0, 0, 0)
 $onmission = 1
 Camera.DoFade(0, 2000)
@@ -222,6 +224,7 @@ set_lvar_int_to_constant 147@ = 20804
 Camera.SetBehindPlayer
 Hud.SwitchWidescreen(True)
 Streaming.LoadScene(2030.103, 1020.79, 9.8203)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :HEIST3_1734
@@ -355,6 +358,8 @@ Text.ClearPrints
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 Text.Print('HEI3_33', 5000, 1)
+152@s = 'HEI3_33'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_2380
 wait 0
@@ -539,6 +544,8 @@ goto @HEIST3_3814
 :HEIST3_3838
 Text.ClearPrints
 Text.Print('HEI3_01', 7000, 1)
+152@s = 'HEI3_01'
+gosub @HEIST3_COOP_PRINT
 133@ = 0
 134@ = 1
 135@ = 2
@@ -688,6 +695,8 @@ if
   35@ == 0
 goto_if_false @HEIST3_4933
 Text.Print('HEI3_02', 5000, 1)
+152@s = 'HEI3_02'
+gosub @HEIST3_COOP_PRINT
 Camera.SetFixedPosition(2182.17, 1694.54, 11.72, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2108.69, 1674.08, -4.6, SwitchType.JumpCut)
 if 
@@ -832,6 +841,8 @@ Char.MarkAsNoLongerNeeded(56@)
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 Text.Print('HEI3_03', 5000, 1)
+152@s = 'HEI3_03'
+gosub @HEIST3_COOP_PRINT
 35@ = 0
 47@ = 3
 goto @HEIST3_6703
@@ -887,17 +898,23 @@ goto @HEIST3_5997
 
 :HEIST3_6021
 Text.Print('HEI3_16', 5000, 1)
+152@s = 'HEI3_16'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 goto @HEIST3_6067
 
 :HEIST3_6051
 Text.Print('HEI3_10', 1000, 1)
+152@s = 'HEI3_10'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_6067
 goto @HEIST3_6090
 
 :HEIST3_6074
 Text.Print('HEI3_10', 1000, 1)
+152@s = 'HEI3_10'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_6090
 if 
@@ -957,6 +974,8 @@ if
   52@ == 0
 goto_if_false @HEIST3_6383
 Text.PrintNow('HEI3_11', 5000, 1)
+152@s = 'HEI3_11'
+gosub @HEIST3_COOP_PRINT
 52@ = 1
 
 :HEIST3_6383
@@ -990,6 +1009,8 @@ goto @HEIST3_6484
 
 :HEIST3_6508
 Text.PrintNow('HEI3_17', 5000, 1)
+152@s = 'HEI3_17'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_6531
@@ -1026,6 +1047,8 @@ goto @HEIST3_6656
 
 :HEIST3_6680
 Text.PrintNow('HEI3_31', 5000, 1)
+152@s = 'HEI3_31'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_6703
@@ -1059,6 +1082,8 @@ goto @HEIST3_6793
 
 :HEIST3_6817
 Text.Print('HEI3_18', 5000, 1)
+152@s = 'HEI3_18'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_6840
@@ -1092,6 +1117,8 @@ goto @HEIST3_6930
 
 :HEIST3_6954
 Text.Print('HEI3_14', 5000, 1)
+152@s = 'HEI3_14'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_6977
@@ -1128,6 +1155,8 @@ goto @HEIST3_7094
 
 :HEIST3_7118
 Text.Print('HEI3_18', 5000, 1)
+152@s = 'HEI3_18'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_7141
@@ -1226,6 +1255,8 @@ goto @HEIST3_7879
 :HEIST3_7903
 Player.SetControl($player1, True)
 Text.Print('HEI3_29', 5000, 1)
+152@s = 'HEI3_29'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_7926
 if 
@@ -1297,16 +1328,22 @@ if
   35@ > 0
 goto_if_false @HEIST3_8364
 Text.Print('HEI3_31', 5000, 1)
+152@s = 'HEI3_31'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_8380
 
 :HEIST3_8364
 Text.Print('HEI3_14', 5000, 1)
+152@s = 'HEI3_14'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_8380
 goto @HEIST3_8403
 
 :HEIST3_8387
 Text.Print('HEI3_14', 5000, 1)
+152@s = 'HEI3_14'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_8403
 goto @HEIST3_22985
@@ -2176,6 +2213,8 @@ Player.SetControl($player1, True)
 73@ = Blip.AddForPickup(64@)
 Blip.SetEntryExit(73@, 2090.0, 2074.0, 10.0)
 Text.Print('HEI3_04', 5000, 1)
+152@s = 'HEI3_04'
+gosub @HEIST3_COOP_PRINT
 Char.MarkAsNoLongerNeeded(56@)
 Char.MarkAsNoLongerNeeded(58@)
 Streaming.MarkModelAsNoLongerNeeded(330)
@@ -2217,6 +2256,8 @@ goto @HEIST3_13092
 
 :HEIST3_13116
 Text.Print('HEI3_31', 5000, 1)
+152@s = 'HEI3_31'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_13139
@@ -2250,6 +2291,8 @@ goto @HEIST3_13229
 
 :HEIST3_13253
 Text.Print('HEI3_14', 5000, 1)
+152@s = 'HEI3_14'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_13276
@@ -2283,6 +2326,8 @@ goto @HEIST3_13366
 
 :HEIST3_13390
 Text.Print('HEI3_16', 5000, 1)
+152@s = 'HEI3_16'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_13413
@@ -2449,6 +2494,8 @@ Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 Text.Print('HEI3_30', 5000, 1)
+152@s = 'HEI3_30'
+gosub @HEIST3_COOP_PRINT
 Blip.Remove(70@)
 70@ = Blip.AddForCoord(77@, 78@, 79@)
 50@ = 1
@@ -2557,6 +2604,8 @@ Sequence.Clear(75@)
 :HEIST3_15115
 Text.ClearPrints
 Text.Print('HEI3_09', 5000, 1)
+152@s = 'HEI3_09'
+gosub @HEIST3_COOP_PRINT
 Camera.SetFixedPosition(2098.5, 2076.12, 11.8, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2075.2, 2067.39, 7.26, SwitchType.JumpCut)
 Hud.SwitchWidescreen(True)
@@ -2741,6 +2790,8 @@ Blip.Remove(68@)
 68@ = Blip.AddForCoord(2038.836, 2749.803, 9.8203)
 Text.ClearPrints
 Text.Print('HEI3_96', 5000, 1)
+152@s = 'HEI3_96'
+gosub @HEIST3_COOP_PRINT
 55@ = 1
 goto @HEIST3_17222
 
@@ -2785,17 +2836,23 @@ goto @HEIST3_16498
 
 :HEIST3_16522
 Text.Print('HEI3_16', 5000, 1)
+152@s = 'HEI3_16'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 goto @HEIST3_16568
 
 :HEIST3_16552
 Text.Print('HEI3_10', 1000, 1)
+152@s = 'HEI3_10'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_16568
 goto @HEIST3_16591
 
 :HEIST3_16575
 Text.Print('HEI3_10', 1000, 1)
+152@s = 'HEI3_10'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_16591
 if 
@@ -2858,6 +2915,8 @@ if
   52@ == 0
 goto_if_false @HEIST3_16902
 Text.PrintNow('HEI3_11', 5000, 1)
+152@s = 'HEI3_11'
+gosub @HEIST3_COOP_PRINT
 52@ = 1
 
 :HEIST3_16902
@@ -2891,6 +2950,8 @@ goto @HEIST3_17003
 
 :HEIST3_17027
 Text.PrintNow('HEI3_17', 5000, 1)
+152@s = 'HEI3_17'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_17050
@@ -2927,6 +2988,8 @@ goto @HEIST3_17175
 
 :HEIST3_17199
 Text.PrintNow('HEI3_31', 5000, 1)
+152@s = 'HEI3_31'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_17222
@@ -3013,6 +3076,8 @@ Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 Text.ClearPrints
 Text.Print('HEI3_08', 8000, 1)
+152@s = 'HEI3_08'
+gosub @HEIST3_COOP_PRINT
 37@ = Clock.GetGameTimer()
 47@ = 8
 
@@ -3047,6 +3112,8 @@ goto @HEIST3_17966
 
 :HEIST3_17990
 Text.Print('HEI3_18', 5000, 1)
+152@s = 'HEI3_18'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_18013
@@ -3080,6 +3147,8 @@ goto @HEIST3_18103
 
 :HEIST3_18127
 Text.Print('HEI3_14', 5000, 1)
+152@s = 'HEI3_14'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_18150
@@ -3120,6 +3189,8 @@ goto @HEIST3_18320
 
 :HEIST3_18344
 Text.Print('HEI3_92', 5000, 1)
+152@s = 'HEI3_92'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_18367
@@ -3133,6 +3204,8 @@ if
 goto_if_false @HEIST3_18440
 Text.ClearPrints
 Text.Print('HEI3_93', 5000, 1)
+152@s = 'HEI3_93'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_18440
 goto @HEIST3_18624
@@ -3171,6 +3244,8 @@ goto @HEIST3_18582
 :HEIST3_18606
 Text.ClearPrints
 Text.Print('HEI3_15', 5000, 1)
+152@s = 'HEI3_15'
+gosub @HEIST3_COOP_PRINT
 
 :HEIST3_18624
 goto @HEIST3_18675
@@ -3179,6 +3254,8 @@ goto @HEIST3_18675
 Blip.Remove(69@)
 Text.ClearPrints
 Text.Print('HEI3_22', 5000, 1)
+152@s = 'HEI3_22'
+gosub @HEIST3_COOP_PRINT
 71@ = Blip.AddForCoord(86@, 87@, 88@)
 47@ = 9
 
@@ -3422,6 +3499,8 @@ if
   not Player.IsWearing($player1, "GIMPLEG", BodyPart.SpecialCostume)
 goto_if_false @HEIST3_20065
 Text.Print('HEI3_34', 5000, 1)
+152@s = 'HEI3_34'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_20065
@@ -3976,6 +4055,8 @@ goto @HEIST3_22931
 
 :HEIST3_22955
 Text.Print('HEI3_24', 5000, 1)
+152@s = 'HEI3_24'
+gosub @HEIST3_COOP_PRINT
 goto @HEIST3_22985
 
 :HEIST3_22978
@@ -4043,3 +4124,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:HEIST3_COOP_PRINT
+// the network players see the same text as the host (key in 152@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(152@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

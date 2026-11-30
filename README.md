@@ -146,7 +146,7 @@ pick one.
 - [ ] Radar blip sizes
 - [ ] Gamepad support for the chat
 
-### Missions (27 of 93)
+### Missions (93 of 93)
 
 The story missions in order. A mission that isn't ticked still plays, but only the host gets
 the objectives, and the others mostly tag along.
@@ -154,6 +154,9 @@ the objectives, and the others mostly tag along.
 "(basic)" means the mission is synced for everyone, the others are brought to the host when the
 opening cutscene ends and they see the host's objective texts, but they don't get their own
 checkpoints and blips yet. `tools/coopify.py` does that part for a mission script.
+Of the basic ones, Just Business, Home Invasion, Are You Going To San Fierro? and Fender Ketchup
+have been started with two players so far. The rest build fine but nobody has played them in co-op
+yet, so tell us when one breaks.
 
 - [x] Big Smoke
 - [x] Ryder
@@ -182,72 +185,72 @@ checkpoints and blips yet. `tools/coopify.py` does that part for a mission scrip
 - [x] Los Sepulcros (basic)
 - [x] Reuniting The Families (basic)
 - [x] The Green Sabre (basic)
-- [ ] Badlands
-- [ ] Tanker Commander
-- [ ] Body Harvest
-- [ ] Local Liquor Store
-- [ ] Against All Odds
-- [ ] Small Town Bank
-- [ ] Wu Zi Mu
-- [ ] Farewell, My Love...
-- [ ] Are You Going To San Fierro?
-- [ ] Wear Flowers In Your Hair
-- [ ] 555 WE TIP
-- [ ] Deconstruction
-- [ ] Air Raid
-- [ ] Supply Lines...
-- [ ] New Model Army
-- [ ] Photo Opportunity
-- [ ] Jizzy
-- [ ] T-Bone Mendez
-- [ ] Mike Toreno
-- [ ] Outrider
-- [ ] Snail Trail
-- [ ] Ice Cold Killa
-- [ ] Pier 69
-- [ ] Toreno's Last Flight
-- [ ] Mountain Cloud Boys
-- [ ] Ran Fa Li
-- [ ] Lure
-- [ ] Amphibious Assault
-- [ ] The Da Nang Thang
-- [ ] Yay Ka-Boom-Boom
-- [ ] Zeroing In
-- [ ] Test Drive
-- [ ] Customs Fast Track
-- [ ] Puncture Wounds
-- [ ] Monster
-- [ ] Highjack
-- [ ] Interdiction
-- [ ] Verdant Meadows
-- [ ] N.O.E.
-- [ ] Stowaway
-- [ ] Black Project
-- [ ] Green Goo
-- [ ] Fender Ketchup
-- [ ] Explosive Situation
-- [ ] You've Had Your Chips
-- [ ] Don Peyote
-- [ ] Architectural Espionage
-- [ ] Key To Her Heart
-- [ ] Dam And Blast
-- [ ] Cop Wheels
-- [ ] Up, Up And Away!
-- [ ] Intensive Care
-- [ ] The Meat Business
-- [ ] Fish In A Barrel
-- [ ] Misappropriation
-- [ ] Madd Dogg
-- [ ] Freefall
-- [ ] High Noon
-- [ ] Saint Mark's Bistro
-- [ ] A Home In The Hills
-- [ ] Vertical Bird
-- [ ] Home Coming
-- [ ] Beat Down On B Dup
-- [ ] Grove 4 Life
-- [ ] Cut Throat Business
-- [ ] Riot
+- [x] Badlands (basic)
+- [x] Tanker Commander (basic)
+- [x] Body Harvest (basic)
+- [x] Local Liquor Store (basic)
+- [x] Against All Odds (basic)
+- [x] Small Town Bank (basic)
+- [x] Wu Zi Mu (basic)
+- [x] Farewell, My Love... (basic)
+- [x] Are You Going To San Fierro? (basic)
+- [x] Wear Flowers In Your Hair (basic)
+- [x] 555 WE TIP (basic)
+- [x] Deconstruction (basic)
+- [x] Air Raid (basic)
+- [x] Supply Lines... (basic)
+- [x] New Model Army (basic)
+- [x] Photo Opportunity (basic)
+- [x] Jizzy (basic)
+- [x] T-Bone Mendez (basic)
+- [x] Mike Toreno (basic)
+- [x] Outrider (basic)
+- [x] Snail Trail (basic)
+- [x] Ice Cold Killa (basic)
+- [x] Pier 69 (basic)
+- [x] Toreno's Last Flight (basic)
+- [x] Mountain Cloud Boys (basic)
+- [x] Ran Fa Li (basic)
+- [x] Lure (basic)
+- [x] Amphibious Assault (basic)
+- [x] The Da Nang Thang (basic)
+- [x] Yay Ka-Boom-Boom (basic)
+- [x] Zeroing In (basic)
+- [x] Test Drive (basic)
+- [x] Customs Fast Track (basic)
+- [x] Puncture Wounds (basic)
+- [x] Monster (basic)
+- [x] Highjack (basic)
+- [x] Interdiction (basic)
+- [x] Verdant Meadows (basic)
+- [x] N.O.E. (basic)
+- [x] Stowaway (basic)
+- [x] Black Project (basic)
+- [x] Green Goo (basic)
+- [x] Fender Ketchup (basic)
+- [x] Explosive Situation (basic)
+- [x] You've Had Your Chips (basic)
+- [x] Don Peyote (basic)
+- [x] Architectural Espionage (basic)
+- [x] Key To Her Heart (basic)
+- [x] Dam And Blast (basic)
+- [x] Cop Wheels (basic)
+- [x] Up, Up And Away! (basic)
+- [x] Intensive Care (basic)
+- [x] The Meat Business (basic)
+- [x] Fish In A Barrel (basic)
+- [x] Misappropriation (basic)
+- [x] Madd Dogg (basic)
+- [x] Freefall (basic)
+- [x] High Noon (basic)
+- [x] Saint Mark's Bistro (basic)
+- [x] A Home In The Hills (basic)
+- [x] Vertical Bird (basic)
+- [x] Home Coming (basic)
+- [x] Beat Down On B Dup (basic)
+- [x] Grove 4 Life (basic)
+- [x] Cut Throat Business (basic)
+- [x] Riot (basic)
 
 ### Known issues
 

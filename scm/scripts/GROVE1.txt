@@ -3,6 +3,7 @@
 
 :GROVE1
 script_name 'GROVE1'
+Coop.EnableSyncingThisScript()
 gosub @GROVE1_608
 if 
   has_deatharrest_been_executed 
@@ -129,6 +130,7 @@ $sweets_health_grove1 = 1000
 135@ = 0
 136@ = 0
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('GROVE1')
 wait 0
 Streaming.SetAreaVisible(3)
@@ -215,6 +217,7 @@ Char.SetCoordinates($scplayer, 2497.324, -1684.744, 12.44)
 Char.SetHeading($scplayer, 0.0)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Streaming.LoadScene(2497.324, -1684.744, 12.44)
 38@ = Char.Create(24, 290, 2496.633, -1684.573, 12.435)
 Char.SetHeading(38@, 0.0)
@@ -248,6 +251,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_1657
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 goto @GROVE1_1672
 
@@ -256,6 +261,8 @@ Char.SetProofs(38@, False, False, False, False, False)
 
 :GROVE1_1672
 Text.PrintNow('GM1_18', 8000, 1)
+138@s = 'GM1_18'
+gosub @GROVE1_COOP_PRINT
 89@ = Blip.AddForCoord(2293.032, -1795.767, 12.5469)
 $blob_flag = 1
 TIMERA = 0
@@ -377,6 +384,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearPrints
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_2413
@@ -390,6 +399,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_2489
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_2475
@@ -420,6 +431,8 @@ Blip.Remove(89@)
 39@ = Blip.AddForChar(38@)
 Blip.SetAsFriendly(39@, True)
 Text.PrintNow('GM1_2', 8000, 1)
+138@s = 'GM1_2'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 0
 73@ = 0
 37@ = 1
@@ -450,6 +463,8 @@ Group.SetMember(38@, $Players_Group)
 Blip.Remove(39@)
 89@ = Blip.AddForCoord(2293.032, -1795.767, 12.5469)
 Text.PrintNow('GM1_18', 8000, 1)
+138@s = 'GM1_18'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 1
 87@ = 0
 37@ = 0
@@ -464,6 +479,8 @@ if
 goto_if_false @GROVE1_2931
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -494,6 +511,8 @@ Group.SetMember(38@, $Players_Group)
 Blip.Remove(39@)
 89@ = Blip.AddForCoord(2293.032, -1795.767, 12.5469)
 Text.PrintNow('GM1_18', 8000, 1)
+138@s = 'GM1_18'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 1
 37@ = 0
 
@@ -509,6 +528,8 @@ if
 goto_if_false @GROVE1_3176
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -548,6 +569,8 @@ goto @GROVE1_3367
 
 :GROVE1_3344
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_3367
@@ -563,6 +586,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_3438
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_3438
@@ -592,6 +617,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_3635
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_3635
@@ -626,6 +653,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_3837
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_3837
@@ -639,6 +668,8 @@ goto @GROVE1_3884
 
 :GROVE1_3861
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_3884
@@ -714,6 +745,8 @@ goto @GROVE1_4241
 
 :GROVE1_4218
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_4241
@@ -721,6 +754,8 @@ Player.SetControl($player1, True)
 Game.SetEveryoneIgnorePlayer($player1, False)
 Game.SetPoliceIgnorePlayer($player1, False)
 Text.PrintNow('GM1_1', 5000, 1)
+138@s = 'GM1_1'
+gosub @GROVE1_COOP_PRINT
 40@ = Blip.AddSpriteForCoord(62, 1988.316, -1199.675, 19.135)
 Zone.SetGangStrength('GLN1', GangType.Ballas, 40)
 Zone.SetGangStrength('GLN1', GangType.Grove, 0)
@@ -800,6 +835,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.ClearPrints
 Blip.Remove(40@)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_4820
@@ -823,6 +860,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_4942
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_4928
@@ -852,6 +891,8 @@ goto_if_false @GROVE1_5086
 39@ = Blip.AddForChar(38@)
 Blip.SetAsFriendly(39@, True)
 Text.PrintNow('GM1_2', 8000, 1)
+138@s = 'GM1_2'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 0
 73@ = 0
 37@ = 1
@@ -894,6 +935,8 @@ if
 goto_if_false @GROVE1_5343
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -937,6 +980,8 @@ if
 goto_if_false @GROVE1_5552
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -963,6 +1008,8 @@ goto @GROVE1_4467
 
 :GROVE1_5650
 Text.PrintNow('GM1_3', 8000, 1)
+138@s = 'GM1_3'
+gosub @GROVE1_COOP_PRINT
 TIMERB = 0
 93@ = 0
 94@ = 0
@@ -980,6 +1027,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.ClearPrints
 Blip.Remove(40@)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_5789
@@ -1050,6 +1099,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.ClearPrints
 Blip.Remove(40@)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_6146
@@ -1065,6 +1116,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_6254
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_6240
@@ -1094,6 +1147,8 @@ goto_if_false @GROVE1_6398
 39@ = Blip.AddForChar(38@)
 Blip.SetAsFriendly(39@, True)
 Text.PrintNow('GM1_2', 8000, 1)
+138@s = 'GM1_2'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 0
 73@ = 0
 37@ = 1
@@ -1136,6 +1191,8 @@ if
 goto_if_false @GROVE1_6655
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -1179,6 +1236,8 @@ if
 goto_if_false @GROVE1_6864
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -1227,6 +1286,8 @@ if
   88@ == 0
 goto_if_false @GROVE1_7110
 Text.PrintNow('GM1_16', 8000, 1)
+138@s = 'GM1_16'
+gosub @GROVE1_COOP_PRINT
 88@ = 1
 
 :GROVE1_7110
@@ -1258,6 +1319,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_7273
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 Blip.Remove(39@)
 goto @GROVE1_18797
 
@@ -1277,6 +1340,8 @@ goto @GROVE1_7369
 
 :GROVE1_7346
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_7369
@@ -1481,6 +1546,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Blip.Remove(40@)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_9206
@@ -1510,6 +1577,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Blip.Remove(40@)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_9333
@@ -1692,10 +1761,14 @@ goto @GROVE1_10116
 
 :GROVE1_10093
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_10116
 Text.PrintNow('GM1_9', 8000, 1)
+138@s = 'GM1_9'
+gosub @GROVE1_COOP_PRINT
 119@ = 0
 
 :GROVE1_10139
@@ -1709,6 +1782,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_10252
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_10238
@@ -1738,6 +1813,8 @@ goto_if_false @GROVE1_10564
 39@ = Blip.AddForChar(38@)
 Blip.SetAsFriendly(39@, True)
 Text.PrintNow('GM1_2', 8000, 1)
+138@s = 'GM1_2'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 0
 73@ = 0
 if 
@@ -1876,6 +1953,8 @@ if
 goto_if_false @GROVE1_11013
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -1967,6 +2046,8 @@ if
 goto_if_false @GROVE1_11414
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -2540,6 +2621,8 @@ goto @GROVE1_10139
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Text.ClearPrints
 Text.PrintNow('GM1_15', 8000, 1)
+138@s = 'GM1_15'
+gosub @GROVE1_COOP_PRINT
 36@ = Blip.AddForCoord(2000.269, -1117.084, 25.821)
 $blob_flag = 1
 119@ = 0
@@ -2554,6 +2637,8 @@ if
   Char.IsDead(38@)
 goto_if_false @GROVE1_14637
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 if 
   37@ == 1
 goto_if_false @GROVE1_14623
@@ -2584,6 +2669,8 @@ Blip.Remove(36@)
 39@ = Blip.AddForChar(38@)
 Blip.SetAsFriendly(39@, True)
 Text.PrintNow('GM1_2', 8000, 1)
+138@s = 'GM1_2'
+gosub @GROVE1_COOP_PRINT
 $blob_flag = 0
 73@ = 0
 37@ = 1
@@ -2627,6 +2714,8 @@ if
 goto_if_false @GROVE1_15063
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -2671,6 +2760,8 @@ if
 goto_if_false @GROVE1_15292
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_GA', 8000, 1)
+138@s = 'GRO1_GA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 Char.ShutUpForScriptedSpeech(38@, True)
 
@@ -2710,6 +2801,8 @@ goto @GROVE1_15484
 
 :GROVE1_15461
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_15484
@@ -2839,6 +2932,8 @@ goto_if_false @GROVE1_16363
 Task.PlayAnim(38@, "HNDSHKFA", "GANGS", 4.0, False, False, False, False, -1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('GRO1_BA', 10000, 1)
+138@s = 'GRO1_BA'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk(38@, 999999)
 goto @GROVE1_16396
 
@@ -2847,6 +2942,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16396
@@ -2864,6 +2961,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16501
@@ -2874,6 +2973,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16550
@@ -2884,6 +2985,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16599
@@ -2903,12 +3006,16 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16682
 Audio.LoadMissionAudio(17407, 1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_BB', 10000, 1)
+138@s = 'GRO1_BB'
+gosub @GROVE1_COOP_PRINT
 Char.StartFacialTalk($scplayer, 999999)
 
 :GROVE1_16719
@@ -2924,6 +3031,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16791
@@ -2934,6 +3043,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16840
@@ -2944,6 +3055,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_16889
@@ -2956,6 +3069,8 @@ Char.StopFacialTalk($scplayer)
 Audio.LoadMissionAudio(17408, 2)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('GRO1_BC', 10000, 1)
+138@s = 'GRO1_BC'
+gosub @GROVE1_COOP_PRINT
 if 
   not Char.IsDead(72@)
 goto_if_false @GROVE1_16976
@@ -2967,6 +3082,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17009
@@ -2982,6 +3099,8 @@ goto @GROVE1_17091
 
 :GROVE1_17068
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17091
@@ -2989,6 +3108,8 @@ goto @GROVE1_17121
 
 :GROVE1_17098
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17121
@@ -3004,6 +3125,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17193
@@ -3014,6 +3137,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 goto @GROVE1_17269
 
@@ -3031,6 +3156,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17318
@@ -3046,6 +3173,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 goto @GROVE1_17401
 
@@ -3056,6 +3185,8 @@ Char.StopFacialTalk(72@)
 Audio.LoadMissionAudio(17409, 1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GRO1_BD', 10000, 1)
+138@s = 'GRO1_BD'
+gosub @GROVE1_COOP_PRINT
 if 
   not Char.IsDead(38@)
 goto_if_false @GROVE1_17461
@@ -3067,6 +3198,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17494
@@ -3082,6 +3215,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 goto @GROVE1_17593
 
@@ -3099,6 +3234,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17642
@@ -3109,6 +3246,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17691
@@ -3124,6 +3263,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 goto @GROVE1_17774
 
@@ -3133,6 +3274,8 @@ Char.StopFacialTalk(38@)
 :GROVE1_17774
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('GRO1_BE', 10000, 1)
+138@s = 'GRO1_BE'
+gosub @GROVE1_COOP_PRINT
 if 
   not Char.IsDead(72@)
 goto_if_false @GROVE1_17827
@@ -3144,6 +3287,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17860
@@ -3166,6 +3311,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_17967
@@ -3176,6 +3323,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18016
@@ -3186,6 +3335,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18065
@@ -3196,6 +3347,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18114
@@ -3215,6 +3368,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearPrints
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18214
@@ -3229,6 +3384,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_4', 5000, 1)
+138@s = 'GM1_4'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18282
@@ -3239,6 +3396,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18331
@@ -3249,6 +3408,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18380
@@ -3269,6 +3430,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('GM1_12', 8000, 1)
+138@s = 'GM1_12'
+gosub @GROVE1_COOP_PRINT
 goto @GROVE1_18797
 
 :GROVE1_18467
@@ -3853,3 +4016,13 @@ goto_if_false @GROVE1_21473
 :GROVE1_21473
 return 
 
+:GROVE1_COOP_PRINT
+// the network players see the same text as the host (key in 138@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(138@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

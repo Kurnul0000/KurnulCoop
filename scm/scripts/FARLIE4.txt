@@ -3,6 +3,7 @@
 
 :FARLIE4
 script_name 'FARLIE4'
+Coop.EnableSyncingThisScript()
 gosub @FARLIE4_47
 if 
   has_deatharrest_been_executed 
@@ -73,8 +74,10 @@ Camera.SetBehindPlayer
 :FARLIE4_286
 Hud.SwitchWidescreen(False)
 Camera.SetFadingColor(0, 0, 0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Path.SwitchRoadsOff(-1478.294, -65.4014, 0.0, -1395.423, 2.7054, 10.0)
 Game.SetRelationship(RelationshipType.Hate, PedType.Mission1, PedType.Player1)
@@ -108,6 +111,8 @@ Char.SetCurrentWeapon($scplayer, WeaponType.MicroUzi)
 TIMERA = 0
 140@ = 2
 Text.PrintNow('F4_T0', 9000, 1)
+188@s = 'F4_T0'
+gosub @FARLIE4_COOP_PRINT
 
 :FARLIE4_608
 if 
@@ -148,6 +153,8 @@ Car.SetCanBurstTires(34@, False)
 Car.SetHealth(34@, 3000)
 Car.ChangeColor(34@, 3, 3)
 Text.PrintNow('F4_T7', 4000, 1)
+188@s = 'F4_T7'
+gosub @FARLIE4_COOP_PRINT
 goto @FARLIE4_882
 
 :FARLIE4_868
@@ -279,6 +286,8 @@ $f4_car_damage /= 30
 Hud.DisplayCounterWithString($f4_car_damage, CounterDisplay.Bar, 'F4_D')
 gosub @FARLIE4_8319
 Text.PrintNow('F4_T5', 5000, 1)
+188@s = 'F4_T5'
+gosub @FARLIE4_COOP_PRINT
 TIMERB = 0
 
 :FARLIE4_1626
@@ -319,6 +328,8 @@ goto @FARLIE4_1706
 :FARLIE4_1760
 gosub @FARLIE4_8267
 Text.PrintNow('F4_T8', 4000, 1)
+188@s = 'F4_T8'
+gosub @FARLIE4_COOP_PRINT
 if 
   not Car.IsDead(34@)
 goto_if_false @FARLIE4_1806
@@ -364,6 +375,8 @@ goto_if_false @FARLIE4_2021
 Blip.ChangeDisplay(35@, BlipDisplay.Both)
 Blip.ChangeDisplay(37@, BlipDisplay.Neither)
 Text.PrintNow('F4_T4', 4000, 1)
+188@s = 'F4_T4'
+gosub @FARLIE4_COOP_PRINT
 40@ = 0
 
 :FARLIE4_2021
@@ -1139,6 +1152,8 @@ if and
   141@ == 1
 goto_if_false @FARLIE4_8011
 Text.PrintNow('F4_F', 4000, 1)
+188@s = 'F4_F'
+gosub @FARLIE4_COOP_PRINT
 
 :FARLIE4_8011
 return 
@@ -1487,3 +1502,13 @@ Text.ClearThisPrint(177@s)
 :FARLIE4_9615
 return 
 
+:FARLIE4_COOP_PRINT
+// the network players see the same text as the host (key in 188@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(188@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

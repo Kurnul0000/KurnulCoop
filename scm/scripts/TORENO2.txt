@@ -3,6 +3,7 @@
 
 :TORENO2
 script_name 'TORENO2'
+Coop.EnableSyncingThisScript()
 gosub @TORENO2_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :TORENO2_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('TORENO2')
 Text.ClearPrints
 wait 0
@@ -223,6 +225,7 @@ goto @TORENO2_1576
 
 :TORENO2_1602
 TIMERB = 0
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :TORENO2_1616
@@ -310,6 +313,8 @@ Group.SetDefaultTaskAllocator($Players_Group, DefaultTaskAllocator.FollowLimited
 40@ = Blip.AddForCar(36@)
 Blip.SetAsFriendly(40@, True)
 Text.PrintNow('TOR1_01', 7000, 1)
+128@s = 'TOR1_01'
+gosub @TORENO2_COOP_PRINT
 Game.ShutAllCharsUp(False)
 Hud.SwitchWidescreen(False)
 Player.MakeGangReappear
@@ -411,6 +416,8 @@ if
   73@ == 0
 goto_if_false @TORENO2_2657
 Text.PrintNow('TOR1_04', 7000, 1)
+128@s = 'TOR1_04'
+gosub @TORENO2_COOP_PRINT
 75@ = 1
 
 :TORENO2_2657
@@ -573,6 +580,8 @@ if
   Char.IsInCar($cesar, 36@)
 goto_if_false @TORENO2_3722
 Text.PrintNow('TOR1_10', 11000, 1)
+128@s = 'TOR1_10'
+gosub @TORENO2_COOP_PRINT
 Car.SetCruiseSpeed(34@, 37.0)
 42@ = 2
 
@@ -597,6 +606,8 @@ goto_if_false @TORENO2_3966
 Task.PlayAnim($cesar, "BK_RDY_IN", "BIKELEAP", 4.0, False, False, False, True, -1)
 51@ = 2
 Text.PrintNow('HOLD_1', 7000, 1)
+128@s = 'HOLD_1'
+gosub @TORENO2_COOP_PRINT
 47@ = 1
 
 :TORENO2_3966
@@ -976,6 +987,8 @@ Blip.Remove(40@)
 Blip.SetAsFriendly(40@, True)
 Char.ShutUpForScriptedSpeech($cesar, False)
 Text.PrintNow('TOR1_11', 4000, 1)
+128@s = 'TOR1_11'
+gosub @TORENO2_COOP_PRINT
 42@ = 0
 73@ = 0
 75@ = 0
@@ -1220,6 +1233,8 @@ goto_if_false @TORENO2_8309
 Blip.Remove(40@)
 40@ = Blip.AddForCoord(-2016.5, 157.7, 26.7)
 Text.Print('TOR1_06', 7000, 1)
+128@s = 'TOR1_06'
+gosub @TORENO2_COOP_PRINT
 55@ = 1
 goto @TORENO2_8352
 
@@ -1228,6 +1243,8 @@ Blip.Remove(40@)
 40@ = Blip.AddForCar(37@)
 Blip.SetAsFriendly(40@, True)
 Text.Print('TOR1_21', 7000, 1)
+128@s = 'TOR1_21'
+gosub @TORENO2_COOP_PRINT
 55@ = 0
 
 :TORENO2_8352
@@ -1557,6 +1574,8 @@ Sequence.Clear(125@)
 
 :TORENO2_10461
 Text.PrintNow('TOR1_12', 11000, 1)
+128@s = 'TOR1_12'
+gosub @TORENO2_COOP_PRINT
 Camera.DoFade(1, 1000)
 
 :TORENO2_10484
@@ -1598,6 +1617,8 @@ goto @TORENO2_10697
 :TORENO2_10658
 Text.ClearPrints
 Text.PrintNow('TOR1_12', 4000, 1)
+128@s = 'TOR1_12'
+gosub @TORENO2_COOP_PRINT
 goto @TORENO2_10697
 
 :TORENO2_10683
@@ -1660,6 +1681,8 @@ if
 goto_if_false @TORENO2_10979
 Text.ClearPrints
 Text.PrintNow('TOR1_02', 4000, 1)
+128@s = 'TOR1_02'
+gosub @TORENO2_COOP_PRINT
 44@ = 1
 
 :TORENO2_10979
@@ -1671,6 +1694,8 @@ if
 goto_if_false @TORENO2_11038
 Text.ClearPrints
 Text.PrintNow('TOR1_14', 4000, 1)
+128@s = 'TOR1_14'
+gosub @TORENO2_COOP_PRINT
 44@ = 1
 
 :TORENO2_11038
@@ -1679,6 +1704,8 @@ if
 goto_if_false @TORENO2_11079
 Text.ClearPrints
 Text.PrintNow('TOR1_14', 4000, 1)
+128@s = 'TOR1_14'
+gosub @TORENO2_COOP_PRINT
 44@ = 1
 
 :TORENO2_11079
@@ -1687,6 +1714,8 @@ if
 goto_if_false @TORENO2_11120
 Text.ClearPrints
 Text.PrintNow('TOR1_03', 4000, 1)
+128@s = 'TOR1_03'
+gosub @TORENO2_COOP_PRINT
 44@ = 1
 
 :TORENO2_11120
@@ -1747,6 +1776,8 @@ Blip.Remove(40@)
 40@ = Blip.AddForCar(37@)
 Blip.SetAsFriendly(40@, True)
 Text.PrintNow('TOR1_21', 4000, 1)
+128@s = 'TOR1_21'
+gosub @TORENO2_COOP_PRINT
 55@ = 0
 
 :TORENO2_11425
@@ -1759,6 +1790,8 @@ goto_if_false @TORENO2_11510
 Blip.Remove(40@)
 40@ = Blip.AddForCoord(-2016.5, 157.7, 26.7)
 Text.Print('TOR1_06', 4000, 1)
+128@s = 'TOR1_06'
+gosub @TORENO2_COOP_PRINT
 55@ = 1
 
 :TORENO2_11510
@@ -1790,10 +1823,14 @@ if
   Char.IsInCar($cesar, 36@)
 goto_if_false @TORENO2_11677
 Text.PrintNow('TOR1_05', 4000, 1)
+128@s = 'TOR1_05'
+gosub @TORENO2_COOP_PRINT
 goto @TORENO2_11693
 
 :TORENO2_11677
 Text.PrintNow('TOR1_16', 4000, 1)
+128@s = 'TOR1_16'
+gosub @TORENO2_COOP_PRINT
 
 :TORENO2_11693
 45@ = 1
@@ -1815,6 +1852,8 @@ if
   TIMERB > 8000
 goto_if_false @TORENO2_11823
 Text.PrintNow('TOR1_20', 4000, 1)
+128@s = 'TOR1_20'
+gosub @TORENO2_COOP_PRINT
 
 :TORENO2_11823
 45@ = 0
@@ -2219,6 +2258,8 @@ goto @TORENO2_14067
 
 :TORENO2_14044
 Text.Print('TOR1_13', 4000, 1)
+128@s = 'TOR1_13'
+gosub @TORENO2_COOP_PRINT
 73@ = 15
 
 :TORENO2_14067
@@ -2226,6 +2267,8 @@ goto @TORENO2_14097
 
 :TORENO2_14074
 Text.Print('TOR1_13', 4000, 1)
+128@s = 'TOR1_13'
+gosub @TORENO2_COOP_PRINT
 73@ = 15
 
 :TORENO2_14097
@@ -2257,10 +2300,14 @@ if
   Char.IsInCar($scplayer, 36@)
 goto_if_false @TORENO2_14277
 Text.Print('TOR1_05', 7000, 1)
+128@s = 'TOR1_05'
+gosub @TORENO2_COOP_PRINT
 goto @TORENO2_14293
 
 :TORENO2_14277
 Text.Print('TOR1_20', 4000, 1)
+128@s = 'TOR1_20'
+gosub @TORENO2_COOP_PRINT
 
 :TORENO2_14293
 TIMERB = 0
@@ -2372,6 +2419,8 @@ goto @TORENO2_14854
 
 :TORENO2_14831
 Text.Print('TOR1_11', 4000, 1)
+128@s = 'TOR1_11'
+gosub @TORENO2_COOP_PRINT
 73@ = 18
 
 :TORENO2_14854
@@ -2414,10 +2463,14 @@ if
   55@ == 1
 goto_if_false @TORENO2_15085
 Text.Print('TOR1_06', 4000, 1)
+128@s = 'TOR1_06'
+gosub @TORENO2_COOP_PRINT
 goto @TORENO2_15101
 
 :TORENO2_15085
 Text.Print('TOR1_21', 4000, 1)
+128@s = 'TOR1_21'
+gosub @TORENO2_COOP_PRINT
 
 :TORENO2_15101
 if 
@@ -2684,3 +2737,13 @@ Text.ClearThisPrint(76@(74@,8s))
 :TORENO2_16852
 return 
 
+:TORENO2_COOP_PRINT
+// the network players see the same text as the host (key in 128@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(128@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

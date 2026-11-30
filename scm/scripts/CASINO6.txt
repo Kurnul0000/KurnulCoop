@@ -3,6 +3,7 @@
 
 :CASINO6
 script_name 'CASINO6'
+Coop.EnableSyncingThisScript()
 gosub @CASINO6_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :CASINO6_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 World.SwitchEntryExit('ABATOIR', True)
 Text.LoadMissionText('CASINO6')
@@ -107,8 +109,11 @@ Group.SetMember(39@, 310@)
 Char.SetShootRate(39@, 100)
 218@ = Blip.AddForCoord(967.3132, 2161.154, 9.8203)
 Text.PrintNow('CAS6_10', 8000, 1)
+410@s = 'CAS6_10'
+gosub @CASINO6_COOP_PRINT
 Char.FreezePosition($scplayer, False)
 Player.SetControl($player1, True)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 231@ = Pickup.Create(#HEALTH, 3, 958.9762, 2096.836, 1011.1)
 Camera.DoFade(1, 500)
 
@@ -404,6 +409,8 @@ if
   not Char.LocateAnyMeansChar2D($scplayer, 39@, 60.0, 60.0, False)
 goto_if_false @CASINO6_2646
 Text.PrintNow('CAS6_11', 8000, 1)
+410@s = 'CAS6_11'
+gosub @CASINO6_COOP_PRINT
 TIMERA = 0
 317@ += 1
 
@@ -421,6 +428,8 @@ goto @CASINO6_2756
 
 :CASINO6_2686
 Text.PrintNow('CAS6_12', 8000, 1)
+410@s = 'CAS6_12'
+gosub @CASINO6_COOP_PRINT
 TIMERA = 0
 317@ += 1
 goto @CASINO6_2756
@@ -3988,6 +3997,8 @@ if
   44@ == 1
 goto_if_false @CASINO6_27336
 Text.PrintNow('CAS6_G2', 8000, 1)
+410@s = 'CAS6_G2'
+gosub @CASINO6_COOP_PRINT
 309@ = 1
 goto @CASINO6_27515
 
@@ -3996,6 +4007,8 @@ if
   36@ == 0
 goto_if_false @CASINO6_27492
 Text.PrintNow('CAS6_G1', 8000, 1)
+410@s = 'CAS6_G1'
+gosub @CASINO6_COOP_PRINT
 if 
   not Blip.DoesExist(218@)
 goto_if_false @CASINO6_27426
@@ -4017,6 +4030,8 @@ goto @CASINO6_27515
 
 :CASINO6_27492
 Text.PrintNow('CAS6_G3', 8000, 1)
+410@s = 'CAS6_G3'
+gosub @CASINO6_COOP_PRINT
 309@ = 2
 
 :CASINO6_27515
@@ -4027,6 +4042,8 @@ if
   44@ == 0
 goto_if_false @CASINO6_27632
 Text.PrintNow('CAS6_G4', 8000, 1)
+410@s = 'CAS6_G4'
+gosub @CASINO6_COOP_PRINT
 if 
   not Blip.DoesExist(218@)
 goto_if_false @CASINO6_27612
@@ -4045,6 +4062,8 @@ if
   36@ == 0
 goto_if_false @CASINO6_27749
 Text.PrintNow('CAS6_G4', 8000, 1)
+410@s = 'CAS6_G4'
+gosub @CASINO6_COOP_PRINT
 if 
   not Blip.DoesExist(218@)
 goto_if_false @CASINO6_27729
@@ -4215,6 +4234,8 @@ goto @CASINO6_28444
 :CASINO6_28503
 Camera.DoFade(1, 500)
 Text.PrintNow('CAS6_G5', 8000, 1)
+410@s = 'CAS6_G5'
+gosub @CASINO6_COOP_PRINT
 317@ = 0
 Player.ClearWantedLevel($player1)
 Game.SetMaxWantedLevel(6)
@@ -4430,6 +4451,8 @@ if
   not Char.LocateAnyMeansChar2D($scplayer, 39@, 60.0, 60.0, False)
 goto_if_false @CASINO6_30046
 Text.PrintNow('CAS6_G6', 8000, 1)
+410@s = 'CAS6_G6'
+gosub @CASINO6_COOP_PRINT
 TIMERA = 0
 317@ += 1
 
@@ -4447,6 +4470,8 @@ goto @CASINO6_30156
 
 :CASINO6_30086
 Text.PrintNow('CAS6_G7', 8000, 1)
+410@s = 'CAS6_G7'
+gosub @CASINO6_COOP_PRINT
 TIMERA = 0
 317@ += 1
 goto @CASINO6_30156
@@ -4953,3 +4978,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:CASINO6_COOP_PRINT
+// the network players see the same text as the host (key in 410@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(410@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

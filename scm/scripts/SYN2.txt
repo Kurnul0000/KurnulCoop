@@ -3,6 +3,7 @@
 
 :SYN2
 script_name 'SYN2'
+Coop.EnableSyncingThisScript()
 gosub @SYN2_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :SYN2_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 34@ = 0
 35@ = 0
@@ -435,6 +437,7 @@ Char.SetCoordinates($scplayer, -2031.254, 161.408, 28.0391)
 Char.SetHeading($scplayer, 270.0)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :SYN2_3115
@@ -792,6 +795,8 @@ goto_if_false @SYN2_5517
 66@ = 0
 $syn2_timer = 540000
 Text.PrintNow('SYN2_37', 7000, 1)
+288@s = 'SYN2_37'
+gosub @SYN2_COOP_PRINT
 TIMERA = 0
 35@ += 1
 
@@ -808,6 +813,8 @@ goto_if_false @SYN2_5684
 Blip.Remove(61@)
 60@ = Blip.AddForCoord(-1929.954, 724.0631, 44.3047)
 Text.PrintNow('SYN2_01', 7000, 1)
+288@s = 'SYN2_01'
+gosub @SYN2_COOP_PRINT
 Streaming.RequestModel(352)
 
 :SYN2_5616
@@ -830,6 +837,8 @@ if
   TIMERA > 60000
 goto_if_false @SYN2_5728
 Text.PrintNow('SYN2_37', 7000, 1)
+288@s = 'SYN2_37'
+gosub @SYN2_COOP_PRINT
 TIMERA = 0
 
 :SYN2_5728
@@ -1001,6 +1010,8 @@ if
   73@ > 30000
 goto_if_false @SYN2_6971
 Text.PrintNow('SYN_M_1', 5000, 1)
+288@s = 'SYN_M_1'
+gosub @SYN2_COOP_PRINT
 73@ = 0
 
 :SYN2_6971
@@ -1252,6 +1263,8 @@ $girl2_timer = 120000
 60@ = Blip.AddForCoord(-2427.918, -133.4192, 34.3525)
 Blip.ChangeColor(60@, BlipColor.Yellow)
 Text.PrintNow('SYN2_06', 10000, 1)
+288@s = 'SYN2_06'
+gosub @SYN2_COOP_PRINT
 Hud.DisplayTimer($girl2_timer, TimerDirection.Down)
 Streaming.RequestModel(237)
 Streaming.RequestModel(249)
@@ -1498,6 +1511,8 @@ goto_if_false @SYN2_10548
 Hud.ClearTimer($girl2_timer)
 gosub @SYN2_31023
 Text.PrintNow('SYN_F_6', 5000, 1)
+288@s = 'SYN_F_6'
+gosub @SYN2_COOP_PRINT
 37@ = 1
 
 :SYN2_10548
@@ -1612,6 +1627,8 @@ if
   $audio_line_is_active == 0
 goto_if_false @SYN2_11320
 Text.Print('SYN2_38', 7000, 1)
+288@s = 'SYN2_38'
+gosub @SYN2_COOP_PRINT
 235@ += 1
 
 :SYN2_11320
@@ -1805,6 +1822,8 @@ if
   280@ == 0
 goto_if_false @SYN2_12617
 Text.PrintNow('SYN_M_1', 7000, 1)
+288@s = 'SYN_M_1'
+gosub @SYN2_COOP_PRINT
 Audio.AttachMissionAudioToCar(MissionAudioSlot.Slot3, 59@)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot3)
 90@ = 1
@@ -2036,6 +2055,8 @@ goto_if_false @SYN2_14007
 60@ = Blip.AddForCoord(-1911.919, -629.912, 23.6093)
 Blip.ChangeColor(60@, BlipColor.Yellow)
 Text.PrintNow('SYN2_14', 10000, 1)
+288@s = 'SYN2_14'
+gosub @SYN2_COOP_PRINT
 88@ = 0
 35@ += 1
 
@@ -2165,6 +2186,8 @@ if
 goto_if_false @SYN2_15088
 Blip.Remove(60@)
 Text.PrintNow('SYN2_15', 10000, 1)
+288@s = 'SYN2_15'
+gosub @SYN2_COOP_PRINT
 if 
   not Char.IsDead(75@)
 goto_if_false @SYN2_15057
@@ -2348,6 +2371,8 @@ if
   280@ == 0
 goto_if_false @SYN2_16183
 Text.PrintNow('SYN_M_1', 999999, 1)
+288@s = 'SYN_M_1'
+gosub @SYN2_COOP_PRINT
 
 :SYN2_16183
 TIMERA = 0
@@ -2682,6 +2707,8 @@ Camera.DoFade(1, Fade.Out)
 60@ = Blip.AddForCoord(-1964.372, 724.4017, 44.2969)
 Blip.ChangeColor(60@, BlipColor.Yellow)
 Text.PrintNow('SYN2_19', 10000, 1)
+288@s = 'SYN2_19'
+gosub @SYN2_COOP_PRINT
 35@ += 1
 
 :SYN2_18135
@@ -2727,6 +2754,8 @@ goto @SYN2_18364
 :SYN2_18343
 Blip.Remove(60@)
 Text.Print('SYN_M_1', 7000, 1)
+288@s = 'SYN_M_1'
+gosub @SYN2_COOP_PRINT
 
 :SYN2_18364
 goto @SYN2_18460
@@ -2742,6 +2771,8 @@ goto_if_false @SYN2_18460
 Blip.ChangeColor(60@, BlipColor.Yellow)
 Text.ClearThisPrint('SYN_M_1')
 Text.Print('SYN2_19', 7000, 1)
+288@s = 'SYN2_19'
+gosub @SYN2_COOP_PRINT
 
 :SYN2_18460
 if 
@@ -3365,6 +3396,8 @@ $syn2_time_until_backup = 30000
 87@ = 0
 Text.ClearPrints
 Text.PrintNow('SYN2_70', 10000, 1)
+288@s = 'SYN2_70'
+gosub @SYN2_COOP_PRINT
 if 
   not Car.IsDead(244@)
 goto_if_false @SYN2_22871
@@ -3384,6 +3417,8 @@ if
   Blip.DoesExist(61@)
 goto_if_false @SYN2_22956
 Text.Print('SYN_M_1', 5000, 1)
+288@s = 'SYN_M_1'
+gosub @SYN2_COOP_PRINT
 265@ = 1
 
 :SYN2_22956
@@ -3395,6 +3430,8 @@ if
 goto_if_false @SYN2_23013
 Text.ClearThisPrint('SYN_M_1')
 Text.Print('SYN2_70', 5000, 1)
+288@s = 'SYN2_70'
+gosub @SYN2_COOP_PRINT
 265@ = 0
 
 :SYN2_23013
@@ -4073,6 +4110,8 @@ if
 goto_if_false @SYN2_27210
 gosub @SYN2_31023
 Text.PrintNow('SYN2_71', 5000, 1)
+288@s = 'SYN2_71'
+gosub @SYN2_COOP_PRINT
 37@ = 1
 
 :SYN2_27210
@@ -4114,6 +4153,8 @@ if
   not Char.IsInCar($scplayer, 59@)
 goto_if_false @SYN2_27386
 Text.Print('SYN_M_1', 7000, 1)
+288@s = 'SYN_M_1'
+gosub @SYN2_COOP_PRINT
 
 :SYN2_27386
 $x, $y, $z = Car.GetCoordinates(59@)
@@ -4362,6 +4403,8 @@ if
 goto_if_false @SYN2_28724
 gosub @SYN2_31023
 Text.PrintNow('SYN_F_5', 5000, 1)
+288@s = 'SYN_F_5'
+gosub @SYN2_COOP_PRINT
 37@ = 1
 
 :SYN2_28724
@@ -4373,6 +4416,8 @@ if
 goto_if_false @SYN2_28786
 gosub @SYN2_31023
 Text.PrintNow('SYN_F_5', 5000, 1)
+288@s = 'SYN_F_5'
+gosub @SYN2_COOP_PRINT
 37@ = 1
 
 :SYN2_28786
@@ -4384,6 +4429,8 @@ if
 goto_if_false @SYN2_28848
 gosub @SYN2_31023
 Text.PrintNow('SYN_F_5', 5000, 1)
+288@s = 'SYN_F_5'
+gosub @SYN2_COOP_PRINT
 37@ = 1
 
 :SYN2_28848
@@ -4395,6 +4442,8 @@ if
 goto_if_false @SYN2_28910
 gosub @SYN2_31023
 Text.PrintNow('SYN_F_2', 5000, 1)
+288@s = 'SYN_F_2'
+gosub @SYN2_COOP_PRINT
 37@ = 1
 
 :SYN2_28910
@@ -4662,6 +4711,8 @@ $synd_contact_blip = Blip.AddSpriteForContactPoint($synd_blip_icon, $syndX, $syn
 $flag_synd_mission_counter += 1
 $syn2_mission_attempts = 1
 Text.PrintNow('SYN2_60', 10000, 1)
+288@s = 'SYN2_60'
+gosub @SYN2_COOP_PRINT
 goto @SYN2_31355
 
 :SYN2_31291
@@ -4755,3 +4806,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:SYN2_COOP_PRINT
+// the network players see the same text as the host (key in 288@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(288@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

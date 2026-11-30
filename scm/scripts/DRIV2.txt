@@ -3,6 +3,7 @@
 
 :DRIV2
 script_name 'DRIV2'
+Coop.EnableSyncingThisScript()
 gosub @DRIV2_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DRIV2_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('FARLIE2')
 $onmission = 1
 wait 0
@@ -171,6 +173,7 @@ Char.SetHeading($scplayer, 224.0)
 Garage.ChangeType('TBON', GarageType.ForScriptToOpenAndClose)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Camera.SetFadingColor(0, 0, 0)
 wait 500
@@ -198,6 +201,8 @@ Path.SwitchRoadsOff(-2014.82, 181.4, -13.0, -1614.82, 581.4, 47.0)
 184@ = Blip.AddForCoord(-1814.82, 381.4, 17.09)
 Blip.SetCoordAppearance(184@, 1)
 Text.PrintNow('DRV3_11', 10000, 0)
+200@s = 'DRV3_11'
+gosub @DRIV2_COOP_PRINT
 
 :DRIV2_1281
 wait 0
@@ -354,6 +359,8 @@ Object.Delete(39@)
 Object.Delete(40@)
 Object.Delete(41@)
 Text.PrintNow('DRV3_9', 5000, 0)
+200@s = 'DRV3_9'
+gosub @DRIV2_COOP_PRINT
 goto @DRIV2_12867
 
 :DRIV2_2209
@@ -471,10 +478,14 @@ if
   192@ > 1
 goto_if_false @DRIV2_2883
 Text.PrintNow('DRV3_5', 10000, 0)
+200@s = 'DRV3_5'
+gosub @DRIV2_COOP_PRINT
 goto @DRIV2_2899
 
 :DRIV2_2883
 Text.PrintNow('DRV3_6', 10000, 0)
+200@s = 'DRV3_6'
+gosub @DRIV2_COOP_PRINT
 
 :DRIV2_2899
 gosub @DRIV2_8280
@@ -518,6 +529,8 @@ if and
 goto_if_false @DRIV2_3191
 185@ = Blip.AddForCoord(93@, 94@, 95@)
 Text.PrintNow('DRV3_10', 7000, 0)
+200@s = 'DRV3_10'
+gosub @DRIV2_COOP_PRINT
 166@ = 1
 
 :DRIV2_3191
@@ -546,6 +559,8 @@ gosub @DRIV2_11715
 
 :DRIV2_3340
 Text.PrintNow('DRV3_7', 5000, 0)
+200@s = 'DRV3_7'
+gosub @DRIV2_COOP_PRINT
 goto @DRIV2_12867
 
 :DRIV2_3363
@@ -554,6 +569,8 @@ if
   157@ == 1
 goto_if_false @DRIV2_3411
 Text.PrintNow('DRV3_8', 5000, 0)
+200@s = 'DRV3_8'
+gosub @DRIV2_COOP_PRINT
 goto @DRIV2_12867
 
 :DRIV2_3411
@@ -562,6 +579,8 @@ if
   158@ == 1
 goto_if_false @DRIV2_3459
 Text.PrintNow('DRV3_9', 5000, 0)
+200@s = 'DRV3_9'
+gosub @DRIV2_COOP_PRINT
 goto @DRIV2_12867
 
 :DRIV2_3459
@@ -799,6 +818,8 @@ Object.Delete(38@(119@,4i))
 Blip.Remove(180@(119@,4i))
 Sound.AddOneOffSound(65535, 42@(119@,4f), 46@(119@,4f), 50@(119@,4f))
 Text.PrintNow('DRV3_4', 5000, 0)
+200@s = 'DRV3_4'
+gosub @DRIV2_COOP_PRINT
 123@(119@,4i) = 1
 $d2_num_packages_collected += 1
 goto @DRIV2_5666
@@ -808,6 +829,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @DRIV2_5626
 Text.PrintNow('DRV3_3', 1, 0)
+200@s = 'DRV3_3'
+gosub @DRIV2_COOP_PRINT
 168@ = 1
 goto @DRIV2_5666
 
@@ -816,6 +839,8 @@ if
   168@ == 1
 goto_if_false @DRIV2_5666
 Text.PrintNow('DRV3_3', 1, 0)
+200@s = 'DRV3_3'
+gosub @DRIV2_COOP_PRINT
 168@ = 1
 
 :DRIV2_5666
@@ -834,6 +859,8 @@ Object.Delete(38@(119@,4i))
 Blip.Remove(180@(119@,4i))
 Sound.AddOneOffSound(65535, 42@(119@,4f), 46@(119@,4f), 50@(119@,4f))
 Text.PrintNow('DRV3_4', 5000, 0)
+200@s = 'DRV3_4'
+gosub @DRIV2_COOP_PRINT
 123@(119@,4i) = 1
 $d2_num_packages_collected += 1
 
@@ -853,6 +880,8 @@ Object.Delete(38@(119@,4i))
 Blip.Remove(180@(119@,4i))
 Sound.AddOneOffSound(65535, 42@(119@,4f), 46@(119@,4f), 50@(119@,4f))
 Text.PrintNow('DRV3_4', 5000, 0)
+200@s = 'DRV3_4'
+gosub @DRIV2_COOP_PRINT
 123@(119@,4i) = 1
 $d2_num_packages_collected += 1
 
@@ -1513,6 +1542,8 @@ if and
   170@ <> 1
 goto_if_false @DRIV2_10309
 Text.PrintNow('DRV3_2', 10000, 0)
+200@s = 'DRV3_2'
+gosub @DRIV2_COOP_PRINT
 170@ = 1
 
 :DRIV2_10309
@@ -1599,6 +1630,8 @@ if
   170@ <> 1
 goto_if_false @DRIV2_10799
 Text.PrintNow('DRV3_2', 10000, 0)
+200@s = 'DRV3_2'
+gosub @DRIV2_COOP_PRINT
 
 :DRIV2_10799
 119@ = 0
@@ -2079,3 +2112,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DRIV2_COOP_PRINT
+// the network players see the same text as the host (key in 200@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(200@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :SYN1
 script_name 'SYN1'
+Coop.EnableSyncingThisScript()
 gosub @SYN1_1424
 if 
   has_deatharrest_been_executed 
@@ -213,6 +214,7 @@ return
 :SYN1_1424
 Text.LoadMissionText('SYN1')
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 34@ = 0
@@ -912,6 +914,8 @@ goto_if_false @SYN1_6099
 Blip.SetCoordAppearance(379@, 1)
 151@ = Clock.GetGameTimer()
 Text.Print('SYN1_02', 10000, 1)
+452@s = 'SYN1_02'
+gosub @SYN1_COOP_PRINT
 147@ = 11
 34@ = 1
 
@@ -958,6 +962,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @SYN1_6377
 Text.Print('SYN1_02', 10000, 1)
+452@s = 'SYN1_02'
+gosub @SYN1_COOP_PRINT
 
 :SYN1_6377
 151@ = Clock.GetGameTimer()
@@ -1026,6 +1032,8 @@ if and
   not Char.LocateAnyMeansChar3D($scplayer, 376@, 8.0, 8.0, 8.0, False)
 goto_if_false @SYN1_6942
 Text.PrintNow('SYN1_15', 100, 1)
+452@s = 'SYN1_15'
+gosub @SYN1_COOP_PRINT
 if 
   41@ == 0
 goto_if_false @SYN1_6942
@@ -1085,6 +1093,8 @@ if
 goto_if_false @SYN1_7218
 Text.ClearPrints
 Text.Print('SYN1_06', 5000, 1)
+452@s = 'SYN1_06'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_7218
@@ -1097,6 +1107,8 @@ if
 goto_if_false @SYN1_7284
 Text.ClearPrints
 Text.Print('SYN1_06', 5000, 1)
+452@s = 'SYN1_06'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_7284
@@ -1105,6 +1117,8 @@ if
 goto_if_false @SYN1_7325
 Text.ClearPrints
 Text.Print('SYN1_08', 5000, 1)
+452@s = 'SYN1_08'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_7325
@@ -1146,6 +1160,8 @@ if and
   336@ == 0
 goto_if_false @SYN1_7551
 Text.PrintNow('SYN1_15', 100, 1)
+452@s = 'SYN1_15'
+gosub @SYN1_COOP_PRINT
 Audio.SetRadioChannel(RadioChannel.PlaybackFM)
 
 :SYN1_7551
@@ -1158,6 +1174,8 @@ if and
   336@ == 0
 goto_if_false @SYN1_7620
 Text.PrintNow('SYN1_07', 100, 1)
+452@s = 'SYN1_07'
+gosub @SYN1_COOP_PRINT
 Audio.SetRadioChannel(RadioChannel.PlaybackFM)
 
 :SYN1_7620
@@ -1215,6 +1233,8 @@ if
   336@ == 0
 goto_if_false @SYN1_7954
 Text.Print('SYN1_13', 10000, 1)
+452@s = 'SYN1_13'
+gosub @SYN1_COOP_PRINT
 151@ = Clock.GetGameTimer()
 147@ = 5
 
@@ -1246,6 +1266,8 @@ Player.SetControl($player1, False)
 Blip.Remove(51@)
 52@ = Blip.AddForCoord(387@, 388@, 389@)
 Text.PrintNow('SYN1_14', 5000, 1)
+452@s = 'SYN1_14'
+gosub @SYN1_COOP_PRINT
 34@ = 3
 if 
   Char.IsGroupMember(376@, $Players_Group)
@@ -1329,6 +1351,8 @@ goto @SYN1_8702
 35@ = 0
 151@ = Clock.GetGameTimer()
 Text.PrintNow('SYN1_12', 10000, 1)
+452@s = 'SYN1_12'
+gosub @SYN1_COOP_PRINT
 
 :SYN1_8761
 if 
@@ -1403,6 +1427,8 @@ goto_if_false @SYN1_9240
 
 :SYN1_9240
 Text.PrintNow('SYN1_04', 5000, 1)
+452@s = 'SYN1_04'
+gosub @SYN1_COOP_PRINT
 35@ = 3
 
 :SYN1_9263
@@ -1434,6 +1460,8 @@ Car.Delete(386@)
 Char.SetCoordinates($scplayer, 387@, 388@, 389@)
 Char.SetHeading($scplayer, 210.0)
 Text.PrintNow('SYN1_09', 7500, 1)
+452@s = 'SYN1_09'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_9430
@@ -1471,6 +1499,8 @@ goto @SYN1_9639
 
 :SYN1_9607
 Text.Print('SYN1_10', 3000, 1)
+452@s = 'SYN1_10'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(391@)
 goto_if_false @SYN1_9639
@@ -1480,6 +1510,8 @@ goto @SYN1_9678
 
 :SYN1_9646
 Text.Print('SYN1_05', 3000, 1)
+452@s = 'SYN1_05'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(391@)
 goto_if_false @SYN1_9678
@@ -1554,6 +1586,8 @@ goto_if_false @SYN1_10128
 
 :SYN1_10128
 Text.PrintNow('SYN1_04', 5000, 1)
+452@s = 'SYN1_04'
+gosub @SYN1_COOP_PRINT
 35@ = 6
 
 :SYN1_10151
@@ -1585,6 +1619,8 @@ Car.Delete(386@)
 Char.SetCoordinates($scplayer, 387@, 388@, 389@)
 Char.SetHeading($scplayer, 210.0)
 Text.PrintNow('SYN1_09', 7500, 1)
+452@s = 'SYN1_09'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_10318
@@ -1622,6 +1658,8 @@ goto @SYN1_10527
 
 :SYN1_10495
 Text.Print('SYN1_10', 3000, 1)
+452@s = 'SYN1_10'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(406@)
 goto_if_false @SYN1_10527
@@ -1631,6 +1669,8 @@ goto @SYN1_10566
 
 :SYN1_10534
 Text.Print('SYN1_05', 3000, 1)
+452@s = 'SYN1_05'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(406@)
 goto_if_false @SYN1_10566
@@ -1725,6 +1765,8 @@ goto_if_false @SYN1_11169
 
 :SYN1_11169
 Text.PrintNow('SYN1_04', 5000, 1)
+452@s = 'SYN1_04'
+gosub @SYN1_COOP_PRINT
 35@ = 9
 
 :SYN1_11192
@@ -1756,6 +1798,8 @@ Car.Delete(386@)
 Char.SetCoordinates($scplayer, 387@, 388@, 389@)
 Char.SetHeading($scplayer, 210.0)
 Text.PrintNow('SYN1_09', 7500, 1)
+452@s = 'SYN1_09'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_11359
@@ -1793,6 +1837,8 @@ goto @SYN1_11568
 
 :SYN1_11536
 Text.Print('SYN1_10', 3000, 1)
+452@s = 'SYN1_10'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(436@)
 goto_if_false @SYN1_11568
@@ -1802,6 +1848,8 @@ goto @SYN1_11607
 
 :SYN1_11575
 Text.Print('SYN1_05', 3000, 1)
+452@s = 'SYN1_05'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(436@)
 goto_if_false @SYN1_11607
@@ -1875,6 +1923,8 @@ goto_if_false @SYN1_12018
 
 :SYN1_12018
 Text.PrintNow('SYN1_04', 5000, 1)
+452@s = 'SYN1_04'
+gosub @SYN1_COOP_PRINT
 35@ = 12
 
 :SYN1_12041
@@ -1922,6 +1972,8 @@ Car.Delete(386@)
 Char.SetCoordinates($scplayer, 387@, 388@, 389@)
 Char.SetHeading($scplayer, 210.0)
 Text.PrintNow('SYN1_09', 7500, 1)
+452@s = 'SYN1_09'
+gosub @SYN1_COOP_PRINT
 goto @SYN1_14543
 
 :SYN1_12292
@@ -1958,6 +2010,8 @@ goto @SYN1_12494
 
 :SYN1_12462
 Text.Print('SYN1_10', 3000, 1)
+452@s = 'SYN1_10'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(420@)
 goto_if_false @SYN1_12494
@@ -1967,6 +2021,8 @@ goto @SYN1_12533
 
 :SYN1_12501
 Text.Print('SYN1_05', 3000, 1)
+452@s = 'SYN1_05'
+gosub @SYN1_COOP_PRINT
 if 
   Char.HasBeenPhotographed(420@)
 goto_if_false @SYN1_12533
@@ -2427,6 +2483,8 @@ if and
   336@ == 0
 goto_if_false @SYN1_15096
 Text.PrintNow('SYN1_07', 100, 1)
+452@s = 'SYN1_07'
+gosub @SYN1_COOP_PRINT
 
 :SYN1_15096
 if 
@@ -2447,6 +2505,8 @@ if
   147@ == 5
 goto_if_false @SYN1_15210
 Text.Print('SYN1_13', 10000, 1)
+452@s = 'SYN1_13'
+gosub @SYN1_COOP_PRINT
 
 :SYN1_15210
 367@ = 1
@@ -2569,6 +2629,8 @@ if
   42@ == 1
 goto_if_false @SYN1_15785
 Text.PrintNow('SYN1_02', 10000, 1)
+452@s = 'SYN1_02'
+gosub @SYN1_COOP_PRINT
 
 :SYN1_15785
 368@ = 0
@@ -2701,3 +2763,13 @@ set_lvar_int_to_lvar_int 148@ = 376@
 :SYN1_16420
 return 
 
+:SYN1_COOP_PRINT
+// the network players see the same text as the host (key in 452@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(452@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

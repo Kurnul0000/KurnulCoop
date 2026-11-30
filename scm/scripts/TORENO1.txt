@@ -3,6 +3,7 @@
 
 :TORENO1
 script_name 'TORENO1'
+Coop.EnableSyncingThisScript()
 gosub @TORENO1_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :TORENO1_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Camera.SetFadingColor(0, 0, 0)
 Weather.Force(WeatherType.SunnyCountryside)
 Text.LoadMissionText('TORENO1')
@@ -312,6 +314,7 @@ Camera.SetFixedPosition(-699.15, 961.41, 12.76, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-685.7, 971.97, 13.1, SwitchType.JumpCut)
 Hud.DisplayCarNames(False)
 Hud.DisplayZoneNames(False)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1500)
 
 :TORENO1_2576
@@ -746,6 +749,8 @@ Char.ClearLookAt($scplayer)
 Camera.RestoreJumpcut
 Char.ClearTasks($scplayer)
 Text.Print('DES1_10', 10000, 1)
+236@s = 'DES1_10'
+gosub @TORENO1_COOP_PRINT
 if 
   not Car.IsDead(80@)
 goto_if_false @TORENO1_5173
@@ -788,6 +793,8 @@ Blip.Remove(82@)
 Blip.SetCoordAppearance(82@, 2)
 199@ = Checkpoint.Create(-719.5559, 980.5707, 11.1371, 90@(88@,35f), 125@(88@,35f), 160@(88@,35f), 0, 6.0)
 Text.Print('DES1_58', 5000, 1)
+236@s = 'DES1_58'
+gosub @TORENO1_COOP_PRINT
 38@ = Pad.GetControllerMode()
 if 
   2 > 38@
@@ -814,6 +821,8 @@ goto @TORENO1_5531
 Text.ClearPrints
 Text.ClearHelp
 Text.Print('DES1_10', 1000, 1)
+236@s = 'DES1_10'
+gosub @TORENO1_COOP_PRINT
 
 :TORENO1_5531
 goto @TORENO1_5563
@@ -821,6 +830,8 @@ goto @TORENO1_5563
 :TORENO1_5538
 Text.ClearPrints
 Text.Print('DES1_11', 2000, 1)
+236@s = 'DES1_11'
+gosub @TORENO1_COOP_PRINT
 goto @TORENO1_14439
 
 :TORENO1_5563
@@ -838,6 +849,8 @@ if
 goto_if_false @TORENO1_5827
 Text.ClearPrints
 Text.Print('DES1_58', 5000, 1)
+236@s = 'DES1_58'
+gosub @TORENO1_COOP_PRINT
 Blip.Remove(82@)
 82@ = Blip.AddForCoord(-719.5559, 980.5707, 11.1371)
 199@ = Checkpoint.Create(-719.5559, 980.5707, 11.1371, 90@(88@,35f), 125@(88@,35f), 160@(88@,35f), 0, 6.0)
@@ -895,6 +908,8 @@ Text.ClearPrints
 
 :TORENO1_6081
 Text.Print('DES1_10', 4000, 1)
+236@s = 'DES1_10'
+gosub @TORENO1_COOP_PRINT
 
 :TORENO1_6097
 goto @TORENO1_6129
@@ -902,6 +917,8 @@ goto @TORENO1_6129
 :TORENO1_6104
 Text.ClearPrints
 Text.Print('DES1_11', 2000, 1)
+236@s = 'DES1_11'
+gosub @TORENO1_COOP_PRINT
 goto @TORENO1_14439
 
 :TORENO1_6129
@@ -955,6 +972,8 @@ if
 goto_if_false @TORENO1_6505
 Text.ClearPrints
 Text.Print('DES1_28', 4000, 1)
+236@s = 'DES1_28'
+gosub @TORENO1_COOP_PRINT
 goto @TORENO1_14439
 
 :TORENO1_6505
@@ -1012,6 +1031,8 @@ goto @TORENO1_6837
 :TORENO1_6812
 Text.ClearPrints
 Text.Print('DES1_27', 4000, 1)
+236@s = 'DES1_27'
+gosub @TORENO1_COOP_PRINT
 goto @TORENO1_14439
 
 :TORENO1_6837
@@ -1024,6 +1045,8 @@ goto_if_false @TORENO1_7059
 Blip.Remove(82@)
 Text.ClearPrints
 Text.Print('DES1_44', 4000, 1)
+236@s = 'DES1_44'
+gosub @TORENO1_COOP_PRINT
 if 
   is_int_lvar_greater_or_equal_to_int_lvar 195@ >= 89@
 goto_if_false @TORENO1_6965
@@ -1044,6 +1067,8 @@ goto @TORENO1_7091
 :TORENO1_7066
 Text.ClearPrints
 Text.Print('DES1_43', 4000, 1)
+236@s = 'DES1_43'
+gosub @TORENO1_COOP_PRINT
 goto @TORENO1_14439
 
 :TORENO1_7091
@@ -1114,6 +1139,8 @@ goto @TORENO1_7669
 
 :TORENO1_7646
 Text.PrintNow('DES1_68', 5000, 1)
+236@s = 'DES1_68'
+gosub @TORENO1_COOP_PRINT
 goto @TORENO1_14439
 
 :TORENO1_7669
@@ -1959,3 +1986,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:TORENO1_COOP_PRINT
+// the network players see the same text as the host (key in 236@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(236@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :TRUTH1
 script_name 'TRUTH1'
+Coop.EnableSyncingThisScript()
 gosub @TRUTH1_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :TRUTH1_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('TRU1')
 $onmission = 1
 wait 0
@@ -98,6 +100,7 @@ goto @TRUTH1_340
 
 :TRUTH1_372
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 116@ = Blip.AddForCoord(-1047.593, -1347.254, 129.216)
@@ -142,6 +145,8 @@ Camera.DoFade(1, 500)
 145@ = 0
 146@ = 0
 Text.PrintNow('TRU1_1', 10000, 1)
+148@s = 'TRU1_1'
+gosub @TRUTH1_COOP_PRINT
 if 
   122@ == 100
 goto_if_false @TRUTH1_888
@@ -280,6 +285,8 @@ Char.SetDecisionMaker(55@, 97@)
 Char.SetHealth(55@, 50)
 Char.SetFollowNodeThresholdDistance(55@, 100.0)
 Text.PrintNow('TRU1_2', 7000, 1)
+148@s = 'TRU1_2'
+gosub @TRUTH1_COOP_PRINT
 wait 200
 51@ = Char.Create(24, 162, -1074.332, -1084.388, 128.244)
 Char.SetHeading(51@, 60.659)
@@ -330,6 +337,8 @@ Car.SetCruiseSpeed(34@, 7.0)
 
 :TRUTH1_2557
 Text.PrintNow('TRU1_3', 7000, 1)
+148@s = 'TRU1_3'
+gosub @TRUTH1_COOP_PRINT
 TIMERB = 0
 117@ = 3
 
@@ -343,6 +352,8 @@ goto_if_false @TRUTH1_2705
 Camera.SetFixedPosition(-1035.782, -1331.041, 134.0494, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-1036.184, -1330.134, 133.9223, SwitchType.JumpCut)
 Text.PrintNow('TRU1_4', 10000, 1)
+148@s = 'TRU1_4'
+gosub @TRUTH1_COOP_PRINT
 TIMERB = 0
 117@ = 4
 
@@ -448,6 +459,8 @@ Camera.SetBehindPlayer
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
 Text.PrintNow('TRU1_4', 7000, 1)
+148@s = 'TRU1_4'
+gosub @TRUTH1_COOP_PRINT
 Car.Delete(34@)
 Char.Delete(38@)
 Char.Delete(39@)
@@ -1549,6 +1562,8 @@ goto_if_false @TRUTH1_11233
 Car.MarkAsNoLongerNeeded(90@)
 129@ = 1
 Text.PrintNow('TRU1_5', 5000, 1)
+148@s = 'TRU1_5'
+gosub @TRUTH1_COOP_PRINT
 Blip.Remove(116@)
 116@ = Blip.AddForCoord(-1114.25, -1619.96, 76.68)
 130@ = 1
@@ -1567,6 +1582,8 @@ if
   129@ <= 1
 goto_if_false @TRUTH1_11347
 Text.PrintNow('TRU1_7', 5000, 1)
+148@s = 'TRU1_7'
+gosub @TRUTH1_COOP_PRINT
 Blip.Remove(116@)
 116@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(116@, True)
@@ -1726,6 +1743,8 @@ if
   129@ == 4
 goto_if_false @TRUTH1_12455
 Text.PrintNow('TRU1_ZA', 4000, 1)
+148@s = 'TRU1_ZA'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 129@ = 5
 
@@ -1740,6 +1759,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(41042, 1)
 Text.PrintNow('TRU1_ZB', 4000, 1)
+148@s = 'TRU1_ZB'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 129@ = 6
 
@@ -1754,6 +1775,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @TRUTH1_12605
 Text.PrintNow('TRU1_ZC', 4000, 1)
+148@s = 'TRU1_ZC'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 129@ = 7
 
@@ -2074,6 +2097,8 @@ if
   8 > 129@
 goto_if_false @TRUTH1_14393
 Text.PrintNow('TRU1_16', 5000, 1)
+148@s = 'TRU1_16'
+gosub @TRUTH1_COOP_PRINT
 goto @TRUTH1_16379
 
 :TRUTH1_14393
@@ -2102,6 +2127,8 @@ if
 goto_if_false @TRUTH1_14548
 Char.ShutUp(49@, True)
 Text.PrintNow('TRU1_DF', 4000, 1)
+148@s = 'TRU1_DF'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 3
 
@@ -2137,6 +2164,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @TRUTH1_14727
 Text.PrintNow('TRU1_DG', 4000, 1)
+148@s = 'TRU1_DG'
+gosub @TRUTH1_COOP_PRINT
 Audio.AttachMissionAudioToChar(MissionAudioSlot.Slot1, 49@)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 6
@@ -2179,6 +2208,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @TRUTH1_14929
 Text.PrintNow('TRU1_FD', 4000, 1)
+148@s = 'TRU1_FD'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.ShutUp(59@, True)
 143@ = 10
@@ -2224,6 +2255,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @TRUTH1_15139
 Text.PrintNow('TRU1_FA', 4000, 1)
+148@s = 'TRU1_FA'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 14
 
@@ -2260,6 +2293,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @TRUTH1_15318
 Text.PrintNow('TRU1_AB', 4000, 1)
+148@s = 'TRU1_AB'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 17
 
@@ -2295,6 +2330,8 @@ if
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot1)
 goto_if_false @TRUTH1_15490
 Text.PrintNow('TRU1_AD', 4000, 1)
+148@s = 'TRU1_AD'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 20
 
@@ -2337,6 +2374,8 @@ if
 goto_if_false @TRUTH1_15692
 Char.ShutUp(38@, True)
 Text.PrintNow('TRU1_DE', 4000, 1)
+148@s = 'TRU1_DE'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 25
 
@@ -2379,6 +2418,8 @@ if
 goto_if_false @TRUTH1_15894
 Char.ShutUp(68@, True)
 Text.PrintNow('TRU1_AC', 4000, 1)
+148@s = 'TRU1_AC'
+gosub @TRUTH1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 143@ = 30
 
@@ -2514,3 +2555,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:TRUTH1_COOP_PRINT
+// the network players see the same text as the host (key in 148@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(148@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :SYN7
 script_name 'SYN7'
+Coop.EnableSyncingThisScript()
 gosub @SYN7_47
 if 
   has_deatharrest_been_executed 
@@ -85,6 +86,7 @@ $onmission = 1
 $s7_timer = 40000
 117@ = 2
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 35@ = DecisionMakerChar.Load(DecisionMakerType.Empty)
 34@ = DecisionMakerChar.Load(DecisionMakerType.Weak)
 36@ = DecisionMakerChar.Load(DecisionMakerType.Tough)
@@ -193,6 +195,7 @@ goto @SYN7_1407
 
 :SYN7_1434
 121@ = Pickup.Create(#HEALTH, 3, -2182.652, -247.3813, 36.4)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 Player.SetControl($player1, True)
 45@ = Object.Create(#WONGS_GATE, -2127.0, -80.8, 34.3281)
@@ -243,6 +246,8 @@ Task.UseMobilePhone($scplayer, True)
 :SYN7_1901
 wait 2000
 Text.PrintNow('MTG01A', 4000, 1)
+144@s = 'MTG01A'
+gosub @SYN7_COOP_PRINT
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(29400, 1)
 
@@ -401,6 +406,8 @@ Task.UseMobilePhone($scplayer, False)
 :SYN7_2690
 Streaming.MarkModelAsNoLongerNeeded(330)
 Text.PrintNow('SYN7_01', 9000, 1)
+144@s = 'SYN7_01'
+gosub @SYN7_COOP_PRINT
 113@ = 8
 
 :SYN7_2718
@@ -571,6 +578,8 @@ goto @SYN7_3657
 :SYN7_3683
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_AA', 3000, 1)
+144@s = 'SYN7_AA'
+gosub @SYN7_COOP_PRINT
 TIMERA = 0
 
 :SYN7_3710
@@ -600,6 +609,8 @@ goto @SYN7_3777
 :SYN7_3803
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_AB', 2000, 1)
+144@s = 'SYN7_AB'
+gosub @SYN7_COOP_PRINT
 TIMERA = 0
 
 :SYN7_3830
@@ -690,6 +701,8 @@ goto @SYN7_4194
 :SYN7_4220
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_AC', 3000, 1)
+144@s = 'SYN7_AC'
+gosub @SYN7_COOP_PRINT
 if 
   not Char.IsDead(37@)
 goto_if_false @SYN7_4264
@@ -772,6 +785,8 @@ goto @SYN7_4634
 :SYN7_4660
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_AD', 4000, 1)
+144@s = 'SYN7_AD'
+gosub @SYN7_COOP_PRINT
 if 
   not Char.IsDead(37@)
 goto_if_false @SYN7_4704
@@ -819,6 +834,8 @@ Char.StartFacialTalk($scplayer, 5000)
 :SYN7_4845
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_AE', 4000, 1)
+144@s = 'SYN7_AE'
+gosub @SYN7_COOP_PRINT
 TIMERB = 0
 
 :SYN7_4872
@@ -936,6 +953,8 @@ Blip.ChangeDisplay(39@, BlipDisplay.Neither)
 41@ = Blip.AddForCoord(-2128.12, -83.3848, 34.314)
 gosub @SYN7_16581
 Text.PrintNow('SYN7_03', 7000, 1)
+144@s = 'SYN7_03'
+gosub @SYN7_COOP_PRINT
 139@ = Sequence.Open()
 Task.GoToCoordAnyMeans(-1, -2128.848, -79.3918, 34.2565, 4, -1)
 Task.AchieveHeading(-1, 0.0)
@@ -982,6 +1001,8 @@ if
 goto_if_false @SYN7_6020
 gosub @SYN7_493
 Text.PrintNow('SYN7_52', 4000, 1)
+144@s = 'SYN7_52'
+gosub @SYN7_COOP_PRINT
 83@ = 1
 if 
   Blip.DoesExist(41@)
@@ -1105,6 +1126,8 @@ goto @SYN7_6819
 :SYN7_6845
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_BA', 4000, 1)
+144@s = 'SYN7_BA'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_7004
 
 :SYN7_6872
@@ -1121,6 +1144,8 @@ goto @SYN7_6885
 :SYN7_6911
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_BB', 4000, 1)
+144@s = 'SYN7_BB'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_7004
 
 :SYN7_6938
@@ -1137,6 +1162,8 @@ goto @SYN7_6951
 :SYN7_6977
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_BC', 4000, 1)
+144@s = 'SYN7_BC'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_7004
 
 :SYN7_7004
@@ -1217,6 +1244,8 @@ goto @SYN7_7730
 :SYN7_7756
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_CA', 4000, 1)
+144@s = 'SYN7_CA'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_7915
 
 :SYN7_7783
@@ -1233,6 +1262,8 @@ goto @SYN7_7796
 :SYN7_7822
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_CB', 4000, 1)
+144@s = 'SYN7_CB'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_7915
 
 :SYN7_7849
@@ -1249,6 +1280,8 @@ goto @SYN7_7862
 :SYN7_7888
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN7_CC', 4000, 1)
+144@s = 'SYN7_CC'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_7915
 
 :SYN7_7915
@@ -1299,6 +1332,8 @@ if and
   72@ == 0
 goto_if_false @SYN7_8329
 Text.PrintNow('SYN7_35', 4000, 1)
+144@s = 'SYN7_35'
+gosub @SYN7_COOP_PRINT
 47@ = 0
 
 :SYN7_8255
@@ -1323,6 +1358,8 @@ if
   Char.LocateAnyMeans3D($scplayer, 0, -2181.76, -209.4146, 35.5234, 4.0, 4.0, 4.0)
 goto_if_false @SYN7_8444
 Text.PrintNow('SYN7_34', 6000, 1)
+144@s = 'SYN7_34'
+gosub @SYN7_COOP_PRINT
 Blip.Remove(70@)
 71@ = Blip.AddForCoord(-2184.059, -263.4215, 35.5234)
 48@ = 3
@@ -1332,6 +1369,8 @@ if
   Char.LocateAnyMeans3D($scplayer, 0, -2184.983, -218.1104, 35.5234, 4.0, 4.0, 4.0)
 goto_if_false @SYN7_8540
 Text.PrintNow('SYN7_34', 6000, 1)
+144@s = 'SYN7_34'
+gosub @SYN7_COOP_PRINT
 Blip.Remove(70@)
 71@ = Blip.AddForCoord(-2184.059, -263.4215, 35.5234)
 48@ = 3
@@ -1498,6 +1537,8 @@ Task.PlayAnim(64@, "POINT_LOOP", "ON_LOOKERS", 8.0, False, False, False, False, 
 
 :SYN7_10011
 Text.PrintNow('SYN7_37', 4000, 1)
+144@s = 'SYN7_37'
+gosub @SYN7_COOP_PRINT
 Game.SetWantedMultiplier(0.0)
 wait 4000
 gosub @SYN7_16581
@@ -1740,6 +1781,8 @@ goto @SYN7_15914
 
 :SYN7_12118
 Text.PrintNow('SYN7_23', 4000, 1)
+144@s = 'SYN7_23'
+gosub @SYN7_COOP_PRINT
 48@ = 5
 
 :SYN7_12141
@@ -1836,6 +1879,8 @@ goto_if_false @SYN7_12714
 TIMERA = 0
 79@ = 1
 Text.PrintNow('SYN7_13', 3000, 1)
+144@s = 'SYN7_13'
+gosub @SYN7_COOP_PRINT
 
 :SYN7_12714
 if and
@@ -1856,6 +1901,8 @@ Blip.SetAsFriendly(107@, True)
 Blip.ChangeDisplay(81@, BlipDisplay.Neither)
 Blip.Remove(41@)
 Text.PrintNow('SYN7_38', 5000, 1)
+144@s = 'SYN7_38'
+gosub @SYN7_COOP_PRINT
 79@ = 2
 108@ = Char.Create(24, 48, -2107.37, -146.9669, 34.3273)
 Char.SetHeading(108@, 174.6227)
@@ -1948,6 +1995,8 @@ Blip.Remove(107@)
 48@ = 6
 82@ = Blip.AddForCoord(-2029.603, 156.7249, 27.8429)
 Text.PrintNow('SYN7_39', 6000, 1)
+144@s = 'SYN7_39'
+gosub @SYN7_COOP_PRINT
 
 :SYN7_13432
 if or
@@ -2024,6 +2073,8 @@ if
   not Char.IsInCar($scplayer, 38@)
 goto_if_false @SYN7_14139
 Text.PrintNow('SYN7_32', 100, 1)
+144@s = 'SYN7_32'
+gosub @SYN7_COOP_PRINT
 if 
   49@ == 0
 goto_if_false @SYN7_14132
@@ -2082,6 +2133,8 @@ if and
   4 > 48@
 goto_if_false @SYN7_14292
 Text.PrintNow('SYN7_36', 4000, 1)
+144@s = 'SYN7_36'
+gosub @SYN7_COOP_PRINT
 goto @SYN7_15914
 
 :SYN7_14292
@@ -2094,6 +2147,8 @@ if
   48@ <> 6
 goto_if_false @SYN7_14356
 Text.PrintNow('SYN7_53', 4000, 1)
+144@s = 'SYN7_53'
+gosub @SYN7_COOP_PRINT
 
 :SYN7_14356
 if 
@@ -2456,3 +2511,13 @@ Text.ClearThisPrint(127@s)
 :SYN7_17058
 return 
 
+:SYN7_COOP_PRINT
+// the network players see the same text as the host (key in 144@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(144@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :CAT1
 script_name 'CAT1'
+Coop.EnableSyncingThisScript()
 gosub @CAT1_47
 if 
   has_deatharrest_been_executed 
@@ -2604,6 +2605,8 @@ if
   147@ > 30000
 goto_if_false @CAT1_16585
 Text.PrintNow('CAT108', 7000, 1)
+174@s = 'CAT108'
+gosub @CAT1_COOP_PRINT
 147@ = 0
 
 :CAT1_16585
@@ -2639,6 +2642,8 @@ if
   Char.IsDead($catalina)
 goto_if_false @CAT1_16841
 Text.PrintNow('LOSE2', 5000, 1)
+174@s = 'LOSE2'
+gosub @CAT1_COOP_PRINT
 37@ = 1
 
 :CAT1_16841
@@ -2847,6 +2852,8 @@ Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Char.Delete($catalina)
 Text.PrintNow('LOSE', 5000, 1)
+174@s = 'LOSE'
+gosub @CAT1_COOP_PRINT
 37@ = 1
 return 
 
@@ -2857,6 +2864,8 @@ goto_if_false @CAT1_18227
 Game.SetCreateRandomGangMembers(True)
 94@ = Blip.AddForCoord($catX, $catY, $catZ)
 Text.PrintNow('CAT112', 7000, 1)
+174@s = 'CAT112'
+gosub @CAT1_COOP_PRINT
 World.SetPedDensityMultiplier(1.0)
 World.SetCarDensityMultiplier(1.0)
 150@ = 0
@@ -3956,6 +3965,8 @@ if
   not Char.IsGroupMember($catalina, $Players_Group)
 goto_if_false @CAT1_25779
 Text.Print('LEFTC', 4000, 1)
+174@s = 'LEFTC'
+gosub @CAT1_COOP_PRINT
 if 
   not Blip.DoesExist(87@)
 goto_if_false @CAT1_25758
@@ -4027,6 +4038,8 @@ if
   Char.IsDead($catalina)
 goto_if_false @CAT1_26082
 Text.PrintNow('LOSE2', 5000, 1)
+174@s = 'LOSE2'
+gosub @CAT1_COOP_PRINT
 37@ = 1
 
 :CAT1_26082
@@ -5008,3 +5021,13 @@ return
 //-------------Mission 42---------------
 // Originally: Small Town Bank
 
+:CAT1_COOP_PRINT
+// the network players see the same text as the host (key in 174@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(174@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

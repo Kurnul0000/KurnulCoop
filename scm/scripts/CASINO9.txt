@@ -3,6 +3,7 @@
 
 :CASINO9
 script_name 'CASINO9'
+Coop.EnableSyncingThisScript()
 gosub @CASINO9_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :CASINO9_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Text.LoadMissionText('CASINO9')
 Char.SetCoordinates($scplayer, 2175.412, 1681.548, 9.8203)
@@ -71,6 +73,7 @@ goto @CASINO9_270
 
 :CASINO9_294
 Cutscene.Start
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :CASINO9_303
@@ -130,6 +133,8 @@ Camera.SetBehindPlayer
 Restart.SetRespawnPointForDurationOfMission(1581.374, 1768.996, 9.8203)
 Camera.DoFade(1, 500)
 Text.PrintNow('CAS9_08', 8500, 1)
+238@s = 'CAS9_08'
+gosub @CASINO9_COOP_PRINT
 43@ = Blip.AddForCoord(1707.828, 1606.639, 9.055)
 50@ = 0
 36@ = 0
@@ -162,6 +167,8 @@ Car.SetHeading(34@, 270.0)
 35@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(35@, True)
 Text.PrintNow('CAS9_09', 6000, 1)
+238@s = 'CAS9_09'
+gosub @CASINO9_COOP_PRINT
 47@ += 1
 
 :CASINO9_868
@@ -184,6 +191,8 @@ if
   36@ == 0
 goto_if_false @CASINO9_988
 Text.PrintNow('CAS9_50', 8000, 1)
+238@s = 'CAS9_50'
+gosub @CASINO9_COOP_PRINT
 36@ += 1
 
 :CASINO9_988
@@ -237,6 +246,8 @@ set_var_float_to_lvar_float $y = 60@
 $y -= 1.0
 48@ = Checkpoint.Create(59@, 60@, 61@, 59@, $y, 61@, 3, 3.0)
 Text.PrintNow('CAS9_51', 8000, 1)
+238@s = 'CAS9_51'
+gosub @CASINO9_COOP_PRINT
 39@ += 1
 
 :CASINO9_1377
@@ -286,6 +297,8 @@ if
   not Blip.DoesExist(35@)
 goto_if_false @CASINO9_1704
 Text.PrintNow('CAS9_04', 8000, 1)
+238@s = 'CAS9_04'
+gosub @CASINO9_COOP_PRINT
 35@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(35@, True)
 Blip.Remove(43@)
@@ -1893,6 +1906,8 @@ Camera.DoFade(1, 100)
 234@ = 1
 Game.SetMaxWantedLevel(6)
 Text.PrintNow('CAS9_41', 8000, 1)
+238@s = 'CAS9_41'
+gosub @CASINO9_COOP_PRINT
 
 :CASINO9_11894
 wait 0
@@ -1907,6 +1922,8 @@ if
 goto_if_false @CASINO9_12001
 Text.ClearPrints
 Text.PrintNow('CAS9_41', 8000, 1)
+238@s = 'CAS9_41'
+gosub @CASINO9_COOP_PRINT
 Blip.Remove(43@)
 43@ = Blip.AddForCoord(1476.219, 1463.623, 9.8203)
 233@ = 1
@@ -1920,6 +1937,8 @@ if
 goto_if_false @CASINO9_12071
 Text.ClearPrints
 Text.PrintNow('IN_VEH', 8000, 1)
+238@s = 'IN_VEH'
+gosub @CASINO9_COOP_PRINT
 Blip.Remove(43@)
 43@ = Blip.AddForCar(38@)
 Blip.SetAsFriendly(43@, True)
@@ -2056,3 +2075,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:CASINO9_COOP_PRINT
+// the network players see the same text as the host (key in 238@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(238@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

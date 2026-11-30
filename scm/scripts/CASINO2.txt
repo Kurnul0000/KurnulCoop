@@ -3,6 +3,7 @@
 
 :CASINO2
 script_name 'CASINO2'
+Coop.EnableSyncingThisScript()
 gosub @CASINO2_47
 if 
   has_deatharrest_been_executed 
@@ -56,6 +57,7 @@ Camera.SetFadingColor(0, 0, 0)
 167@ = 779.3841
 173@ = 8.0929
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 53@ = DecisionMakerChar.Load(DecisionMakerType.Weak)
 127@ = DecisionMakerChar.Load(DecisionMakerType.Empty)
@@ -138,6 +140,7 @@ goto @CASINO2_819
 
 :CASINO2_846
 Camera.SetFadingColor(0, 0, 0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 Player.SetControl($player1, True)
 182@ = Char.Create(4, 260, 819.707, 857.8054, 11.0547)
@@ -149,6 +152,8 @@ Object.SetHeading(60@, 0.0)
 Object.SetHeading(61@, 45.0)
 186@ = Blip.AddForCoord(811.1817, 843.9733, 8.9859)
 Text.PrintNow('PD_16', 8000, 1)
+272@s = 'PD_16'
+gosub @CASINO2_COOP_PRINT
 191@ = Object.Create(#GUNBOX, 600.8789, 826.5641, -44.2392)
 Object.SetHeading(191@, 131.8763)
 191@ = Object.Create(#GUNBOX, 599.4742, 827.0499, -44.2844)
@@ -551,6 +556,8 @@ Camera.PointAtPoint(775.4211, 837.4819, 7.0403, SwitchType.JumpCut)
 wait 500
 gosub @CASINO2_18063
 Text.PrintNow('PD_01', 4500, 1)
+272@s = 'PD_01'
+gosub @CASINO2_COOP_PRINT
 TIMERA = 0
 
 :CASINO2_5029
@@ -571,6 +578,8 @@ Streaming.LoadSceneInDirection(610.9529, 869.6495, -40.7211, 77.0)
 Camera.SetFixedPosition(610.9529, 869.6495, -40.7211, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(610.0316, 870.0207, -40.8371, SwitchType.JumpCut)
 Text.PrintNow('PD_20', 5000, 1)
+272@s = 'PD_20'
+gosub @CASINO2_COOP_PRINT
 TIMERA = 0
 
 :CASINO2_5179
@@ -614,6 +623,8 @@ goto @CASINO2_5277
 Camera.SetFixedPosition(664.9276, 918.5754, -40.8955, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(663.9788, 918.2599, -40.9078, SwitchType.JumpCut)
 Text.PrintNow('PD_21', 4000, 1)
+272@s = 'PD_21'
+gosub @CASINO2_COOP_PRINT
 if 
   not Char.IsDead(46@)
 goto_if_false @CASINO2_5450
@@ -639,6 +650,8 @@ goto @CASINO2_5457
 Camera.SetFixedPosition(661.5589, 921.2776, -40.5538, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(661.9819, 920.3747, -40.6291, SwitchType.JumpCut)
 Text.PrintNow('PD_27', 6000, 1)
+272@s = 'PD_27'
+gosub @CASINO2_COOP_PRINT
 TIMERA = 0
 
 :CASINO2_5585
@@ -842,6 +855,8 @@ goto @CASINO2_6911
 Camera.SetFixedPosition(772.3265, 828.7196, 5.8497, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(773.1074, 829.3431, 5.8867, SwitchType.JumpCut)
 Text.PrintNow('PD_10', 3500, 1)
+272@s = 'PD_10'
+gosub @CASINO2_COOP_PRINT
 TIMERA = 0
 
 :CASINO2_7039
@@ -905,6 +920,8 @@ goto @CASINO2_7203
 Camera.SetFixedPosition(587.0494, 883.9788, -44.1279, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(586.0945, 883.6844, -44.1663, SwitchType.JumpCut)
 Text.PrintNow('PD_11', 4000, 1)
+272@s = 'PD_11'
+gosub @CASINO2_COOP_PRINT
 TIMERA = 0
 
 :CASINO2_7331
@@ -1096,6 +1113,8 @@ return
 TIMERB = 0
 Text.ClearPrints
 Text.PrintNow('PD_26', 7000, 1)
+272@s = 'PD_26'
+gosub @CASINO2_COOP_PRINT
 
 :CASINO2_8522
 if 
@@ -1196,6 +1215,8 @@ if and
   81@ == 0
 goto_if_false @CASINO2_9046
 Text.PrintNow('PD_33', 4000, 1)
+272@s = 'PD_33'
+gosub @CASINO2_COOP_PRINT
 goto @CASINO2_16369
 
 :CASINO2_9046
@@ -1239,6 +1260,8 @@ goto @CASINO2_9232
 :CASINO2_9266
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('CAS2_BE', 2000, 1)
+272@s = 'CAS2_BE'
+gosub @CASINO2_COOP_PRINT
 wait 1000
 TIMERA = 0
 
@@ -1287,6 +1310,8 @@ gosub @CASINO2_18002
 
 :CASINO2_9512
 Text.PrintNow('PD_19', 4000, 1)
+272@s = 'PD_19'
+gosub @CASINO2_COOP_PRINT
 goto @CASINO2_16369
 
 :CASINO2_9535
@@ -1654,6 +1679,8 @@ if
   225@ == 0
 goto_if_false @CASINO2_11697
 Text.PrintNow('PD_29', 4000, 1)
+272@s = 'PD_29'
+gosub @CASINO2_COOP_PRINT
 225@ = 1
 
 :CASINO2_11697
@@ -1682,6 +1709,8 @@ if and
   not Char.IsInModel($scplayer, 486)
 goto_if_false @CASINO2_12001
 Text.PrintNow('PD_02', 4000, 1)
+272@s = 'PD_02'
+gosub @CASINO2_COOP_PRINT
 36@ = 1
 
 :CASINO2_12001
@@ -1728,6 +1757,8 @@ Task.KillCharOnFoot(50@, $scplayer)
 
 :CASINO2_12300
 Text.PrintNow('PD_12', 4000, 1)
+272@s = 'PD_12'
+gosub @CASINO2_COOP_PRINT
 81@ = 1
 126@ = 5
 
@@ -1746,6 +1777,8 @@ goto_if_false @CASINO2_12457
 Blip.ChangeDisplay(132@, BlipDisplay.BlipOnly)
 174@ = Checkpoint.Create(138@, 144@, 150@, 156@, 162@, 168@, 0, 4.0)
 Text.PrintNow('PD_23', 4000, 1)
+272@s = 'PD_23'
+gosub @CASINO2_COOP_PRINT
 203@ = 1
 
 :CASINO2_12457
@@ -1768,6 +1801,8 @@ if
   255@ == 1
 goto_if_false @CASINO2_12565
 Text.PrintNow('PD_X', 4000, 1)
+272@s = 'PD_X'
+gosub @CASINO2_COOP_PRINT
 255@ = 0
 
 :CASINO2_12565
@@ -1902,6 +1937,8 @@ if
   226@ == 0
 goto_if_false @CASINO2_13534
 Text.PrintNow('PD_28', 7000, 1)
+272@s = 'PD_28'
+gosub @CASINO2_COOP_PRINT
 226@ = 1
 
 :CASINO2_13534
@@ -1942,6 +1979,8 @@ if
   258@ == 0
 goto_if_false @CASINO2_13814
 Text.PrintNow('PD_34', 4000, 1)
+272@s = 'PD_34'
+gosub @CASINO2_COOP_PRINT
 
 :CASINO2_13814
 if and
@@ -1965,6 +2004,8 @@ if and
   79@ == 1
 goto_if_false @CASINO2_13964
 Text.PrintNow('PD_22', 4000, 1)
+272@s = 'PD_22'
+gosub @CASINO2_COOP_PRINT
 79@ = 2
 
 :CASINO2_13964
@@ -1983,6 +2024,8 @@ if
   Car.IsDead(223@)
 goto_if_false @CASINO2_14061
 Text.PrintNow('PD_30', 4000, 1)
+272@s = 'PD_30'
+gosub @CASINO2_COOP_PRINT
 goto @CASINO2_16369
 
 :CASINO2_14061
@@ -1990,6 +2033,8 @@ if
   Char.IsDead(224@)
 goto_if_false @CASINO2_14100
 Text.PrintNow('PD_31', 4000, 1)
+272@s = 'PD_31'
+gosub @CASINO2_COOP_PRINT
 goto @CASINO2_16369
 
 :CASINO2_14100
@@ -2082,6 +2127,8 @@ Task.PlayAnim($scplayer, "IDLE_CHAT", "PED", 1.0, False, False, False, False, -1
 
 :CASINO2_14835
 Text.PrintNow('CAS2_CA', 4000, 1)
+272@s = 'CAS2_CA'
+gosub @CASINO2_COOP_PRINT
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(7420, 1)
 
@@ -2105,6 +2152,8 @@ goto @CASINO2_14899
 
 :CASINO2_14925
 Text.PrintNow('CAS2_CB', 4000, 1)
+272@s = 'CAS2_CB'
+gosub @CASINO2_COOP_PRINT
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.LoadMissionAudio(7421, 1)
 
@@ -2292,6 +2341,8 @@ if
   226@ == 0
 goto_if_false @CASINO2_15926
 Text.PrintNow('PD_28', 4000, 1)
+272@s = 'PD_28'
+gosub @CASINO2_COOP_PRINT
 226@ = 1
 
 :CASINO2_15926
@@ -2311,6 +2362,8 @@ if
   41@ == 1
 goto_if_false @CASINO2_15999
 Text.Print('CAS4_AD', 4000, 1)
+272@s = 'CAS4_AD'
+gosub @CASINO2_COOP_PRINT
 
 :CASINO2_15999
 42@ = 1
@@ -2322,6 +2375,8 @@ if
 goto_if_false @CASINO2_16073
 gosub @CASINO2_15947
 Text.Print('PD_05', 4000, 1)
+272@s = 'PD_05'
+gosub @CASINO2_COOP_PRINT
 if 
   not Char.IsDead($scplayer)
 goto_if_false @CASINO2_16073
@@ -2332,6 +2387,8 @@ if
   34@ == 1
 goto_if_false @CASINO2_16131
 Text.PrintNow('PD_06', 4000, 1)
+272@s = 'PD_06'
+gosub @CASINO2_COOP_PRINT
 if 
   not Char.IsDead($scplayer)
 goto_if_false @CASINO2_16131
@@ -2342,6 +2399,8 @@ if
   34@ == 2
 goto_if_false @CASINO2_16189
 Text.PrintNow('PD_07', 4000, 1)
+272@s = 'PD_07'
+gosub @CASINO2_COOP_PRINT
 if 
   not Char.IsDead($scplayer)
 goto_if_false @CASINO2_16189
@@ -2352,6 +2411,8 @@ if
   34@ == 3
 goto_if_false @CASINO2_16266
 Text.PrintNow('PD_08', 4000, 1)
+272@s = 'PD_08'
+gosub @CASINO2_COOP_PRINT
 if 
   not Char.IsDead($scplayer)
 goto_if_false @CASINO2_16247
@@ -2383,6 +2444,8 @@ goto_if_false @CASINO2_16328
 return 
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 Text.PrintNow('PD_09', 4000, 1)
+272@s = 'PD_09'
+gosub @CASINO2_COOP_PRINT
 wait 4000
 return 
 
@@ -2909,6 +2972,8 @@ Task.PlayAnim($scplayer, "IDLE_CHAT", "PED", 1.0, False, False, False, False, -1
 
 :CASINO2_19823
 Text.PrintNow('PD_32', 4000, 1)
+272@s = 'PD_32'
+gosub @CASINO2_COOP_PRINT
 wait 1000
 TIMERA = 0
 
@@ -3058,3 +3123,13 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot3)
 :CASINO2_20503
 return 
 
+:CASINO2_COOP_PRINT
+// the network players see the same text as the host (key in 272@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(272@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

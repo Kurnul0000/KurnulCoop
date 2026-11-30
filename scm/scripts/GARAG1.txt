@@ -3,6 +3,7 @@
 
 :GARAG1
 script_name 'GARAG1'
+Coop.EnableSyncingThisScript()
 gosub @GARAG1_47
 if 
   has_deatharrest_been_executed 
@@ -17,6 +18,7 @@ terminate_this_script
 $onmission = 1
 Weather.ForceNow(WeatherType.SunnySf)
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('GARAGE1')
 Player.SetControl($player1, False)
 Camera.DoFade(0, 1000)
@@ -623,6 +625,8 @@ goto_if_false @GARAG1_5345
 127@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(127@, True)
 Text.PrintNow('GAR1_22', 5000, 1)
+352@s = 'GAR1_22'
+gosub @GARAG1_COOP_PRINT
 
 :GARAG1_4928
 if 
@@ -647,6 +651,8 @@ if
   Car.IsDead(34@)
 goto_if_false @GARAG1_5114
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -662,6 +668,8 @@ if
   Char.IsDead(93@)
 goto_if_false @GARAG1_5204
 Text.PrintNow('GAR1_17', 5000, 1)
+352@s = 'GAR1_17'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -678,6 +686,8 @@ if
 goto_if_false @GARAG1_5285
 Car.Explode(34@)
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -697,6 +707,8 @@ goto @GARAG1_5377
 
 :GARAG1_5345
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 110@ = 1
 return 
@@ -819,6 +831,8 @@ goto @GARAG1_6228
 
 :GARAG1_6196
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 110@ = 1
 return 
@@ -1613,6 +1627,8 @@ goto @GARAG1_11687
 
 :GARAG1_11655
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 102@ = 0
 110@ = 1
 return 
@@ -1635,6 +1651,8 @@ goto @GARAG1_11783
 
 :GARAG1_11751
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 102@ = 0
 110@ = 1
 return 
@@ -2382,6 +2400,8 @@ goto @GARAG1_16501
 
 :GARAG1_16469
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 103@ = 0
 110@ = 1
 return 
@@ -2559,6 +2579,8 @@ goto @GARAG1_17488
 
 :GARAG1_17514
 Text.PrintNow('GAR1_PH', 10000, 1)
+352@s = 'GAR1_PH'
+gosub @GARAG1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :GARAG1_17534
@@ -3168,6 +3190,8 @@ goto @GARAG1_21335
 
 :GARAG1_21361
 Text.PrintNow('TRUX_AC', 10000, 1)
+352@s = 'TRUX_AC'
+gosub @GARAG1_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :GARAG1_21381
@@ -3201,6 +3225,8 @@ goto @GARAG1_21565
 
 :GARAG1_21505
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -3215,6 +3241,8 @@ if
 goto_if_false @GARAG1_21646
 Car.Explode(34@)
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -3267,6 +3295,8 @@ goto @GARAG1_21936
 
 :GARAG1_21876
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -3283,6 +3313,8 @@ goto @GARAG1_22003
 
 :GARAG1_21950
 Text.PrintNow('GAR1_07', 5000, 1)
+352@s = 'GAR1_07'
+gosub @GARAG1_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -3314,6 +3346,8 @@ goto_if_false @GARAG1_22161
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_18', 5000, 1)
+352@s = 'GAR1_18'
+gosub @GARAG1_COOP_PRINT
 
 :GARAG1_22161
 if 
@@ -3343,6 +3377,8 @@ goto_if_false @GARAG1_22352
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_19', 5000, 1)
+352@s = 'GAR1_19'
+gosub @GARAG1_COOP_PRINT
 
 :GARAG1_22352
 goto @GARAG1_22384
@@ -3384,6 +3420,8 @@ goto_if_false @GARAG1_22593
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_20', 5000, 1)
+352@s = 'GAR1_20'
+gosub @GARAG1_COOP_PRINT
 
 :GARAG1_22593
 goto @GARAG1_22625
@@ -3425,6 +3463,8 @@ goto_if_false @GARAG1_22834
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_21', 5000, 1)
+352@s = 'GAR1_21'
+gosub @GARAG1_COOP_PRINT
 
 :GARAG1_22834
 goto @GARAG1_22866
@@ -3447,6 +3487,8 @@ goto_if_false @GARAG1_22949
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_17', 5000, 1)
+352@s = 'GAR1_17'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_22949
@@ -3467,6 +3509,8 @@ goto_if_false @GARAG1_23068
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_14', 5000, 1)
+352@s = 'GAR1_14'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23068
@@ -3481,6 +3525,8 @@ goto_if_false @GARAG1_23151
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_14', 5000, 1)
+352@s = 'GAR1_14'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23151
@@ -3498,6 +3544,8 @@ goto_if_false @GARAG1_23252
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_14', 5000, 1)
+352@s = 'GAR1_14'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23252
@@ -3515,6 +3563,8 @@ goto_if_false @GARAG1_23353
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_15', 5000, 1)
+352@s = 'GAR1_15'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23353
@@ -3529,6 +3579,8 @@ goto_if_false @GARAG1_23436
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_15', 5000, 1)
+352@s = 'GAR1_15'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23436
@@ -3546,6 +3598,8 @@ goto_if_false @GARAG1_23537
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_14', 5000, 1)
+352@s = 'GAR1_14'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23537
@@ -3563,6 +3617,8 @@ goto_if_false @GARAG1_23638
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_16', 5000, 1)
+352@s = 'GAR1_16'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23638
@@ -3581,6 +3637,8 @@ Char.SetCollision(96@, True)
 Char.SetHealth(96@, 0)
 110@ = 1
 Text.PrintNow('GAR1_16', 5000, 1)
+352@s = 'GAR1_16'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23728
@@ -3599,6 +3657,8 @@ Char.SetCollision(96@, True)
 Char.SetHealth(96@, 0)
 110@ = 1
 Text.PrintNow('GAR1_16', 5000, 1)
+352@s = 'GAR1_16'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23815
@@ -3616,6 +3676,8 @@ goto_if_false @GARAG1_23916
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_14', 5000, 1)
+352@s = 'GAR1_14'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23916
@@ -3630,6 +3692,8 @@ goto_if_false @GARAG1_23999
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_16', 5000, 1)
+352@s = 'GAR1_16'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_23999
@@ -3648,6 +3712,8 @@ goto_if_false @GARAG1_24107
 107@ = 0
 110@ = 1
 Text.PrintNow('GAR1_14', 5000, 1)
+352@s = 'GAR1_14'
+gosub @GARAG1_COOP_PRINT
 return 
 
 :GARAG1_24107
@@ -3842,3 +3908,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:GARAG1_COOP_PRINT
+// the network players see the same text as the host (key in 352@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(352@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

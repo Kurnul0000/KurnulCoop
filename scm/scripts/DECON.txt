@@ -3,6 +3,7 @@
 
 :DECON
 script_name 'DECON'
+Coop.EnableSyncingThisScript()
 gosub @DECON_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DECON_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 34@ = 0
 35@ = 0
@@ -607,6 +609,7 @@ add_float_lvar_to_float_var $z += 52@
 $heading = Math.GetHeadingFromVector2D(50@, 51@)
 Streaming.LoadSceneInDirection($x, $y, $z, $heading)
 Streaming.LoadAllModelsNow
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :DECON_4302
@@ -618,6 +621,8 @@ goto @DECON_4302
 
 :DECON_4326
 Text.PrintNow('GAR2_01', 5000, 1)
+192@s = 'GAR2_01'
+gosub @DECON_COOP_PRINT
 TIMERA = 0
 35@ += 1
 
@@ -676,6 +681,8 @@ Sequence.Clear(49@)
 
 :DECON_4813
 Text.PrintNow('GAR2_02', 5000, 1)
+192@s = 'GAR2_02'
+gosub @DECON_COOP_PRINT
 TIMERA = 0
 35@ += 1
 
@@ -734,6 +741,8 @@ goto @DECON_5186
 
 :DECON_5210
 Text.Print('GAR2_05', 5000, 1)
+192@s = 'GAR2_05'
+gosub @DECON_COOP_PRINT
 35@ += 1
 TIMERA = 0
 
@@ -827,6 +836,8 @@ if
   TIMERA > 0
 goto_if_false @DECON_5843
 Text.PrintNow('GAR2_19', 10000, 1)
+192@s = 'GAR2_19'
+gosub @DECON_COOP_PRINT
 35@ += 1
 TIMERB = 30000
 63@ = 0
@@ -914,6 +925,8 @@ World.CreateEmergencyServicesCar(597, -2039.255, 232.481, 33.9528)
 World.CreateEmergencyServicesCar(597, -2038.185, 254.2709, 34.0893)
 37@ = 1
 Text.PrintNow('GAR2_40', 5000, 1)
+192@s = 'GAR2_40'
+gosub @DECON_COOP_PRINT
 
 :DECON_6325
 if 
@@ -946,30 +959,40 @@ if
   140@ == 1
 goto_if_false @DECON_6507
 Text.PrintNow('GAR2_29', 7000, 1)
+192@s = 'GAR2_29'
+gosub @DECON_COOP_PRINT
 
 :DECON_6507
 if 
   140@ == 2
 goto_if_false @DECON_6541
 Text.PrintNow('GAR2_30', 7000, 1)
+192@s = 'GAR2_30'
+gosub @DECON_COOP_PRINT
 
 :DECON_6541
 if 
   140@ == 3
 goto_if_false @DECON_6575
 Text.PrintNow('GAR2_31', 7000, 1)
+192@s = 'GAR2_31'
+gosub @DECON_COOP_PRINT
 
 :DECON_6575
 if 
   140@ == 4
 goto_if_false @DECON_6609
 Text.PrintNow('GAR2_32', 7000, 1)
+192@s = 'GAR2_32'
+gosub @DECON_COOP_PRINT
 
 :DECON_6609
 if 
   140@ == 5
 goto_if_false @DECON_6643
 Text.PrintNow('GAR2_33', 7000, 1)
+192@s = 'GAR2_33'
+gosub @DECON_COOP_PRINT
 
 :DECON_6643
 TIMERA = 0
@@ -1374,6 +1397,8 @@ Text.ClearPrints
 Camera.SetFixedPosition(-2037.439, 244.0506, 43.8289, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2038.147, 244.4092, 43.2209, SwitchType.JumpCut)
 Text.Print('GAR2_11', 5000, 1)
+192@s = 'GAR2_11'
+gosub @DECON_COOP_PRINT
 35@ += 1
 
 :DECON_9145
@@ -1393,6 +1418,8 @@ Text.ClearPrints
 Camera.SetFixedPosition(-2031.781, 262.1947, 36.3181, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2032.476, 262.9132, 36.3398, SwitchType.JumpCut)
 Text.Print('GAR2_12', 5000, 1)
+192@s = 'GAR2_12'
+gosub @DECON_COOP_PRINT
 TIMERA = 0
 35@ += 1
 
@@ -1516,6 +1543,8 @@ Blip.ChangeColor(125@, BlipColor.Red)
 :DECON_9830
 124@ = Blip.AddForCoord(-2048.644, 250.1341, 35.54)
 Text.Print('GAR2_10', 7000, 1)
+192@s = 'GAR2_10'
+gosub @DECON_COOP_PRINT
 TIMERA = 0
 63@ = 0
 65@ = 4000
@@ -1616,6 +1645,8 @@ if and
 goto_if_false @DECON_10575
 Text.ClearPrints
 Text.PrintNow('GAR2_34', 7000, 1)
+192@s = 'GAR2_34'
+gosub @DECON_COOP_PRINT
 173@ = 151001
 65@ = 0
 
@@ -1633,6 +1664,8 @@ World.CreateEmergencyServicesCar(597, -2039.255, 232.481, 33.9528)
 World.CreateEmergencyServicesCar(597, -2038.185, 254.2709, 34.0893)
 37@ = 1
 Text.PrintNow('GAR2_35', 5000, 1)
+192@s = 'GAR2_35'
+gosub @DECON_COOP_PRINT
 
 :DECON_10684
 if 
@@ -1650,6 +1683,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearPrints
 Text.PrintNow('GAR2_36', 7000, 1)
+192@s = 'GAR2_36'
+gosub @DECON_COOP_PRINT
 Blip.Remove(124@)
 Blip.Remove(125@)
 35@ += 1
@@ -1675,6 +1710,8 @@ if
   168@ <> 1
 goto_if_false @DECON_11032
 Text.PrintNow('GAR2_37', 7000, 1)
+192@s = 'GAR2_37'
+gosub @DECON_COOP_PRINT
 if 
   Blip.DoesExist(126@)
 goto_if_false @DECON_10963
@@ -1782,6 +1819,8 @@ goto @DECON_11561
 
 :DECON_11545
 Text.PrintNow('GAR2_14', 1000, 1)
+192@s = 'GAR2_14'
+gosub @DECON_COOP_PRINT
 
 :DECON_11561
 goto @DECON_11610
@@ -1791,6 +1830,8 @@ if
   TIMERA > 30000
 goto_if_false @DECON_11610
 Text.PrintNow('GAR2_20', 7000, 1)
+192@s = 'GAR2_20'
+gosub @DECON_COOP_PRINT
 TIMERA = 0
 
 :DECON_11610
@@ -1821,6 +1862,8 @@ goto_if_false @DECON_11728
 126@ = Blip.AddForCar(85@)
 Blip.SetAsFriendly(126@, True)
 Text.PrintNow('GAR2_36', 7000, 1)
+192@s = 'GAR2_36'
+gosub @DECON_COOP_PRINT
 
 :DECON_11728
 if 
@@ -1832,6 +1875,8 @@ goto_if_false @DECON_11791
 127@ = Blip.AddForCar(89@)
 Blip.SetAsFriendly(127@, True)
 Text.PrintNow('GAR2_36', 7000, 1)
+192@s = 'GAR2_36'
+gosub @DECON_COOP_PRINT
 
 :DECON_11791
 return 
@@ -2264,6 +2309,8 @@ goto_if_false @DECON_14202
 $portacabin_timer = 180000
 Hud.DisplayTimer($portacabin_timer, TimerDirection.Down)
 Text.Print('GAR2_41', 7000, 1)
+192@s = 'GAR2_41'
+gosub @DECON_COOP_PRINT
 
 :DECON_14202
 goto @DECON_14303
@@ -2299,6 +2346,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @DECON_14385
 Text.PrintNow('GAR2_39', 7000, 1)
+192@s = 'GAR2_39'
+gosub @DECON_COOP_PRINT
 167@ += 1
 
 :DECON_14385
@@ -2860,6 +2909,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @DECON_17975
 Text.PrintNow('GAR2_38', 5000, 1)
+192@s = 'GAR2_38'
+gosub @DECON_COOP_PRINT
 166@ = 1
 
 :DECON_17975
@@ -3346,3 +3397,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DECON_COOP_PRINT
+// the network players see the same text as the host (key in 192@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(192@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :SYN3
 script_name 'SYN3'
+Coop.EnableSyncingThisScript()
 gosub @SYN3_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :SYN3_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('SYN3')
 $onmission = 1
 wait 0
@@ -307,6 +309,8 @@ Car.ChangeColor(34@, 84, 84)
 Blip.SetAsFriendly(212@, True)
 Car.FreezePosition(34@, True)
 Text.PrintNow('SYN3_18', 10000, 0)
+274@s = 'SYN3_18'
+gosub @SYN3_COOP_PRINT
 
 :SYN3_1691
 wait 0
@@ -470,12 +474,15 @@ gosub @SYN3_6547
 35@ = Car.Create(468, -1830.16, -17.64, 14.79)
 Car.SetHeading(35@, 268.78)
 wait 500
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1500)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 213@ = Blip.AddForCoord(42@, 43@, 44@)
 Text.PrintNow('SYN3_1', 10000, 0)
+274@s = 'SYN3_1'
+gosub @SYN3_COOP_PRINT
 if 
   135@ <> 1
 goto_if_false @SYN3_2669
@@ -499,6 +506,8 @@ if
 goto_if_false @SYN3_2795
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('SYN3_27', 4000, 0)
+274@s = 'SYN3_27'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_2795
@@ -506,6 +515,8 @@ if
   Char.IsDead(101@)
 goto_if_false @SYN3_2834
 Text.PrintNow('SYN3_28', 4000, 0)
+274@s = 'SYN3_28'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_2834
@@ -513,6 +524,8 @@ if
   Car.IsDead(34@)
 goto_if_false @SYN3_2873
 Text.PrintNow('SYN3_19', 4000, 0)
+274@s = 'SYN3_19'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_2873
@@ -520,6 +533,8 @@ if
   Car.IsDead(36@)
 goto_if_false @SYN3_2912
 Text.PrintNow('SYN3_15', 4000, 0)
+274@s = 'SYN3_15'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_2912
@@ -527,6 +542,8 @@ if
   Char.IsDead(37@)
 goto_if_false @SYN3_2951
 Text.PrintNow('SYN3_16', 4000, 0)
+274@s = 'SYN3_16'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_2951
@@ -534,10 +551,14 @@ if
   Car.IsDead(35@)
 goto_if_false @SYN3_2990
 Text.PrintNow('SYN3_14', 4000, 0)
+274@s = 'SYN3_14'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_2990
 Text.PrintNow('SYN3_26', 7000, 0)
+274@s = 'SYN3_26'
+gosub @SYN3_COOP_PRINT
 137@ = 0
 
 :SYN3_3013
@@ -548,6 +569,8 @@ goto_if_false @SYN3_3081
 Blip.Remove(212@)
 213@ = Blip.AddForCoord(42@, 43@, 44@)
 Text.PrintNow('SYN3_1', 7000, 0)
+274@s = 'SYN3_1'
+gosub @SYN3_COOP_PRINT
 137@ = 1
 
 :SYN3_3081
@@ -569,6 +592,8 @@ Blip.SetAsFriendly(214@, True)
 
 :SYN3_3198
 Text.PrintNow('SYN3_25', 10000, 0)
+274@s = 'SYN3_25'
+gosub @SYN3_COOP_PRINT
 
 :SYN3_3214
 if and
@@ -595,6 +620,8 @@ Blip.ChangeDisplay(215@, BlipDisplay.BlipOnly)
 216@ = Blip.AddForCoord(-2007.75, 533.24, 33.91)
 Blip.SetCoordAppearance(216@, 2)
 Text.PrintNow('SYN3_2', 10000, 0)
+274@s = 'SYN3_2'
+gosub @SYN3_COOP_PRINT
 141@ = 0
 TIMERB = 0
 gosub @SYN3_6965
@@ -638,10 +665,14 @@ if
   Blip.DoesExist(247@)
 goto_if_false @SYN3_3749
 Text.PrintNow('SYN3_3', 7000, 0)
+274@s = 'SYN3_3'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_3765
 
 :SYN3_3749
 Text.PrintNow('SYN3_4', 7000, 0)
+274@s = 'SYN3_4'
+gosub @SYN3_COOP_PRINT
 
 :SYN3_3765
 141@ = 1
@@ -824,6 +855,8 @@ if and
   Car.Locate2D(36@, 0, -2007.75, 533.24, 60.0, 60.0)
 goto_if_false @SYN3_4941
 Text.PrintNow('SYN3_9', 10000, 0)
+274@s = 'SYN3_9'
+gosub @SYN3_COOP_PRINT
 206@ = 1
 
 :SYN3_4941
@@ -835,6 +868,8 @@ if and
   Car.Locate2D(36@, 0, -2079.24, 323.74, 60.0, 60.0)
 goto_if_false @SYN3_5016
 Text.PrintNow('SYN3_9', 10000, 0)
+274@s = 'SYN3_9'
+gosub @SYN3_COOP_PRINT
 207@ = 1
 
 :SYN3_5016
@@ -846,6 +881,8 @@ if and
   Car.Locate2D(36@, 0, -2149.62, 152.06, 60.0, 60.0)
 goto_if_false @SYN3_5091
 Text.PrintNow('SYN3_9', 10000, 0)
+274@s = 'SYN3_9'
+gosub @SYN3_COOP_PRINT
 208@ = 1
 
 :SYN3_5091
@@ -857,6 +894,8 @@ if and
   Car.Locate2D(36@, 0, -2169.42, 54.75, 60.0, 60.0)
 goto_if_false @SYN3_5166
 Text.PrintNow('SYN3_9', 10000, 0)
+274@s = 'SYN3_9'
+gosub @SYN3_COOP_PRINT
 209@ = 1
 
 :SYN3_5166
@@ -888,6 +927,8 @@ Car.SetCruiseSpeed(36@, 56@)
 
 :SYN3_5325
 Text.PrintNow('SYN3_5', 10000, 0)
+274@s = 'SYN3_5'
+gosub @SYN3_COOP_PRINT
 gosub @SYN3_14963
 
 :SYN3_5348
@@ -914,6 +955,8 @@ Car.SetCruiseSpeed(36@, 56@)
 
 :SYN3_5498
 Text.PrintNow('SYN3_5', 10000, 0)
+274@s = 'SYN3_5'
+gosub @SYN3_COOP_PRINT
 gosub @SYN3_14963
 
 :SYN3_5521
@@ -940,6 +983,8 @@ Car.SetCruiseSpeed(36@, 56@)
 
 :SYN3_5671
 Text.PrintNow('SYN3_7', 10000, 0)
+274@s = 'SYN3_7'
+gosub @SYN3_COOP_PRINT
 gosub @SYN3_14963
 
 :SYN3_5694
@@ -962,6 +1007,8 @@ Car.SetCruiseSpeed(36@, 56@)
 
 :SYN3_5816
 Text.PrintNow('SYN3_8', 10000, 0)
+274@s = 'SYN3_8'
+gosub @SYN3_COOP_PRINT
 gosub @SYN3_14963
 
 :SYN3_5839
@@ -1005,6 +1052,8 @@ if
   Char.IsDead(100@)
 goto_if_false @SYN3_6047
 Text.PrintNow('SYN3_27', 4000, 0)
+274@s = 'SYN3_27'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_6047
@@ -1012,6 +1061,8 @@ if
   Char.IsDead(101@)
 goto_if_false @SYN3_6086
 Text.PrintNow('SYN3_28', 4000, 0)
+274@s = 'SYN3_28'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_6086
@@ -1019,6 +1070,8 @@ if
   Car.IsDead(34@)
 goto_if_false @SYN3_6125
 Text.PrintNow('SYN3_19', 4000, 0)
+274@s = 'SYN3_19'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_6125
@@ -1029,6 +1082,8 @@ if
   Car.IsDead(36@)
 goto_if_false @SYN3_6182
 Text.PrintNow('SYN3_15', 4000, 0)
+274@s = 'SYN3_15'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_6182
@@ -1036,6 +1091,8 @@ if
   Char.IsDead(37@)
 goto_if_false @SYN3_6221
 Text.PrintNow('SYN3_16', 4000, 0)
+274@s = 'SYN3_16'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_6221
@@ -1046,6 +1103,8 @@ if
   Car.IsDead(35@)
 goto_if_false @SYN3_6278
 Text.PrintNow('SYN3_14', 4000, 0)
+274@s = 'SYN3_14'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19140
 
 :SYN3_6278
@@ -3316,22 +3375,32 @@ switch_start 103@ total_jumps 5 default_jump 1 @SYN3_18995 jumps 0 @SYN3_18880 1
 
 :SYN3_18880
 Text.PrintNow('TORX_AC', 3000, 1)
+274@s = 'TORX_AC'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19002
 
 :SYN3_18903
 Text.PrintNow('TORX_AB', 3000, 1)
+274@s = 'TORX_AB'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19002
 
 :SYN3_18926
 Text.PrintNow('TORX_AD', 3000, 1)
+274@s = 'TORX_AD'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19002
 
 :SYN3_18949
 Text.PrintNow('TORX_AA', 3000, 1)
+274@s = 'TORX_AA'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19002
 
 :SYN3_18972
 Text.PrintNow('TORX_AE', 3000, 1)
+274@s = 'TORX_AE'
+gosub @SYN3_COOP_PRINT
 goto @SYN3_19002
 
 :SYN3_18995
@@ -3451,3 +3520,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:SYN3_COOP_PRINT
+// the network players see the same text as the host (key in 274@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(274@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :MANSIO1
 script_name 'MANSIO1'
+Coop.EnableSyncingThisScript()
 gosub @MANSIO1_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :MANSIO1_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Char.SetCoordinates($scplayer, 2175.412, 1681.548, 9.8203)
 Char.SetHeading($scplayer, 90.0)
@@ -100,6 +102,7 @@ goto @MANSIO1_493
 :MANSIO1_523
 skip_cutscene_start_internal @MANSIO1_703
 97@ = 1600.0
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :MANSIO1_547
@@ -1157,6 +1160,8 @@ Pad.SetPlayerFireButton($player1, True)
 Hud.DisplayRadar(True)
 Hud.Display(True)
 Text.PrintNow('MAN1_03', 8000, 1)
+534@s = 'MAN1_03'
+gosub @MANSIO1_COOP_PRINT
 47@ = Blip.AddForCoord(1290.491, -788.3314, 95.4531)
 157@ += 1
 
@@ -1212,6 +1217,8 @@ goto @MANSIO1_8101
 
 :MANSIO1_8078
 Text.PrintNow('MAN1_04', 8000, 1)
+534@s = 'MAN1_04'
+gosub @MANSIO1_COOP_PRINT
 157@ = 4
 
 :MANSIO1_8101
@@ -1219,6 +1226,8 @@ goto @MANSIO1_8131
 
 :MANSIO1_8108
 Text.PrintNow('MAN1_04', 8000, 1)
+534@s = 'MAN1_04'
+gosub @MANSIO1_COOP_PRINT
 157@ = 3
 
 :MANSIO1_8131
@@ -1269,10 +1278,14 @@ if
   168@ == 0
 goto_if_false @MANSIO1_8361
 Text.PrintNow('MAN1_06', 8000, 1)
+534@s = 'MAN1_06'
+gosub @MANSIO1_COOP_PRINT
 goto @MANSIO1_8377
 
 :MANSIO1_8361
 Text.PrintNow('MAN1_05', 8000, 1)
+534@s = 'MAN1_05'
+gosub @MANSIO1_COOP_PRINT
 
 :MANSIO1_8377
 Player.ClearWantedLevel($player1)
@@ -1358,11 +1371,15 @@ if and
   210@ <> -1
 goto_if_false @MANSIO1_9051
 Text.PrintNow('MAN1_09', 8000, 1)
+534@s = 'MAN1_09'
+gosub @MANSIO1_COOP_PRINT
 157@ = 8
 goto @MANSIO1_9074
 
 :MANSIO1_9051
 Text.PrintNow('MAN1_10', 8000, 1)
+534@s = 'MAN1_10'
+gosub @MANSIO1_COOP_PRINT
 157@ = 7
 
 :MANSIO1_9074
@@ -1376,6 +1393,8 @@ if and
   210@ <> -1
 goto_if_false @MANSIO1_9143
 Text.PrintNow('MAN1_09', 8000, 1)
+534@s = 'MAN1_09'
+gosub @MANSIO1_COOP_PRINT
 157@ = 8
 
 :MANSIO1_9143
@@ -1948,10 +1967,14 @@ if and
   210@ <> -1
 goto_if_false @MANSIO1_12865
 Text.PrintNow('MAN1_07', 8000, 1)
+534@s = 'MAN1_07'
+gosub @MANSIO1_COOP_PRINT
 goto @MANSIO1_12881
 
 :MANSIO1_12865
 Text.PrintNow('MAN1_08', 8000, 1)
+534@s = 'MAN1_08'
+gosub @MANSIO1_COOP_PRINT
 
 :MANSIO1_12881
 149@(43@,3i) += 1
@@ -3956,6 +3979,8 @@ if
   515@ == 0
 goto_if_false @MANSIO1_26621
 Text.PrintNow('MAN1_21', 8000, 1)
+534@s = 'MAN1_21'
+gosub @MANSIO1_COOP_PRINT
 515@ = 1
 
 :MANSIO1_26621
@@ -4169,6 +4194,8 @@ switch_start 43@ total_jumps 4 default_jump 0 @MANSIO1_28930 jumps 0 @MANSIO1_28
 
 :MANSIO1_28283
 Text.PrintNow('MAN1_13', 8000, 1)
+534@s = 'MAN1_13'
+gosub @MANSIO1_COOP_PRINT
 415@ = 1
 set_lvar_int_to_lvar_int 416@ = 43@
 TIMERB = 0
@@ -4224,6 +4251,8 @@ goto @MANSIO1_28930
 
 :MANSIO1_28610
 Text.PrintNow('MAN1_20', 8000, 1)
+534@s = 'MAN1_20'
+gosub @MANSIO1_COOP_PRINT
 415@ = 1
 set_lvar_int_to_lvar_int 416@ = 43@
 TIMERB = 0
@@ -5306,6 +5335,8 @@ if
   515@ == 0
 goto_if_false @MANSIO1_35333
 Text.PrintNow('MAN1_21', 8000, 1)
+534@s = 'MAN1_21'
+gosub @MANSIO1_COOP_PRINT
 515@ = 1
 
 :MANSIO1_35333
@@ -5320,6 +5351,8 @@ World.SwitchEntryExit('MDDOGS', True)
 47@ = Blip.AddForCoord(1298.74, -795.9946, 1083.008)
 Blip.SetEntryExit(47@, 1258.338, -785.4264, 91.0313)
 Text.PrintNow('MAN1_22', 8000, 1)
+534@s = 'MAN1_22'
+gosub @MANSIO1_COOP_PRINT
 Char.SetCoordinates(328@, 1261.031, -815.666, 83.1484)
 Char.SetHeading(328@, 65.0097)
 Char.SetAreaVisible(328@, 0)
@@ -5635,6 +5668,8 @@ goto_if_false @MANSIO1_37517
 
 :MANSIO1_37517
 Text.PrintNow('MAN1_23', 8000, 1)
+534@s = 'MAN1_23'
+gosub @MANSIO1_COOP_PRINT
 Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 Camera.ResetNewScriptables
@@ -5741,6 +5776,8 @@ goto @MANSIO1_38000
 :MANSIO1_38024
 skip_cutscene_start_internal @MANSIO1_38115
 Text.PrintNow('MAN1_30', 7000, 1)
+534@s = 'MAN1_30'
+gosub @MANSIO1_COOP_PRINT
 TIMERA = 0
 
 :MANSIO1_38054
@@ -6020,3 +6057,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:MANSIO1_COOP_PRINT
+// the network players see the same text as the host (key in 534@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(534@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

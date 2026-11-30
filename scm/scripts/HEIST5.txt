@@ -3,6 +3,7 @@
 
 :HEIST5
 script_name 'HEIST5'
+Coop.EnableSyncingThisScript()
 gosub @HEIST5_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :HEIST5_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 39@ = 406.989
 40@ = 2516.901
@@ -149,6 +151,7 @@ Char.SetHasUsedEntryExit($scplayer, 2016.422, 1017.102, 10.0)
 Streaming.LoadScene(2030.108, 1007.929, 9.852)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 59@ = Sequence.Open()
 Task.KillCharOnFoot(-1, $scplayer)
 Sequence.Close(59@)
@@ -238,6 +241,8 @@ goto @HEIST5_1530
 :HEIST5_1554
 Player.SetControl($player1, True)
 Text.PrintNow('HM5_1', 5000, 1)
+168@s = 'HM5_1'
+gosub @HEIST5_COOP_PRINT
 38@ = Blip.AddForCoord(2616.408, 2721.367, 35.563)
 Blip.SetAsFriendly(38@, True)
 109@ = Object.Create(#MINIGUN_BASE, 2595.549, 2758.04, 22.832)
@@ -744,6 +749,8 @@ Text.ClearPrints
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_5958
@@ -776,6 +783,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_6119
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_6119
@@ -821,6 +830,8 @@ Car.SelectWeapons(118@, 1)
 Heli.AttackPlayer(118@, $player1, 50.0)
 StuckCarCheck.Add(118@, 2.0, 5000)
 Text.PrintNow('HM5_6', 12000, 1)
+168@s = 'HM5_6'
+gosub @HEIST5_COOP_PRINT
 110@ = Blip.AddForCoord(2595.549, 2758.04, 22.832)
 149@ = Sphere.Create(2596.589, 2758.158, 22.862, 1.0)
 TIMERB = 0
@@ -1035,10 +1046,14 @@ goto @HEIST5_7866
 
 :HEIST5_7843
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_7866
 Text.PrintNow('HM5_7', 8000, 1)
+168@s = 'HM5_7'
+gosub @HEIST5_COOP_PRINT
 
 :HEIST5_7882
 if 
@@ -1067,6 +1082,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_8040
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 goto @HEIST5_8117
 
@@ -1101,6 +1118,8 @@ Blip.SetAsFriendly(123@, True)
 $bankvan1_upright_value_heist5 = Car.GetUprightValue(122@)
 129@ = 1
 Text.PrintNow('HM5_8', 8000, 1)
+168@s = 'HM5_8'
+gosub @HEIST5_COOP_PRINT
 TIMERA = 0
 
 :HEIST5_8268
@@ -1122,6 +1141,8 @@ Blip.Remove(123@)
 
 :HEIST5_8354
 Text.PrintNow('HM5_9', 8000, 1)
+168@s = 'HM5_9'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 124@ = 1
 goto @HEIST5_8414
@@ -1136,6 +1157,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_8460
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 goto @HEIST5_8914
 
@@ -1189,6 +1212,8 @@ goto_if_false @HEIST5_8791
 123@ = Blip.AddForCar(122@)
 Blip.SetAsFriendly(123@, True)
 Text.PrintNow('HM5_10', 8000, 1)
+168@s = 'HM5_10'
+gosub @HEIST5_COOP_PRINT
 129@ = 1
 
 :HEIST5_8791
@@ -1215,6 +1240,8 @@ Blip.Remove(123@)
 35@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(35@, True)
 Text.PrintNow('IN_VEH', 5000, 1)
+168@s = 'IN_VEH'
+gosub @HEIST5_COOP_PRINT
 36@ = 1
 
 :HEIST5_8914
@@ -1243,6 +1270,8 @@ Blip.Remove(123@)
 
 :HEIST5_9019
 Text.PrintNow('HM5_9', 8000, 1)
+168@s = 'HM5_9'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 124@ = 1
 
@@ -1250,6 +1279,8 @@ goto @HEIST5_13717
 Streaming.MarkModelAsNoLongerNeeded(287)
 Streaming.RequestModel(117)
 Text.PrintNow('HM5_2', 5000, 1)
+168@s = 'HM5_2'
+gosub @HEIST5_COOP_PRINT
 37@ = Blip.AddForCoord(39@, 40@, 41@)
 139@ = 1
 36@ = 0
@@ -1277,6 +1308,8 @@ Blip.Remove(123@)
 
 :HEIST5_9238
 Text.PrintNow('HM5_9', 8000, 1)
+168@s = 'HM5_9'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 124@ = 1
 goto @HEIST5_9538
@@ -1316,6 +1349,8 @@ if
   142@ == 0
 goto_if_false @HEIST5_9488
 Text.PrintNow('HM5_12', 8000, 1)
+168@s = 'HM5_12'
+gosub @HEIST5_COOP_PRINT
 140@ = 1
 
 :HEIST5_9488
@@ -1338,6 +1373,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_9584
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 goto @HEIST5_10593
 
@@ -1367,6 +1404,8 @@ goto_if_false @HEIST5_9764
 Blip.Remove(37@)
 37@ = Blip.AddForCoord(39@, 40@, 41@)
 Text.PrintNow('HM5_2', 5000, 1)
+168@s = 'HM5_2'
+gosub @HEIST5_COOP_PRINT
 $blob_flag = 1
 139@ = 1
 
@@ -1397,6 +1436,8 @@ if
   TIMERA >= 10000
 goto_if_false @HEIST5_9973
 Text.PrintNow('HM5_14', 8000, 1)
+168@s = 'HM5_14'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_9973
@@ -1415,6 +1456,8 @@ Blip.Remove(123@)
 123@ = Blip.AddForCar(122@)
 Blip.SetAsFriendly(123@, True)
 Text.PrintNow('HM5_10', 8000, 1)
+168@s = 'HM5_10'
+gosub @HEIST5_COOP_PRINT
 $blob_flag = 0
 129@ = 1
 
@@ -1435,6 +1478,8 @@ Blip.Remove(37@)
 
 :HEIST5_10163
 Text.PrintNow('HM5_2', 5000, 1)
+168@s = 'HM5_2'
+gosub @HEIST5_COOP_PRINT
 $blob_flag = 1
 36@ = 0
 goto @HEIST5_10458
@@ -1450,6 +1495,8 @@ Blip.Remove(123@)
 123@ = Blip.AddForCar(122@)
 Blip.SetAsFriendly(123@, True)
 Text.PrintNow('HM5_10', 8000, 1)
+168@s = 'HM5_10'
+gosub @HEIST5_COOP_PRINT
 $blob_flag = 0
 130@, 131@, 132@ = Car.GetCoordinates(122@)
 105@, 106@, 107@ = Car.GetCoordinates(34@)
@@ -1469,6 +1516,8 @@ if
   TIMERA >= 10000
 goto_if_false @HEIST5_10444
 Text.PrintNow('HM5_14', 8000, 1)
+168@s = 'HM5_14'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_10444
@@ -1503,6 +1552,8 @@ Blip.Remove(35@)
 35@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(35@, True)
 Text.PrintNow('IN_VEH', 5000, 1)
+168@s = 'IN_VEH'
+gosub @HEIST5_COOP_PRINT
 36@ = 1
 
 :HEIST5_10593
@@ -1523,6 +1574,8 @@ goto @HEIST5_10688
 
 :HEIST5_10665
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_10688
@@ -1531,10 +1584,14 @@ goto @HEIST5_10723
 :HEIST5_10695
 Blip.Remove(123@)
 Text.PrintNow('HM5_9', 8000, 1)
+168@s = 'HM5_9'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_10723
 Text.PrintNow('HM5_13', 8000, 1)
+168@s = 'HM5_13'
+gosub @HEIST5_COOP_PRINT
 144@ = Blip.AddForCoord(145@, 146@, 147@)
 36@ = 0
 $blob_flag = 1
@@ -1554,6 +1611,8 @@ if
 goto_if_false @HEIST5_10888
 Blip.Remove(123@)
 Text.PrintNow('HM5_9', 8000, 1)
+168@s = 'HM5_9'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_10888
@@ -1561,6 +1620,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_10934
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 goto @HEIST5_11095
 
@@ -1573,6 +1634,8 @@ if
 goto_if_false @HEIST5_11020
 Blip.Remove(35@)
 Text.PrintNow('HM5_13', 8000, 1)
+168@s = 'HM5_13'
+gosub @HEIST5_COOP_PRINT
 144@ = Blip.AddForCoord(145@, 146@, 147@)
 $blob_flag = 1
 36@ = 0
@@ -1588,6 +1651,8 @@ Blip.Remove(144@)
 35@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(35@, True)
 Text.PrintNow('IN_VEH', 5000, 1)
+168@s = 'IN_VEH'
+gosub @HEIST5_COOP_PRINT
 $blob_flag = 0
 36@ = 1
 
@@ -1616,6 +1681,8 @@ goto @HEIST5_11254
 
 :HEIST5_11231
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11254
@@ -1633,6 +1700,8 @@ goto @HEIST5_11385
 
 :HEIST5_11362
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11385
@@ -1644,6 +1713,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_11444
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11444
@@ -1667,6 +1738,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_11634
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11634
@@ -1674,6 +1747,8 @@ if
   Char.IsDead(148@)
 goto_if_false @HEIST5_11673
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11673
@@ -1686,6 +1761,8 @@ goto_if_false @HEIST5_11792
 Task.GotoChar(148@, $scplayer, -1, 1.3)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('HE5_AA', 10000, 1)
+168@s = 'HE5_AA'
+gosub @HEIST5_COOP_PRINT
 Char.StartFacialTalk(148@, 999999)
 Task.PlayAnimNonInterruptable(148@, "IDLE_CHAT", "PED", 4.0, True, False, False, False, -1)
 Task.TurnCharToFaceChar($scplayer, 148@)
@@ -1693,6 +1770,8 @@ goto @HEIST5_11815
 
 :HEIST5_11792
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11815
@@ -1711,6 +1790,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearThisPrint('HE5_AA')
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_11924
@@ -1718,6 +1799,8 @@ if
   Char.IsDead(148@)
 goto_if_false @HEIST5_11970
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 goto @HEIST5_12009
 
@@ -1739,6 +1822,8 @@ goto @HEIST5_12067
 
 :HEIST5_12044
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12067
@@ -1752,6 +1837,8 @@ goto @HEIST5_12133
 
 :HEIST5_12110
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12133
@@ -1760,6 +1847,8 @@ if
 goto_if_false @HEIST5_12276
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('HE5_AB', 10000, 1)
+168@s = 'HE5_AB'
+gosub @HEIST5_COOP_PRINT
 Task.PlayAnimNonInterruptable($scplayer, "IDLE_CHAT", "PED", 4.0, True, False, False, False, -1)
 Char.StartFacialTalk($scplayer, 999999)
 if 
@@ -1770,6 +1859,8 @@ goto @HEIST5_12269
 
 :HEIST5_12246
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12269
@@ -1793,6 +1884,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_12364
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12364
@@ -1800,6 +1893,8 @@ if
   Char.IsDead(148@)
 goto_if_false @HEIST5_12403
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12403
@@ -1823,6 +1918,8 @@ if
 goto_if_false @HEIST5_12559
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('HE5_AC', 10000, 1)
+168@s = 'HE5_AC'
+gosub @HEIST5_COOP_PRINT
 Char.StartFacialTalk(148@, 999999)
 Task.PlayAnimNonInterruptable(148@, "IDLE_CHAT", "PED", 4.0, True, False, False, False, -1)
 goto @HEIST5_12601
@@ -1832,6 +1929,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearThisPrint('HE5_AC')
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12601
@@ -1847,6 +1946,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_12670
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12670
@@ -1857,6 +1958,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearThisPrint('HE5_AC')
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12728
@@ -1873,6 +1976,8 @@ goto @HEIST5_12801
 
 :HEIST5_12778
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12801
@@ -1884,6 +1989,8 @@ goto @HEIST5_12852
 
 :HEIST5_12829
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_12852
@@ -1892,6 +1999,8 @@ if
 goto_if_false @HEIST5_12941
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('HE5_AD', 10000, 1)
+168@s = 'HE5_AD'
+gosub @HEIST5_COOP_PRINT
 Task.PlayAnimNonInterruptable($scplayer, "IDLE_CHAT", "PED", 4.0, True, False, False, False, -1)
 Char.StartFacialTalk($scplayer, 999999)
 goto @HEIST5_12960
@@ -1910,6 +2019,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_13018
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_13018
@@ -1917,6 +2028,8 @@ if
   Char.IsDead(148@)
 goto_if_false @HEIST5_13057
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_13057
@@ -1943,6 +2056,8 @@ goto @HEIST5_13194
 
 :HEIST5_13171
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_13194
@@ -1959,6 +2074,8 @@ if
   Car.IsDead(34@)
 goto_if_false @HEIST5_13292
 Text.PrintNow('HM5_3', 5000, 1)
+168@s = 'HM5_3'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_13292
@@ -1966,6 +2083,8 @@ if
   Char.IsDead(148@)
 goto_if_false @HEIST5_13331
 Text.PrintNow('HM5_16', 8000, 1)
+168@s = 'HM5_16'
+gosub @HEIST5_COOP_PRINT
 goto @HEIST5_13717
 
 :HEIST5_13331
@@ -2450,6 +2569,8 @@ if
   Char.LocateOnFootChar3D($scplayer, 97@, 8.0, 8.0, 8.0, False)
 goto_if_false @HEIST5_15673
 Text.PrintNow('HE5_BA', 8000, 1)
+168@s = 'HE5_BA'
+gosub @HEIST5_COOP_PRINT
 
 :HEIST5_15673
 160@, 161@, 162@ = Char.GetCoordinates(97@)
@@ -2565,6 +2686,8 @@ if
   Char.LocateOnFootChar3D($scplayer, 97@, 8.0, 8.0, 8.0, False)
 goto_if_false @HEIST5_16324
 Text.PrintNow('HE5_BD', 8000, 1)
+168@s = 'HE5_BD'
+gosub @HEIST5_COOP_PRINT
 
 :HEIST5_16324
 Char.StartFacialTalk(97@, 999999)
@@ -3600,3 +3723,13 @@ Char.Delete(48@)
 90@ = 1
 return 
 
+:HEIST5_COOP_PRINT
+// the network players see the same text as the host (key in 168@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(168@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

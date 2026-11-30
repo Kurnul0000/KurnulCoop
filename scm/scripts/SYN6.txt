@@ -3,6 +3,7 @@
 
 :SYN6
 script_name 'SYN6'
+Coop.EnableSyncingThisScript()
 gosub @SYN6_47
 if 
   has_deatharrest_been_executed 
@@ -17,6 +18,7 @@ terminate_this_script
 $onmission = 1
 $tlf_underway = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Player.SetControl($player1, False)
 Streaming.LoadScene(-2034.255, 176.5, 27.8359)
 Camera.DoFade(0, 2000)
@@ -439,6 +441,8 @@ Task.UseMobilePhone($scplayer, False)
 Streaming.MarkModelAsNoLongerNeeded(330)
 Char.HideWeaponForScriptedCutscene($scplayer, False)
 Text.PrintNow('SYN6_01', 6000, 1)
+154@s = 'SYN6_01'
+gosub @SYN6_COOP_PRINT
 84@ = 110
 goto @SYN6_2796
 
@@ -748,6 +752,8 @@ if
 goto_if_false @SYN6_4557
 Text.ClearPrints
 Text.PrintNow('SYN6_20', 6000, 1)
+154@s = 'SYN6_20'
+gosub @SYN6_COOP_PRINT
 Blip.Remove(62@)
 if 
   not Car.IsDead(149@)
@@ -1039,6 +1045,8 @@ Camera.SetFadingColor(1, 0, 0)
 Game.SetEveryoneIgnorePlayer($player1, False)
 Hud.SwitchWidescreen(False)
 Text.PrintNow('SYN6_03', 8000, 1)
+154@s = 'SYN6_03'
+gosub @SYN6_COOP_PRINT
 Game.SetAllCarsCanBeDamaged(True)
 if 
   not Car.IsDead(149@)
@@ -1137,6 +1145,8 @@ if
   Char.LocateAnyMeansCar3D($scplayer, 149@, 40.0, 40.0, 40.0, False)
 goto_if_false @SYN6_7178
 Text.PrintNow('SYN6_07', 5000, 1)
+154@s = 'SYN6_07'
+gosub @SYN6_COOP_PRINT
 60@ += 1
 if 
   not Char.IsDead(151@)
@@ -1170,6 +1180,8 @@ if
   Car.HasBeenDamagedByChar(149@, $scplayer)
 goto_if_false @SYN6_7376
 Text.PrintNow('SYN6_07', 5000, 1)
+154@s = 'SYN6_07'
+gosub @SYN6_COOP_PRINT
 60@ += 1
 if 
   not Char.IsDead(151@)
@@ -1249,6 +1261,8 @@ goto @SYN6_7656
 
 :SYN6_7633
 Text.PrintNow('SYN6_06', 5000, 1)
+154@s = 'SYN6_06'
+gosub @SYN6_COOP_PRINT
 goto @SYN6_9151
 
 :SYN6_7656
@@ -1341,6 +1355,8 @@ if
 goto_if_false @SYN6_8171
 Text.ClearPrints
 Text.PrintNow('SYN6_12', 6000, 1)
+154@s = 'SYN6_12'
+gosub @SYN6_COOP_PRINT
 81@ = 1
 
 :SYN6_8171
@@ -1355,6 +1371,8 @@ if
 goto_if_false @SYN6_8266
 Text.ClearPrints
 Text.PrintNow('SYN6_13', 6000, 1)
+154@s = 'SYN6_13'
+gosub @SYN6_COOP_PRINT
 81@ = 0
 
 :SYN6_8266
@@ -1363,6 +1381,8 @@ if
 goto_if_false @SYN6_8322
 Text.ClearPrints
 Text.PrintNow('SYN6_08', 6000, 1)
+154@s = 'SYN6_08'
+gosub @SYN6_COOP_PRINT
 goto @SYN6_9151
 
 :SYN6_8322
@@ -1377,6 +1397,8 @@ if
 goto_if_false @SYN6_8419
 Text.ClearPrints
 Text.PrintNow('SYN6_10', 6000, 1)
+154@s = 'SYN6_10'
+gosub @SYN6_COOP_PRINT
 goto @SYN6_9151
 
 :SYN6_8419
@@ -1517,6 +1539,8 @@ Char.DetachFromCar(152@)
 :SYN6_9119
 Text.ClearPrints
 Text.PrintNow('SYN6_09', 6000, 1)
+154@s = 'SYN6_09'
+gosub @SYN6_COOP_PRINT
 goto @SYN6_9169
 
 :SYN6_9144
@@ -1565,3 +1589,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:SYN6_COOP_PRINT
+// the network players see the same text as the host (key in 154@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(154@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

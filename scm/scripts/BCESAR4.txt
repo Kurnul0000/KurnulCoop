@@ -3,6 +3,7 @@
 
 :BCESAR4
 script_name 'BCESAR4'
+Coop.EnableSyncingThisScript()
 gosub @BCESAR4_47
 if 
   has_deatharrest_been_executed 
@@ -189,6 +190,7 @@ Task.CarDriveToCoord(-1, 37@, -507.5502, -99.2875, 61.825, 10.0, DriveMode.Norma
 Sequence.Close(41@)
 Char.PerformSequence(40@, 41@)
 Sequence.Clear(41@)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 800)
 skip_cutscene_start_internal @BCESAR4_1310
 wait 10000
@@ -534,3 +536,13 @@ Camera.DoFade(0, Fade.Out)
 :BCESAR4_2805
 return 
 
+:BCESAR4_COOP_PRINT
+// the network players see the same text as the host (key in 44@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(44@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

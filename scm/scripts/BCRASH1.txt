@@ -3,6 +3,7 @@
 
 :BCRASH1
 script_name 'BCRASH1'
+Coop.EnableSyncingThisScript()
 gosub @BCRASH1_922
 if 
   has_deatharrest_been_executed 
@@ -146,6 +147,7 @@ return
 
 :BCRASH1_922
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 Text.LoadMissionText('BCRASH1')
@@ -409,6 +411,8 @@ Hud.SwitchWidescreen(False)
 Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.PrintNow('BCR1_03', 5000, 1)
+336@s = 'BCR1_03'
+gosub @BCRASH1_COOP_PRINT
 65@ = Blip.AddForCoord(98@, 101@, 104@)
 
 :BCRASH1_3584
@@ -505,6 +509,8 @@ Blip.Remove(65@)
 97@ = 140.388
 64@ = Blip.AddForCoord(95@, 96@, 97@)
 Text.PrintNow('BCR1_18', 5000, 1)
+336@s = 'BCR1_18'
+gosub @BCRASH1_COOP_PRINT
 if 
   $flag_bcr1_skip == 1
 goto_if_false @BCRASH1_4135
@@ -625,6 +631,8 @@ goto @BCRASH1_4774
 
 :BCRASH1_4798
 Text.PrintNow('BCR1_04', 3000, 1)
+336@s = 'BCR1_04'
+gosub @BCRASH1_COOP_PRINT
 Blip.Remove(64@)
 if 
   not Char.IsDead(291@)
@@ -667,6 +675,8 @@ if
   268@ > 3000
 goto_if_false @BCRASH1_5029
 Text.PrintNow('BCR1_19', 3000, 1)
+336@s = 'BCR1_19'
+gosub @BCRASH1_COOP_PRINT
 266@ = Clock.GetGameTimer()
 $bc1_cut = 3
 
@@ -681,6 +691,8 @@ if
   268@ > 3000
 goto_if_false @BCRASH1_5166
 Text.PrintNow('BCR1_20', 4000, 1)
+336@s = 'BCR1_20'
+gosub @BCRASH1_COOP_PRINT
 Camera.SetFixedPosition(-2793.092, -1510.473, 139.2297, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2793.947, -1510.945, 139.4455, SwitchType.JumpCut)
 266@ = Clock.GetGameTimer()
@@ -1214,6 +1226,8 @@ goto @BCRASH1_8313
 
 :BCRASH1_8290
 Text.PrintNow('BCR1_10', 5000, 1)
+336@s = 'BCR1_10'
+gosub @BCRASH1_COOP_PRINT
 $bc1_stage = 7
 
 :BCRASH1_8313
@@ -1299,6 +1313,8 @@ StuckCarCheck.AddWithWarp(322@, 1.0, 2000, True, True, True, 1)
 
 :BCRASH1_8873
 Text.PrintNow('BCR1_07', 4000, 1)
+336@s = 'BCR1_07'
+gosub @BCRASH1_COOP_PRINT
 if 
   not Car.IsDead(328@)
 goto_if_false @BCRASH1_8942
@@ -1307,6 +1323,8 @@ if and
   not Char.IsInAnyCar($scplayer)
 goto_if_false @BCRASH1_8942
 Text.Print('BCR1_14', 4000, 1)
+336@s = 'BCR1_14'
+gosub @BCRASH1_COOP_PRINT
 
 :BCRASH1_8942
 Player.SetControl($player1, False)
@@ -1370,6 +1388,8 @@ Hud.SwitchWidescreen(False)
 Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.PrintNow('BCR1_10', 5000, 1)
+336@s = 'BCR1_10'
+gosub @BCRASH1_COOP_PRINT
 $bc1_stage = 7
 
 :BCRASH1_9317
@@ -1397,6 +1417,8 @@ if
 goto_if_false @BCRASH1_9447
 Char.Delete(284@)
 Text.PrintNow('BCR1_09', 5000, 1)
+336@s = 'BCR1_09'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 goto @BCRASH1_9454
 
@@ -1496,6 +1518,8 @@ if
   not Char.LocateAnyMeansChar3D($scplayer, 284@, 100.0, 100.0, 100.0, False)
 goto_if_false @BCRASH1_10134
 Text.PrintNow('BCR1_12', 6000, 1)
+336@s = 'BCR1_12'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_10134
@@ -1519,6 +1543,8 @@ if
 goto_if_false @BCRASH1_10293
 Car.SetPlaybackSpeed(322@, 0.8)
 Text.PrintNow('BCR1_15', 6000, 1)
+336@s = 'BCR1_15'
+gosub @BCRASH1_COOP_PRINT
 57@ = 1
 
 :BCRASH1_10293
@@ -1587,6 +1613,8 @@ if and
   6000 > 268@
 goto_if_false @BCRASH1_10811
 Text.PrintNow('BCR1_07', 100, 1)
+336@s = 'BCR1_07'
+gosub @BCRASH1_COOP_PRINT
 
 :BCRASH1_10811
 if 
@@ -1596,6 +1624,8 @@ if
   not Char.LocateAnyMeansChar3D($scplayer, 284@, 25.0, 25.0, 25.0, False)
 goto_if_false @BCRASH1_10889
 Text.PrintNow('BCR1_12', 5000, 1)
+336@s = 'BCR1_12'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_10889
@@ -1628,6 +1658,8 @@ if
 goto_if_false @BCRASH1_11075
 Char.Delete(284@)
 Text.PrintNow('BCR1_09', 5000, 1)
+336@s = 'BCR1_09'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 goto @BCRASH1_11082
 
@@ -1683,6 +1715,8 @@ Car.LockDoors(322@, CarLock.Unlocked)
 
 :BCRASH1_11338
 Text.PrintNow('BCR1_09', 5000, 1)
+336@s = 'BCR1_09'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_11361
@@ -1742,6 +1776,8 @@ goto_if_false @BCRASH1_11700
 Blip.Remove(285@)
 285@ = Blip.AddForChar(284@)
 Text.PrintNow('BCR1_08', 5000, 1)
+336@s = 'BCR1_08'
+gosub @BCRASH1_COOP_PRINT
 $bc1_stage = 7
 
 :BCRASH1_11700
@@ -1755,6 +1791,8 @@ if
   not Char.DoesExist(284@)
 goto_if_false @BCRASH1_11775
 Text.PrintNow('BCR1_09', 5000, 1)
+336@s = 'BCR1_09'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_11775
@@ -1768,6 +1806,8 @@ if
   Char.IsHeadMissing(284@)
 goto_if_false @BCRASH1_11848
 Text.PrintNow('BCR1_09', 5000, 1)
+336@s = 'BCR1_09'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_11848
@@ -1836,12 +1876,16 @@ if
   268@ > 1000
 goto_if_false @BCRASH1_12311
 Text.PrintNow('BCR1_07', 100, 1)
+336@s = 'BCR1_07'
+gosub @BCRASH1_COOP_PRINT
 
 :BCRASH1_12311
 if 
   268@ > 15000
 goto_if_false @BCRASH1_12353
 Text.PrintNow('BCR1_12', 5000, 1)
+336@s = 'BCR1_12'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_12353
@@ -1872,6 +1916,8 @@ if
 goto_if_false @BCRASH1_12538
 66@ = Blip.AddForCoord(-2044.1, -2523.86, 31.11)
 Text.PrintNow('BCR1_17', 5000, 1)
+336@s = 'BCR1_17'
+gosub @BCRASH1_COOP_PRINT
 $bc1_stage = 8
 
 :BCRASH1_12538
@@ -1920,6 +1966,8 @@ if and
   Char.IsDead(284@)
 goto_if_false @BCRASH1_13045
 Text.PrintNow('BCR1_10', 100, 1)
+336@s = 'BCR1_10'
+gosub @BCRASH1_COOP_PRINT
 if 
   Char.DoesExist(284@)
 goto_if_false @BCRASH1_13045
@@ -1945,11 +1993,15 @@ if
   $bc1_in_water == 1
 goto_if_false @BCRASH1_13022
 Text.PrintNow('BCR1_16', 5000, 1)
+336@s = 'BCR1_16'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 goto @BCRASH1_13045
 
 :BCRASH1_13022
 Text.PrintNow('BCR1_16', 5000, 1)
+336@s = 'BCR1_16'
+gosub @BCRASH1_COOP_PRINT
 goto @BCRASH1_13511
 
 :BCRASH1_13045
@@ -1972,6 +2024,8 @@ if
   59@ == 0
 goto_if_false @BCRASH1_13192
 Text.PrintNow('BCR1_11', 5000, 1)
+336@s = 'BCR1_11'
+gosub @BCRASH1_COOP_PRINT
 Blip.Remove(285@)
 270@ = Pickup.CreateWithAmmo(367, 3, 24, -2044.1, -2523.86, 31.11)
 271@ = Blip.AddForPickup(270@)
@@ -2010,6 +2064,8 @@ if or
   not Char.LocateAnyMeansCar2D($scplayer, 328@, 50.0, 50.0, False)
 goto_if_false @BCRASH1_13425
 Text.Print('BCR1_13', 5000, 1)
+336@s = 'BCR1_13'
+gosub @BCRASH1_COOP_PRINT
 54@ = 0
 
 :BCRASH1_13425
@@ -2020,6 +2076,8 @@ if
   not Char.IsInCar($scplayer, 328@)
 goto_if_false @BCRASH1_13483
 Text.Print('BCR1_13', 5000, 1)
+336@s = 'BCR1_13'
+gosub @BCRASH1_COOP_PRINT
 54@ = 0
 
 :BCRASH1_13483
@@ -2142,3 +2200,13 @@ return
 //-------------Mission 40---------------
 // Originally: First Date
 
+:BCRASH1_COOP_PRINT
+// the network players see the same text as the host (key in 336@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(336@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

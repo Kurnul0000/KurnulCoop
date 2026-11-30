@@ -12,7 +12,9 @@ terminate_this_script
 :CATALIN_36
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 script_name 'CATALIN'
+Coop.EnableSyncingThisScript()
 wait 0
 Text.LoadMissionText('CAT')
 52@ = 0
@@ -176,6 +178,7 @@ goto @CATALIN_1236
 :CATALIN_1260
 World.ClearArea(0, 868.521, -30.0862, 63.1875, 5.8)
 Cutscene.Start
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :CATALIN_1293
@@ -998,6 +1001,8 @@ if
   237@ == 1
 goto_if_false @CATALIN_6954
 Text.PrintNow('CATLEFT', 5000, 1)
+250@s = 'CATLEFT'
+gosub @CATALIN_COOP_PRINT
 Blip.Remove(242@)
 Blip.Remove(243@)
 Blip.Remove(244@)
@@ -1051,6 +1056,8 @@ goto @CATALIN_7208
 
 :CATALIN_7185
 Text.PrintNow('CATDEAD', 5000, 1)
+250@s = 'CATDEAD'
+gosub @CATALIN_COOP_PRINT
 goto @CATALIN_7507
 
 :CATALIN_7208
@@ -1121,3 +1128,13 @@ Camera.DoFade(0, Fade.Out)
 :CATALIN_7602
 return 
 
+:CATALIN_COOP_PRINT
+// the network players see the same text as the host (key in 250@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(250@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

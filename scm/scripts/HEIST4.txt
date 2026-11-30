@@ -3,6 +3,7 @@
 
 :HEIST4
 script_name 'HEIST4'
+Coop.EnableSyncingThisScript()
 gosub @HEIST4_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :HEIST4_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('HEIST4')
 wait 0
 Streaming.SetAreaVisible(10)
@@ -383,6 +385,7 @@ Task.TurnCharToFaceChar(276@, $scplayer)
 Task.TurnCharToFaceChar($scplayer, 276@)
 
 :HEIST4_3206
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :HEIST4_3213
@@ -491,6 +494,8 @@ Char.EnableSpeech($scplayer)
 Char.Delete(276@)
 Text.ClearPrints
 Text.PrintNow('HEI4_01', 8000, 1)
+288@s = 'HEI4_01'
+gosub @HEIST4_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 60@ = 2
@@ -680,6 +685,8 @@ if
 goto_if_false @HEIST4_4881
 Text.ClearPrints
 Text.PrintNow('HEI4_06', 5000, 1)
+288@s = 'HEI4_06'
+gosub @HEIST4_COOP_PRINT
 
 :HEIST4_4881
 if 
@@ -687,6 +694,8 @@ if
 goto_if_false @HEIST4_4917
 Text.ClearPrints
 Text.PrintNow('HEI4_08', 5000, 1)
+288@s = 'HEI4_08'
+gosub @HEIST4_COOP_PRINT
 
 :HEIST4_4917
 if 
@@ -694,6 +703,8 @@ if
 goto_if_false @HEIST4_4960
 Text.ClearPrints
 Text.PrintNow('HEI4_09', 5000, 1)
+288@s = 'HEI4_09'
+gosub @HEIST4_COOP_PRINT
 TIMERA = 0
 
 :HEIST4_4960
@@ -809,6 +820,8 @@ goto_if_false @HEIST4_5544
 Text.ClearPrints
 Text.ClearThisPrint('HEI4_01')
 Text.PrintNow('HEI4_11', 8000, 1)
+288@s = 'HEI4_11'
+gosub @HEIST4_COOP_PRINT
 Hud.DisplayTimerWithString($hst4_deliverytimer, TimerDirection.Down, 'HEI4_12')
 131@ = 1
 60@ = 3
@@ -829,6 +842,8 @@ if
 goto_if_false @HEIST4_5631
 Text.ClearPrints
 Text.PrintNow('HEI4_10', 8000, 1)
+288@s = 'HEI4_10'
+gosub @HEIST4_COOP_PRINT
 goto @HEIST4_13162
 
 :HEIST4_5631
@@ -891,6 +906,8 @@ if
   273@ <> 4
 goto_if_false @HEIST4_6012
 Text.PrintNow('HEI4_02', 8000, 1)
+288@s = 'HEI4_02'
+gosub @HEIST4_COOP_PRINT
 
 :HEIST4_6012
 266@(48@,4i) = 1
@@ -918,6 +935,8 @@ if
   Char.LocateInCarCar2D($scplayer, 244@, 30.0, 30.0, False)
 goto_if_false @HEIST4_6251
 Text.PrintNow('HEI4_13', 8000, 1)
+288@s = 'HEI4_13'
+gosub @HEIST4_COOP_PRINT
 
 :HEIST4_6251
 if 
@@ -1035,6 +1054,8 @@ goto @HEIST4_7029
 
 :HEIST4_7006
 Text.PrintNow('HEI4_04', 8000, 1)
+288@s = 'HEI4_04'
+gosub @HEIST4_COOP_PRINT
 goto @HEIST4_13162
 
 :HEIST4_7029
@@ -1047,6 +1068,8 @@ goto @HEIST4_7066
 Blip.Remove(35@)
 Blip.ChangeColor(283@(43@,4i), BlipColor.Green)
 Text.PrintNow('HEI4_03', 5000, 1)
+288@s = 'HEI4_03'
+gosub @HEIST4_COOP_PRINT
 
 :HEIST4_7098
 43@ += 1
@@ -1082,6 +1105,8 @@ goto @HEIST4_7377
 
 :HEIST4_7354
 Text.PrintNow('HEI4_04', 5000, 1)
+288@s = 'HEI4_04'
+gosub @HEIST4_COOP_PRINT
 goto @HEIST4_13162
 
 :HEIST4_7377
@@ -1118,6 +1143,8 @@ goto @HEIST4_7632
 
 :HEIST4_7588
 Text.PrintNow('HEI4_05', 5000, 1)
+288@s = 'HEI4_05'
+gosub @HEIST4_COOP_PRINT
 if 
   not Char.IsDead(115@)
 goto_if_false @HEIST4_7625
@@ -1340,6 +1367,8 @@ if
   Car.IsDead(279@(90@,4i))
 goto_if_false @HEIST4_9096
 Text.PrintNow('HEI4_04', 5000, 1)
+288@s = 'HEI4_04'
+gosub @HEIST4_COOP_PRINT
 goto @HEIST4_13162
 
 :HEIST4_9096
@@ -2152,3 +2181,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:HEIST4_COOP_PRINT
+// the network players see the same text as the host (key in 288@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(288@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

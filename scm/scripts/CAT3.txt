@@ -3,6 +3,7 @@
 
 :CAT3
 script_name 'CAT3'
+Coop.EnableSyncingThisScript()
 gosub @CAT3_1452
 if 
   has_deatharrest_been_executed 
@@ -814,6 +815,8 @@ if and
   not Car.IsDead(334@)
 goto_if_false @CAT3_5847
 Text.PrintNow('CAT3_02', 5000, 1)
+358@s = 'CAT3_02'
+gosub @CAT3_COOP_PRINT
 if 
   Char.IsInCar($scplayer, 327@)
 goto_if_false @CAT3_5847
@@ -1176,6 +1179,8 @@ if
   37@ == 4
 goto_if_false @CAT3_7948
 Text.Print('CAT3_05', 5000, 1)
+358@s = 'CAT3_05'
+gosub @CAT3_COOP_PRINT
 37@ = -4
 
 :CAT3_7948
@@ -1756,6 +1761,8 @@ goto @CAT3_11758
 Camera.DoFade(1, 300)
 Text.ClearPrints
 Text.PrintNow('CAT3_08', 5000, 1)
+358@s = 'CAT3_08'
+gosub @CAT3_COOP_PRINT
 goto @CAT3_17048
 
 :CAT3_11758
@@ -1763,6 +1770,8 @@ goto @CAT3_11788
 
 :CAT3_11765
 Text.PrintNow('CAT3_08', 5000, 1)
+358@s = 'CAT3_08'
+gosub @CAT3_COOP_PRINT
 goto @CAT3_17048
 
 :CAT3_11788
@@ -2390,6 +2399,8 @@ if and
   35@ <> 3
 goto_if_false @CAT3_15344
 Text.PrintNow('CAT3_10', 100, 1)
+358@s = 'CAT3_10'
+gosub @CAT3_COOP_PRINT
 
 :CAT3_15344
 if 
@@ -2473,6 +2484,8 @@ if or
 goto_if_false @CAT3_15781
 Text.ClearPrints
 Text.PrintNow('CAT3_06', 10000, 1)
+358@s = 'CAT3_06'
+gosub @CAT3_COOP_PRINT
 goto @CAT3_17048
 
 :CAT3_15781
@@ -2484,6 +2497,8 @@ if
 goto_if_false @CAT3_15840
 Text.ClearPrints
 Text.PrintNow('CAT3_07', 5000, 1)
+358@s = 'CAT3_07'
+gosub @CAT3_COOP_PRINT
 goto @CAT3_17048
 
 :CAT3_15840
@@ -2495,6 +2510,8 @@ if
 goto_if_false @CAT3_15899
 Text.ClearPrints
 Text.PrintNow('CAT3_09', 5000, 1)
+358@s = 'CAT3_09'
+gosub @CAT3_COOP_PRINT
 goto @CAT3_17048
 
 :CAT3_15899
@@ -2710,6 +2727,8 @@ goto @CAT3_16987
 
 :CAT3_17011
 Text.PrintNow('CAT3_08', 5000, 1)
+358@s = 'CAT3_08'
+gosub @CAT3_COOP_PRINT
 Player.SetControl($player1, True)
 goto @CAT3_17048
 
@@ -3066,6 +3085,8 @@ if
   35@ <> 3
 goto_if_false @CAT3_18818
 Text.PrintNow('CAT3_01', 5000, 1)
+358@s = 'CAT3_01'
+gosub @CAT3_COOP_PRINT
 
 :CAT3_18818
 49@ = 0
@@ -3073,3 +3094,13 @@ Text.PrintNow('CAT3_01', 5000, 1)
 :CAT3_18825
 return 
 
+:CAT3_COOP_PRINT
+// the network players see the same text as the host (key in 358@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(358@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

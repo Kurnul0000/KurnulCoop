@@ -3,6 +3,7 @@
 
 :CASINO3
 script_name 'CASINO3'
+Coop.EnableSyncingThisScript()
 gosub @CASINO3_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :CASINO3_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('CASINO3')
 $onmission = 1
 wait 0
@@ -313,6 +315,7 @@ Streaming.RequestCollision(2031.168, 1030.918)
 Hud.DisplayZoneNames(False)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 wait 1000
 Camera.DoFade(1, 1000)
 
@@ -325,6 +328,8 @@ goto @CASINO3_2866
 
 :CASINO3_2890
 Text.PrintNow('CA3_1', 10000, 1)
+286@s = 'CA3_1'
+gosub @CASINO3_COOP_PRINT
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
@@ -551,6 +556,8 @@ Skip.Clear
 171@ = 0
 Text.ClearPrints
 Text.PrintNow('CA3_2', 6000, 1)
+286@s = 'CA3_2'
+gosub @CASINO3_COOP_PRINT
 53@ = 10
 34@ = Game.GetMaxWantedLevel()
 Game.SetMaxWantedLevel(0)
@@ -1046,6 +1053,8 @@ goto @CASINO3_7001
 :CASINO3_7113
 Text.ClearPrints
 Text.PrintNow('CA3_7', 6000, 1)
+286@s = 'CA3_7'
+gosub @CASINO3_COOP_PRINT
 if 
   not Char.IsDead(76@)
 goto_if_false @CASINO3_7160
@@ -1074,6 +1083,8 @@ if
   55@ == 8
 goto_if_false @CASINO3_7360
 Text.PrintNow('CA3_23', 6000, 1)
+286@s = 'CA3_23'
+gosub @CASINO3_COOP_PRINT
 Game.SetMaxWantedLevel(34@)
 39@ = Blip.AddForCoord(1918.59, 958.3391, 9.8203)
 Blip.ChangeColor(39@, BlipColor.Yellow)
@@ -1605,6 +1616,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.ClearPrints
 Text.PrintNow('CA3_8', 6000, 1)
+286@s = 'CA3_8'
+gosub @CASINO3_COOP_PRINT
 Player.SetControl($player1, True)
 150@ = 99
 149@ = 99
@@ -2223,3 +2236,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:CASINO3_COOP_PRINT
+// the network players see the same text as the host (key in 286@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(286@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -12,7 +12,9 @@ terminate_this_script
 :FINALEA_36
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 script_name 'FINALEA'
+Coop.EnableSyncingThisScript()
 wait 0
 Text.LoadMissionText('RIOT4')
 Streaming.SetAreaVisible(1)
@@ -118,11 +120,14 @@ Clock.SetTimeOfDay(21, 30)
 Game.SetMaxFireGenerations(0)
 Hud.SwitchWidescreen(False)
 Streaming.LoadScene(2511.75, -1672.15, 14.0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 Player.SetControl($player1, True)
 Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.PrintNow('RM4_1', 7000, 1)
+204@s = 'RM4_1'
+gosub @FINALEA_COOP_PRINT
 Player.SetGroupRecruitment($player1, False)
 41@ = 2505.215
 41@ -= 2508.17
@@ -235,6 +240,8 @@ goto_if_false @FINALEA_1641
 Blip.Remove(128@)
 128@ = Blip.AddForCoord(2507.82, -1309.226, 33.6726)
 Text.PrintNow('RM4_2', 5000, 1)
+204@s = 'RM4_2'
+gosub @FINALEA_COOP_PRINT
 TIMERB = 0
 146@ = 1
 
@@ -658,7 +665,11 @@ goto @FINALEA_4878
 
 :FINALEA_4902
 Text.PrintNow('RM4_4', 5000, 1)
+204@s = 'RM4_4'
+gosub @FINALEA_COOP_PRINT
 Text.Print('RM4_14', 5000, 1)
+204@s = 'RM4_14'
+gosub @FINALEA_COOP_PRINT
 TIMERA = 0
 151@ = 0
 skip_cutscene_start_internal @FINALEA_5387
@@ -699,6 +710,8 @@ Camera.PointAtPoint(2371.46, -1328.005, 23.2292, SwitchType.JumpCut)
 TIMERA = 0
 Text.ClearPrints
 Text.PrintNow('RM4_5', 8000, 1)
+204@s = 'RM4_5'
+gosub @FINALEA_COOP_PRINT
 146@ = 5
 
 :FINALEA_5241
@@ -757,6 +770,8 @@ goto_if_false @FINALEA_5533
 129@ = Blip.AddForCar(57@)
 Blip.SetAsFriendly(129@, True)
 Text.PrintNow('RM4_6', 7000, 1)
+204@s = 'RM4_6'
+gosub @FINALEA_COOP_PRINT
 152@ = 1
 
 :FINALEA_5533
@@ -893,6 +908,8 @@ if
   Char.IsInCar($scplayer, 57@)
 goto_if_false @FINALEA_6356
 Text.PrintNow('RM4_15', 5000, 1)
+204@s = 'RM4_15'
+gosub @FINALEA_COOP_PRINT
 Streaming.MarkModelAsNoLongerNeeded(596)
 Streaming.MarkModelAsNoLongerNeeded(285)
 Char.MarkAsNoLongerNeeded(64@)
@@ -944,6 +961,8 @@ if
 goto_if_false @FINALEA_6575
 Blip.Remove(129@)
 Text.PrintNow('RM4_8', 5000, 1)
+204@s = 'RM4_8'
+gosub @FINALEA_COOP_PRINT
 130@ = Blip.AddForCoord(2522.79, -1272.85, 34.19)
 152@ = 2
 
@@ -961,6 +980,8 @@ Blip.Remove(130@)
 129@ = Blip.AddForCar(57@)
 Blip.SetAsFriendly(129@, True)
 Text.PrintNow('RM4_9', 5000, 1)
+204@s = 'RM4_9'
+gosub @FINALEA_COOP_PRINT
 152@ = 1
 
 :FINALEA_6671
@@ -972,6 +993,8 @@ if
   Car.IsDead(57@)
 goto_if_false @FINALEA_6735
 Text.PrintNow('RM4_10', 7000, 1)
+204@s = 'RM4_10'
+gosub @FINALEA_COOP_PRINT
 goto @FINALEA_32509
 
 :FINALEA_6735
@@ -989,6 +1012,8 @@ if
 goto_if_false @FINALEA_6851
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('ROT4_CA', 2000, 1)
+204@s = 'ROT4_CA'
+gosub @FINALEA_COOP_PRINT
 148@ = 1
 
 :FINALEA_6851
@@ -1022,6 +1047,8 @@ Blip.Remove(128@)
 128@ = Blip.AddForCar($sweet_car)
 Blip.SetAsFriendly(128@, True)
 Text.PrintNow('RM4_7', 5000, 1)
+204@s = 'RM4_7'
+gosub @FINALEA_COOP_PRINT
 146@ = 100
 149@ = 0
 
@@ -1035,6 +1062,8 @@ goto_if_false @FINALEA_7155
 Blip.Remove(128@)
 128@ = Blip.AddForCoord(2507.82, -1309.226, 33.6726)
 Text.PrintNow('RM4_2', 5000, 1)
+204@s = 'RM4_2'
+gosub @FINALEA_COOP_PRINT
 146@ = 1
 149@ = 1
 
@@ -1043,6 +1072,8 @@ if
   Char.IsDead($sweet)
 goto_if_false @FINALEA_7194
 Text.PrintNow('RM4_11', 5000, 1)
+204@s = 'RM4_11'
+gosub @FINALEA_COOP_PRINT
 goto @FINALEA_32509
 
 :FINALEA_7194
@@ -1050,6 +1081,8 @@ if
   Car.IsDead($sweet_car)
 goto_if_false @FINALEA_7233
 Text.PrintNow('RM4_12', 5000, 1)
+204@s = 'RM4_12'
+gosub @FINALEA_COOP_PRINT
 goto @FINALEA_32509
 
 :FINALEA_7233
@@ -1126,6 +1159,8 @@ Char.SetHeading(82@, 104.5)
 Char.SetHealth(82@, 3)
 Task.PlayAnim(82@, "CRCKIDLE4", "CRACK", 1000.0, True, False, False, True, -1)
 Text.PrintNow('RM4_13', 5000, 1)
+204@s = 'RM4_13'
+gosub @FINALEA_COOP_PRINT
 130@ = Blip.AddForCoord(2542.1, -1303.99, 34.03)
 155@ = 1
 
@@ -1134,6 +1169,8 @@ if
   Char.IsDead($sweet)
 goto_if_false @FINALEA_8194
 Text.PrintNow('RM4_11', 5000, 1)
+204@s = 'RM4_11'
+gosub @FINALEA_COOP_PRINT
 goto @FINALEA_32509
 
 :FINALEA_8194
@@ -1445,6 +1482,8 @@ Player.SetControl($player1, True)
 Hud.SwitchWidescreen(False)
 Text.ClearPrints
 Text.PrintNow('RM4_16', 7000, 1)
+204@s = 'RM4_16'
+gosub @FINALEA_COOP_PRINT
 156@ = 2
 
 :FINALEA_10806
@@ -2368,6 +2407,8 @@ Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.ClearPrints
 Text.PrintNow('RM4_23', 7000, 1)
+204@s = 'RM4_23'
+gosub @FINALEA_COOP_PRINT
 147@ = 3
 157@ = 1
 156@ = 12
@@ -3081,6 +3122,8 @@ Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.ClearPrints
 Text.PrintNow('RM4_21', 5000, 1)
+204@s = 'RM4_21'
+gosub @FINALEA_COOP_PRINT
 147@ = 4
 158@ = 1
 157@ = 5
@@ -3777,6 +3820,8 @@ if or
   Char.LocateAnyMeans3D($scplayer, 0, 2579.82, -1284.91, 1054.12, 3.0, 3.0, 3.0)
 goto_if_false @FINALEA_26555
 Text.PrintNow('RM4_24', 5000, 1)
+204@s = 'RM4_24'
+gosub @FINALEA_COOP_PRINT
 Blip.Remove(130@)
 130@ = Blip.AddForCoord(2550.74, -1285.02, 1060.62)
 Blip.SetEntryExit(130@, 2540.83, -1304.05, 1.0)
@@ -4434,6 +4479,8 @@ goto @FINALEA_30704
 132@ = Blip.AddForPickup(142@)
 Blip.SetEntryExit(132@, 2540.83, -1304.05, 1.0)
 Text.PrintNow('RM4_31', 7000, 1)
+204@s = 'RM4_31'
+gosub @FINALEA_COOP_PRINT
 192@ = 1
 
 :FINALEA_30704
@@ -4845,3 +4892,13 @@ return
 //-------------Mission 111---------------
 // Originally: End Of The Line (2)
 
+:FINALEA_COOP_PRINT
+// the network players see the same text as the host (key in 204@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(204@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :ZERO4
 script_name 'ZERO4'
+Coop.EnableSyncingThisScript()
 gosub @ZERO4_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :ZERO4_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 34@ = 0
 35@ = 0
@@ -864,6 +866,7 @@ Streaming.LoadScene(-975.6997, 1061.162, 344.7998)
 Hud.SwitchWidescreen(True)
 Camera.SetFixedPosition(-987.9526, 1099.303, 1352.45, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-987.5282, 1098.519, 1351.997, SwitchType.JumpCut)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :ZERO4_8170
@@ -1526,6 +1529,8 @@ if
   549@ == 0
 goto_if_false @ZERO4_12289
 Text.PrintNow('Z4_M26', 7000, 1)
+560@s = 'Z4_M26'
+gosub @ZERO4_COOP_PRINT
 if 
   Object.DoesExist(92@)
 goto_if_false @ZERO4_12282
@@ -1560,6 +1565,8 @@ Blip.Remove(166@)
 
 :ZERO4_12383
 Text.PrintNow('Z4_M27', 7000, 1)
+560@s = 'Z4_M27'
+gosub @ZERO4_COOP_PRINT
 167@ += 1
 
 :ZERO4_12406
@@ -1705,6 +1712,8 @@ if
   548@ <> 1
 goto_if_false @ZERO4_13234
 Text.PrintNow('Z4_M28', 7000, 1)
+560@s = 'Z4_M28'
+gosub @ZERO4_COOP_PRINT
 if 
   Object.DoesExist(89@)
 goto_if_false @ZERO4_13234
@@ -1729,6 +1738,8 @@ if
   171@ == 1
 goto_if_false @ZERO4_13337
 Text.PrintNow('Z4_M29', 7000, 1)
+560@s = 'Z4_M29'
+gosub @ZERO4_COOP_PRINT
 
 :ZERO4_13337
 if 
@@ -1946,12 +1957,16 @@ if
   127@ == 2
 goto_if_false @ZERO4_14797
 Text.PrintNow('Z4_M14', 5000, 1)
+560@s = 'Z4_M14'
+gosub @ZERO4_COOP_PRINT
 
 :ZERO4_14797
 if 
   127@ == 1
 goto_if_false @ZERO4_14831
 Text.PrintNow('Z4_M23', 5000, 1)
+560@s = 'Z4_M23'
+gosub @ZERO4_COOP_PRINT
 
 :ZERO4_14831
 if 
@@ -2226,6 +2241,8 @@ if
   147@ == 99
 goto_if_false @ZERO4_16757
 Text.PrintNow('Z4_M20', 7000, 1)
+560@s = 'Z4_M20'
+gosub @ZERO4_COOP_PRINT
 155@ += 1
 
 :ZERO4_16757
@@ -2260,6 +2277,8 @@ if
   44@ == 1
 goto_if_false @ZERO4_16935
 Text.PrintNow('Z4_M21', 7000, 1)
+560@s = 'Z4_M21'
+gosub @ZERO4_COOP_PRINT
 155@ += 1
 
 :ZERO4_16935
@@ -2354,6 +2373,8 @@ if
   156@ == 1
 goto_if_false @ZERO4_17564
 Text.PrintNow('Z4_M20', 7000, 1)
+560@s = 'Z4_M20'
+gosub @ZERO4_COOP_PRINT
 156@ += 1
 
 :ZERO4_17564
@@ -2388,6 +2409,8 @@ if
   44@ == 1
 goto_if_false @ZERO4_17742
 Text.PrintNow('Z4_M21', 7000, 1)
+560@s = 'Z4_M21'
+gosub @ZERO4_COOP_PRINT
 156@ += 1
 
 :ZERO4_17742
@@ -2469,6 +2492,8 @@ Car.PausePlayback(68@)
 120@ = 1
 157@ = 2
 Text.PrintNow('Z4_M18', 5000, 1)
+560@s = 'Z4_M18'
+gosub @ZERO4_COOP_PRINT
 goto @ZERO4_18434
 
 :ZERO4_18310
@@ -2579,12 +2604,16 @@ if
   157@ == 1
 goto_if_false @ZERO4_19034
 Text.Print('Z4_M18', 5000, 1)
+560@s = 'Z4_M18'
+gosub @ZERO4_COOP_PRINT
 
 :ZERO4_19034
 if 
   157@ == 2
 goto_if_false @ZERO4_19068
 Text.Print('Z4_M25', 5000, 1)
+560@s = 'Z4_M25'
+gosub @ZERO4_COOP_PRINT
 
 :ZERO4_19068
 108@ = 0
@@ -3332,6 +3361,8 @@ if
 goto_if_false @ZERO4_23707
 gosub @ZERO4_23930
 Text.PrintNow('Z4_M15', 5000, 1)
+560@s = 'Z4_M15'
+gosub @ZERO4_COOP_PRINT
 37@ = 1
 
 :ZERO4_23707
@@ -3340,6 +3371,8 @@ if
 goto_if_false @ZERO4_23755
 gosub @ZERO4_23930
 Text.PrintNow('Z4_M13', 5000, 1)
+560@s = 'Z4_M13'
+gosub @ZERO4_COOP_PRINT
 37@ = 1
 
 :ZERO4_23755
@@ -3348,6 +3381,8 @@ if
 goto_if_false @ZERO4_23803
 gosub @ZERO4_23930
 Text.PrintNow('Z4_M12', 5000, 1)
+560@s = 'Z4_M12'
+gosub @ZERO4_COOP_PRINT
 37@ = 1
 
 :ZERO4_23803
@@ -3677,6 +3712,8 @@ if
   is_int_lvar_equal_to_int_lvar 139@(551@,3i) == 68@
 goto_if_false @ZERO4_26240
 Text.PrintNow('Z4_M19', 5000, 1)
+560@s = 'Z4_M19'
+gosub @ZERO4_COOP_PRINT
 
 :ZERO4_26240
 Audio.ReportMissionAudioEventAtCar(72@(551@,3i), 1157)
@@ -3887,3 +3924,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:ZERO4_COOP_PRINT
+// the network players see the same text as the host (key in 560@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(560@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

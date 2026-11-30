@@ -3,6 +3,7 @@
 
 :CASINO4
 script_name 'CASINO4'
+Coop.EnableSyncingThisScript()
 gosub @CASINO4_86
 if 
   has_deatharrest_been_executed 
@@ -24,6 +25,7 @@ goto @CASINO4_62
 
 :CASINO4_86
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Weather.Force(WeatherType.SunnyVegas)
 Text.LoadMissionText('CASINO4')
@@ -676,6 +678,8 @@ Blip.SetCoordAppearance(66@, 1)
 Char.SetHeading($scplayer, 265.5486)
 Camera.SetBehindPlayer
 Text.Print('CAS4_01', 10000, 1)
+306@s = 'CAS4_01'
+gosub @CASINO4_COOP_PRINT
 48@ = 1
 Camera.DoFade(1, 1500)
 
@@ -950,6 +954,8 @@ if and
   Char.IsDead(72@)
 goto_if_false @CASINO4_6710
 Text.Print('CAS4_47', 3000, 1)
+306@s = 'CAS4_47'
+gosub @CASINO4_COOP_PRINT
 goto @CASINO4_6765
 
 :CASINO4_6710
@@ -957,10 +963,14 @@ if
   Char.IsDead(71@)
 goto_if_false @CASINO4_6749
 Text.Print('CAS4_05', 3000, 1)
+306@s = 'CAS4_05'
+gosub @CASINO4_COOP_PRINT
 goto @CASINO4_6765
 
 :CASINO4_6749
 Text.Print('CAS4_04', 3000, 1)
+306@s = 'CAS4_04'
+gosub @CASINO4_COOP_PRINT
 
 :CASINO4_6765
 goto @CASINO4_45862
@@ -1167,6 +1177,8 @@ Char.PerformSequence(71@, 89@)
 Sequence.Clear(89@)
 Text.ClearPrints
 Text.Print('CAS4_44', 10000, 1)
+306@s = 'CAS4_44'
+gosub @CASINO4_COOP_PRINT
 282@ = 1
 132@ = 6
 121@ = 1
@@ -1286,6 +1298,8 @@ Char.PerformSequence(71@, 89@)
 Sequence.Clear(89@)
 Text.ClearPrints
 Text.Print('CAS4_44', 10000, 1)
+306@s = 'CAS4_44'
+gosub @CASINO4_COOP_PRINT
 282@ = 2
 132@ = 6
 121@ = 1
@@ -1626,6 +1640,8 @@ if and
   Char.IsDead(72@)
 goto_if_false @CASINO4_10287
 Text.Print('CAS4_47', 3000, 1)
+306@s = 'CAS4_47'
+gosub @CASINO4_COOP_PRINT
 goto @CASINO4_10342
 
 :CASINO4_10287
@@ -1633,10 +1649,14 @@ if
   Char.IsDead(71@)
 goto_if_false @CASINO4_10326
 Text.Print('CAS4_05', 3000, 1)
+306@s = 'CAS4_05'
+gosub @CASINO4_COOP_PRINT
 goto @CASINO4_10342
 
 :CASINO4_10326
 Text.Print('CAS4_04', 3000, 1)
+306@s = 'CAS4_04'
+gosub @CASINO4_COOP_PRINT
 
 :CASINO4_10342
 goto @CASINO4_45862
@@ -1662,6 +1682,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO4_10497
 Text.Print('CAS4_37', 7000, 1)
+306@s = 'CAS4_37'
+gosub @CASINO4_COOP_PRINT
 132@ = 0
 
 :CASINO4_10497
@@ -1678,6 +1700,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO4_10591
 Text.Print('CAS4_19', 7000, 1)
+306@s = 'CAS4_19'
+gosub @CASINO4_COOP_PRINT
 132@ = 1
 
 :CASINO4_10591
@@ -1698,6 +1722,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO4_10721
 Text.Print('CAS4_03', 7000, 1)
+306@s = 'CAS4_03'
+gosub @CASINO4_COOP_PRINT
 132@ = 2
 
 :CASINO4_10721
@@ -1714,6 +1740,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO4_10815
 Text.Print('CAS4_19', 7000, 1)
+306@s = 'CAS4_19'
+gosub @CASINO4_COOP_PRINT
 132@ = 3
 
 :CASINO4_10815
@@ -1734,6 +1762,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO4_10945
 Text.Print('CAS4_02', 7000, 1)
+306@s = 'CAS4_02'
+gosub @CASINO4_COOP_PRINT
 132@ = 4
 
 :CASINO4_10945
@@ -1750,6 +1780,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO4_11039
 Text.Print('CAS4_19', 7000, 1)
+306@s = 'CAS4_19'
+gosub @CASINO4_COOP_PRINT
 132@ = 5
 
 :CASINO4_11039
@@ -3129,6 +3161,8 @@ goto_if_false @CASINO4_18726
 TIMERA = 0
 Text.ClearPrints
 Text.Print('CAS4_16', 8000, 1)
+306@s = 'CAS4_16'
+gosub @CASINO4_COOP_PRINT
 70@ = Blip.AddForCoord(-24.0, 2331.0, 24.0)
 52@ = 1
 272@ = 0
@@ -4931,6 +4965,8 @@ if
 goto_if_false @CASINO4_29643
 69@ = Blip.AddForCoord(2175.21, 1679.37, 9.85)
 Text.PrintNow('CAS4_06', 8000, 1)
+306@s = 'CAS4_06'
+gosub @CASINO4_COOP_PRINT
 46@ = 1
 
 :CASINO4_29643
@@ -5519,6 +5555,8 @@ goto_if_false @CASINO4_32757
 69@ = Blip.AddForCoord(2175.21, 1679.37, 9.85)
 Text.ClearPrints
 Text.Print('CAS4_06', 8000, 1)
+306@s = 'CAS4_06'
+gosub @CASINO4_COOP_PRINT
 46@ = 1
 
 :CASINO4_32757
@@ -5541,6 +5579,8 @@ if
 goto_if_false @CASINO4_32862
 Text.ClearPrints
 Text.Print('CAS4_37', 7000, 1)
+306@s = 'CAS4_37'
+gosub @CASINO4_COOP_PRINT
 132@ = 0
 
 :CASINO4_32862
@@ -5553,6 +5593,8 @@ if
 goto_if_false @CASINO4_32930
 Text.ClearPrints
 Text.Print('CAS4_03', 7000, 1)
+306@s = 'CAS4_03'
+gosub @CASINO4_COOP_PRINT
 132@ = 1
 
 :CASINO4_32930
@@ -5565,6 +5607,8 @@ if
 goto_if_false @CASINO4_32998
 Text.ClearPrints
 Text.Print('CAS4_02', 7000, 1)
+306@s = 'CAS4_02'
+gosub @CASINO4_COOP_PRINT
 132@ = 2
 
 :CASINO4_32998
@@ -7915,3 +7959,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:CASINO4_COOP_PRINT
+// the network players see the same text as the host (key in 306@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(306@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

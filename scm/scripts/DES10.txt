@@ -12,7 +12,9 @@ terminate_this_script
 :DES10_36
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 script_name 'DES10'
+Coop.EnableSyncingThisScript()
 wait 0
 Text.LoadMissionText('DSERT10')
 Weather.ForceNow(WeatherType.ExtraSunnyDesert)
@@ -60,6 +62,7 @@ Streaming.LoadScene(419.4488, 2529.914, 15.6219)
 Char.SetCoordinates($scplayer, 419.4488, 2529.914, 15.6219)
 Char.SetHeading($scplayer, 180.0)
 Camera.SetBehindPlayer
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1500)
 Player.SetControl($player1, True)
 return 
@@ -158,6 +161,8 @@ Car.LockDoors(58@, CarLock.Locked)
 Train.SetSpeed(58@, 5.0)
 Train.SetCruiseSpeed(58@, 5.0)
 Text.PrintNow('DE10_01', 5000, 1)
+114@s = 'DE10_01'
+gosub @DES10_COOP_PRINT
 $x, $y, $z = Car.GetCoordinates(58@)
 $z += 10.0
 44@ = 0
@@ -279,6 +284,8 @@ if
   Char.LocateAnyMeansCar2D($scplayer, 58@, 150.0, 150.0, False)
 goto_if_false @DES10_2780
 Text.PrintNow('DE10_06', 5000, 1)
+114@s = 'DE10_06'
+gosub @DES10_COOP_PRINT
 109@ += 1
 
 :DES10_2780
@@ -352,6 +359,8 @@ Object.AttachToCar(78@(44@,3i), 63@, -0.0485, 5.578, -0.0661, 0.0, 0.0, 90.1967)
 Object.SetCollision(78@(44@,3i), False)
 81@(44@,3i) = Blip.AddForObject(78@(44@,3i))
 Text.PrintNow('DE10_02', 5000, 1)
+114@s = 'DE10_02'
+gosub @DES10_COOP_PRINT
 Audio.LoadMissionAudio(40600, 3)
 if 
   Audio.HasMissionAudioLoaded(MissionAudioSlot.Slot3)
@@ -366,6 +375,8 @@ goto @DES10_3393
 :DES10_3357
 Object.MarkAsNoLongerNeeded(78@(44@,3i))
 Text.PrintNow('DE10_03', 5000, 1)
+114@s = 'DE10_03'
+gosub @DES10_COOP_PRINT
 104@(44@,3i) += 1
 
 :DES10_3393
@@ -394,6 +405,8 @@ goto_if_false @DES10_3660
 Object.Delete(78@(44@,3i))
 Audio.ClearMissionAudio(MissionAudioSlot.Slot3)
 Text.PrintNow('DE10_04', 5000, 1)
+114@s = 'DE10_04'
+gosub @DES10_COOP_PRINT
 Blip.Remove(81@(44@,3i))
 81@(44@,3i) = Blip.AddForCoord(408.7383, 2515.838, 15.4918)
 104@(44@,3i) += 1
@@ -477,6 +490,8 @@ if
   not Char.LocateAnyMeansCar2D($scplayer, 58@, 300.0, 300.0, False)
 goto_if_false @DES10_4105
 Text.PrintNow('DE10_05', 5000, 1)
+114@s = 'DE10_05'
+gosub @DES10_COOP_PRINT
 goto @DES10_4112
 
 :DES10_4105
@@ -558,3 +573,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DES10_COOP_PRINT
+// the network players see the same text as the host (key in 114@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(114@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

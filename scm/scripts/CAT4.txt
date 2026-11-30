@@ -3,6 +3,7 @@
 
 :CAT4
 script_name 'CAT4'
+Coop.EnableSyncingThisScript()
 gosub @CAT4_47
 if 
   has_deatharrest_been_executed 
@@ -344,6 +345,8 @@ goto @CAT4_2366
 
 :CAT4_2392
 Text.PrintNow('CATX_UA', 10000, 1)
+284@s = 'CATX_UA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_2412
@@ -372,6 +375,8 @@ goto @CAT4_2481
 
 :CAT4_2507
 Text.PrintNow('CATX_UB', 10000, 1)
+284@s = 'CATX_UB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_2527
@@ -400,6 +405,8 @@ goto @CAT4_2596
 
 :CAT4_2622
 Text.PrintNow('CATX_UF', 10000, 1)
+284@s = 'CATX_UF'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_2642
@@ -432,6 +439,8 @@ Char.SetRelationship($catalina, RelationshipType.Hate, PedType.Cop)
 
 :CAT4_2805
 Text.Print('CAT4_32', 5000, 1)
+284@s = 'CAT4_32'
+gosub @CAT4_COOP_PRINT
 
 :CAT4_2821
 if 
@@ -456,6 +465,8 @@ if
   100@ == 0
 goto_if_false @CAT4_3094
 Text.PrintNow('CAT4_37', 5000, 1)
+284@s = 'CAT4_37'
+gosub @CAT4_COOP_PRINT
 if 
   99@ == 1
 goto_if_false @CAT4_3087
@@ -534,6 +545,8 @@ goto @CAT4_3380
 
 :CAT4_3406
 Text.PrintNow('CATX_DE', 10000, 1)
+284@s = 'CATX_DE'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_3426
@@ -659,6 +672,8 @@ goto @CAT4_4067
 
 :CAT4_4093
 Text.PrintNow('CATX_JE', 10000, 1)
+284@s = 'CATX_JE'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_4113
@@ -702,6 +717,8 @@ goto_if_false @CAT4_4342
 112@ = Blip.AddForCoord(61@, 62@, 63@)
 Blip.SetCoordAppearance(112@, 1)
 Text.PrintNow('CAT4_16', 10000, 1)
+284@s = 'CAT4_16'
+gosub @CAT4_COOP_PRINT
 Text.ClearHelp
 if 
   not Char.IsDead($catalina)
@@ -841,6 +858,8 @@ goto @CAT4_5206
 
 :CAT4_5232
 Text.PrintNow('CAT2_AB', 10000, 1)
+284@s = 'CAT2_AB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_5252
@@ -891,6 +910,8 @@ if
   not Char.IsDead($catalina)
 goto_if_false @CAT4_5534
 Text.PrintNow('CAT2_AC', 10000, 1)
+284@s = 'CAT2_AC'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Char.StartFacialTalk($scplayer, 10000)
 
@@ -953,6 +974,8 @@ Char.StartFacialTalk($catalina, 10000)
 
 :CAT4_5903
 Text.PrintNow('CATX_RB', 10000, 1)
+284@s = 'CATX_RB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_5923
@@ -995,6 +1018,8 @@ goto @CAT4_6067
 
 :CAT4_6093
 Text.PrintNow('CAT2_JA', 10000, 1)
+284@s = 'CAT2_JA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_6113
@@ -1074,6 +1099,8 @@ Group.SetFollowStatus($Players_Group, False)
 :CAT4_6432
 112@ = Blip.AddSpriteForCoord(12, 61@, 62@, 63@)
 Text.PrintNow('CAT4_01', 10000, 1)
+284@s = 'CAT4_01'
+gosub @CAT4_COOP_PRINT
 
 :CAT4_6464
 if 
@@ -1139,6 +1166,8 @@ goto_if_false @CAT4_6826
 88@ = 0
 91@ = 1
 Text.PrintNow('CAT4_2', 10000, 1)
+284@s = 'CAT4_2'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_6826
@@ -1258,6 +1287,8 @@ goto @CAT4_7569
 
 :CAT4_7595
 Text.PrintNow('CAT2_DA', 10000, 1)
+284@s = 'CAT2_DA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 if 
   not Char.IsDead($catalina)
@@ -1327,6 +1358,8 @@ goto @CAT4_7972
 
 :CAT4_7998
 Text.PrintNow('CAT2_DB', 10000, 1)
+284@s = 'CAT2_DB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 if 
   not Char.IsDead($catalina)
@@ -1372,6 +1405,8 @@ Task.LookAtCoord($catalina, 824.17, 3.95, 1007.0, 2000)
 Task.AimGunAtCoord($catalina, 819.55, 5.55, 1005.59, 5000)
 Audio.ReportMissionAudioEventAtPosition(64@, 65@, 66@, 1155)
 Text.PrintNow('CAT4_3', 5000, 1)
+284@s = 'CAT4_3'
+gosub @CAT4_COOP_PRINT
 TIMERA = 0
 
 :CAT4_8339
@@ -1402,6 +1437,8 @@ goto @CAT4_8434
 
 :CAT4_8460
 Text.PrintNow('CAT2_FA', 10000, 1)
+284@s = 'CAT2_FA'
+gosub @CAT4_COOP_PRINT
 if 
   not Char.IsDead($catalina)
 goto_if_false @CAT4_8500
@@ -1468,6 +1505,8 @@ goto @CAT4_8773
 
 :CAT4_8799
 Text.Print('CAT2_FB', 10000, 1)
+284@s = 'CAT2_FB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_8819
@@ -1537,6 +1576,8 @@ goto_if_false @CAT4_9184
 88@ = 0
 91@ = 1
 Text.PrintNow('CAT4_2', 5000, 1)
+284@s = 'CAT4_2'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_9184
@@ -1546,6 +1587,8 @@ goto_if_false @CAT4_9232
 88@ = 0
 91@ = 1
 Text.PrintNow('CAT4_15', 5000, 1)
+284@s = 'CAT4_15'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_9232
@@ -1564,6 +1607,8 @@ if
   TIMERB > 6000
 goto_if_false @CAT4_9342
 Text.PrintNow('CAT4_42', 6000, 1)
+284@s = 'CAT4_42'
+gosub @CAT4_COOP_PRINT
 108@ = 2
 TIMERB = 0
 
@@ -1589,6 +1634,8 @@ if
   TIMERB > 1500
 goto_if_false @CAT4_9491
 Text.PrintNow('CAT4_44', 6000, 1)
+284@s = 'CAT4_44'
+gosub @CAT4_COOP_PRINT
 Text.PrintHelp('CAT4_45')
 108@ = 4
 TIMERB = 0
@@ -1627,6 +1674,8 @@ goto @CAT4_9625
 
 :CAT4_9651
 Text.Print('CAT2_DC', 10000, 1)
+284@s = 'CAT2_DC'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 if 
   not Char.IsDead($catalina)
@@ -1649,6 +1698,8 @@ Char.StopFacialTalk($catalina)
 
 :CAT4_9753
 Text.PrintNow('CAT4_46', 10000, 1)
+284@s = 'CAT4_46'
+gosub @CAT4_COOP_PRINT
 108@ = 6
 TIMERB = 0
 
@@ -1889,6 +1940,8 @@ if
 goto_if_false @CAT4_10795
 Audio.LoadMissionAudio(9884, 1)
 Text.PrintNow('CATX_TQ', 100, 1)
+284@s = 'CATX_TQ'
+gosub @CAT4_COOP_PRINT
 
 :CAT4_10795
 goto @CAT4_10826
@@ -2125,6 +2178,8 @@ goto @CAT4_12465
 
 :CAT4_12491
 Text.PrintNow('CAT2_GA', 10000, 1)
+284@s = 'CAT2_GA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_12511
@@ -2159,6 +2214,8 @@ Char.StartFacialTalk($catalina, 10000)
 
 :CAT4_12626
 Text.PrintNow('CAT2_GB', 10000, 1)
+284@s = 'CAT2_GB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_12646
@@ -2218,6 +2275,8 @@ Char.StartFacialTalk($scplayer, 10000)
 
 :CAT4_12963
 Text.PrintNow('CAT2_GC', 10000, 1)
+284@s = 'CAT2_GC'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_12983
@@ -2411,6 +2470,8 @@ goto @CAT4_13934
 
 :CAT4_13960
 Text.PrintNow('CATX_BF', 10000, 1)
+284@s = 'CATX_BF'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_13980
@@ -2436,6 +2497,8 @@ goto @CAT4_14031
 
 :CAT4_14057
 Text.PrintNow('CATX_NA', 10000, 1)
+284@s = 'CATX_NA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_14077
@@ -2463,6 +2526,8 @@ goto @CAT4_14128
 
 :CAT4_14154
 Text.PrintNow('CATX_NA', 10000, 1)
+284@s = 'CATX_NA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_14174
@@ -2610,6 +2675,8 @@ if
 goto_if_false @CAT4_14915
 116@ = Blip.AddSpriteForCoord(63, 67@, 68@, 69@)
 Text.PrintNow('CAT4_32', 5000, 1)
+284@s = 'CAT4_32'
+gosub @CAT4_COOP_PRINT
 
 :CAT4_14915
 if 
@@ -2651,6 +2718,8 @@ goto @CAT4_15115
 89@ = 0
 91@ = 1
 Text.PrintNow('CAT4_15', 5000, 1)
+284@s = 'CAT4_15'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_15115
@@ -2669,6 +2738,8 @@ goto_if_false @CAT4_15230
 91@ = 1
 90@ = 0
 Text.PrintNow('CAT4_15', 5000, 1)
+284@s = 'CAT4_15'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_15230
@@ -2748,6 +2819,8 @@ goto @CAT4_15709
 
 :CAT4_15735
 Text.PrintNow('CAT2_CA', 10000, 1)
+284@s = 'CAT2_CA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_15755
@@ -2776,6 +2849,8 @@ goto @CAT4_15824
 
 :CAT4_15850
 Text.PrintNow('CATX_RC', 10000, 1)
+284@s = 'CATX_RC'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_15870
@@ -2863,6 +2938,8 @@ if
   not Char.IsGroupMember($catalina, $Players_Group)
 goto_if_false @CAT4_16747
 Text.PrintNow('CAT4_16', 4000, 1)
+284@s = 'CAT4_16'
+gosub @CAT4_COOP_PRINT
 if 
   89@ == 1
 goto_if_false @CAT4_16317
@@ -2902,6 +2979,8 @@ goto_if_false @CAT4_16478
 89@ = 0
 91@ = 1
 Text.PrintNow('CAT4_14', 5000, 1)
+284@s = 'CAT4_14'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_16478
@@ -2923,6 +3002,8 @@ goto_if_false @CAT4_16623
 115@ = Blip.AddForCoord(277@, 278@, 279@)
 Blip.ChangeColor(115@, BlipColor.Yellow)
 Text.PrintNow('CAT4_13', 10000, 1)
+284@s = 'CAT4_13'
+gosub @CAT4_COOP_PRINT
 
 :CAT4_16623
 if 
@@ -2933,6 +3014,8 @@ if
 goto_if_false @CAT4_16689
 116@ = Blip.AddSpriteForCoord(63, 67@, 68@, 69@)
 Text.PrintNow('CAT4_32', 5000, 1)
+284@s = 'CAT4_32'
+gosub @CAT4_COOP_PRINT
 
 :CAT4_16689
 goto @CAT4_16740
@@ -2943,6 +3026,8 @@ Blip.Remove(112@)
 89@ = 0
 91@ = 1
 Text.PrintNow('CAT4_15', 5000, 1)
+284@s = 'CAT4_15'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_16740
@@ -2957,6 +3042,8 @@ Blip.Remove(112@)
 89@ = 0
 91@ = 1
 Text.PrintNow('CAT4_15', 5000, 1)
+284@s = 'CAT4_15'
+gosub @CAT4_COOP_PRINT
 return 
 
 :CAT4_16798
@@ -3024,6 +3111,8 @@ goto @CAT4_17041
 
 :CAT4_17067
 Text.PrintNow('CATX_SA', 10000, 1)
+284@s = 'CATX_SA'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17087
@@ -3052,6 +3141,8 @@ goto @CAT4_17151
 
 :CAT4_17177
 Text.PrintNow('CATX_SB', 10000, 1)
+284@s = 'CATX_SB'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17197
@@ -3081,6 +3172,8 @@ goto @CAT4_17268
 
 :CAT4_17294
 Text.PrintNow('CATX_SC', 10000, 1)
+284@s = 'CATX_SC'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17314
@@ -3111,6 +3204,8 @@ goto @CAT4_17392
 
 :CAT4_17418
 Text.PrintNow('CATX_SD', 10000, 1)
+284@s = 'CATX_SD'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17438
@@ -3140,6 +3235,8 @@ goto @CAT4_17509
 
 :CAT4_17535
 Text.PrintNow('CATX_SE', 10000, 1)
+284@s = 'CATX_SE'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17555
@@ -3169,6 +3266,8 @@ goto @CAT4_17626
 
 :CAT4_17652
 Text.PrintNow('CATX_SF', 10000, 1)
+284@s = 'CATX_SF'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17672
@@ -3198,6 +3297,8 @@ goto @CAT4_17743
 
 :CAT4_17769
 Text.PrintNow('CATX_SG', 10000, 1)
+284@s = 'CATX_SG'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17789
@@ -3227,6 +3328,8 @@ goto @CAT4_17860
 
 :CAT4_17886
 Text.PrintNow('CATX_SH', 10000, 1)
+284@s = 'CATX_SH'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_17906
@@ -3256,6 +3359,8 @@ goto @CAT4_17977
 
 :CAT4_18003
 Text.PrintNow('CATX_TD', 10000, 1)
+284@s = 'CATX_TD'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_18023
@@ -3285,6 +3390,8 @@ goto @CAT4_18094
 
 :CAT4_18120
 Text.PrintNow('CATX_TJ', 10000, 1)
+284@s = 'CATX_TJ'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_18140
@@ -3314,6 +3421,8 @@ goto @CAT4_18211
 
 :CAT4_18237
 Text.PrintNow('CATX_TQ', 10000, 1)
+284@s = 'CATX_TQ'
+gosub @CAT4_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :CAT4_18257
@@ -3463,3 +3572,13 @@ $flag_otb_robbing_peds_panic = 0
 $counter_robbery_cat4 = 0
 return 
 
+:CAT4_COOP_PRINT
+// the network players see the same text as the host (key in 284@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(284@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

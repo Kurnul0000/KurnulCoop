@@ -3,6 +3,7 @@
 
 :DESERT5
 script_name 'DESERT5'
+Coop.EnableSyncingThisScript()
 gosub @DESERT5_47
 if 
   has_deatharrest_been_executed 
@@ -20,6 +21,7 @@ if
   $pilot_test_passed <> 1
 goto_if_false @DESERT5_85
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 
 :DESERT5_85
 Text.LoadMissionText('DSERT5')
@@ -733,6 +735,8 @@ return
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_1A', 5000, 4)
+274@s = 'DES5_1A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_4165
@@ -764,11 +768,15 @@ if
   233@ == 0
 goto_if_false @DESERT5_4355
 Text.PrintNow('DES5_1A', 5000, 4)
+274@s = 'DES5_1A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_25173
 if 
   233@ == 1
 goto_if_false @DESERT5_4348
 Text.PrintNow('DES5_1B', 10000, 4)
+274@s = 'DES5_1B'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_4348
 goto @DESERT5_5461
@@ -789,6 +797,8 @@ if
 goto_if_false @DESERT5_4459
 $d5_plane_reached_takeoff_point = 1
 Text.PrintNow('DES5_1C', 10000, 4)
+274@s = 'DES5_1C'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_4459
 37@, 38@, 39@ = Car.GetCoordinates(35@)
@@ -797,6 +807,8 @@ if
 goto_if_false @DESERT5_4524
 $d5_plane_taken_off = 1
 Text.PrintNow('DES5_1I', 10000, 4)
+274@s = 'DES5_1I'
+gosub @DESERT5_COOP_PRINT
 goto @DESERT5_4561
 
 :DESERT5_4524
@@ -822,7 +834,11 @@ goto_if_false @DESERT5_4718
 116@ = 0
 Text.ClearPrints
 Text.PrintNow('DES5_1F', 7000, 4)
+274@s = 'DES5_1F'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_1J', 10000, 4)
+274@s = 'DES5_1J'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_4718
 goto @DESERT5_4986
@@ -844,12 +860,16 @@ if
   116@ == 1
 goto_if_false @DESERT5_4938
 Text.PrintNow('DES5_1G', 10000, 4)
+274@s = 'DES5_1G'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_4938
 if 
   116@ == 2
 goto_if_false @DESERT5_4972
 Text.PrintNow('DES5_1H', 10000, 4)
+274@s = 'DES5_1H'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_4972
 goto @DESERT5_4986
@@ -988,6 +1008,8 @@ Car.FreezePosition(35@, True)
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_2J', 5000, 4)
+274@s = 'DES5_2J'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_5688
@@ -1027,6 +1049,8 @@ Car.SetForwardSpeed(35@, 30.0)
 118@ = Checkpoint.Create(82@, 83@, 84@, -200.0, 83@, 84@, 3, 129@)
 Hud.DisplayTimerWithString($car_timer, TimerDirection.Up, 'DES5_T4')
 Text.PrintNow('DES5_2J', 5000, 4)
+274@s = 'DES5_2J'
+gosub @DESERT5_COOP_PRINT
 233@ = 1
 
 :DESERT5_5930
@@ -1048,6 +1072,8 @@ if
 goto_if_false @DESERT5_6041
 158@ = 1
 Text.PrintNow('DES5_2C', 5000, 4)
+274@s = 'DES5_2C'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_6041
 if 
@@ -1060,7 +1086,11 @@ Audio.ReportMissionAudioEventAtPosition(-1000.0, -1000.0, -1000.0, 1058)
 220@ = Blip.AddForCoord(308.0, 49@, 52@)
 Text.ClearPrints
 Text.PrintNow('DES5_2I', 5000, 4)
+274@s = 'DES5_2I'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_2D', 7000, 4)
+274@s = 'DES5_2D'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_6164
 goto @DESERT5_6368
@@ -1077,8 +1107,14 @@ goto_if_false @DESERT5_6314
 160@ = 1
 Text.ClearPrints
 Text.PrintNow('DES5_2E', 7000, 4)
+274@s = 'DES5_2E'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_2F', 7000, 4)
+274@s = 'DES5_2F'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_2G', 7000, 4)
+274@s = 'DES5_2G'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_6314
 goto @DESERT5_6368
@@ -1236,6 +1272,8 @@ return
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_1A', 5000, 4)
+274@s = 'DES5_1A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_7144
@@ -1267,6 +1305,8 @@ if
   233@ == 0
 goto_if_false @DESERT5_7445
 Text.PrintNow('DES5_1A', 5000, 4)
+274@s = 'DES5_1A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_25173
 if 
   233@ == 1
@@ -1276,8 +1316,14 @@ goto_if_false @DESERT5_7438
 119@ = Checkpoint.Create(85@, 93@, 101@, 0.0, 93@, 101@, 3, 129@)
 120@ = Checkpoint.Create(86@, 94@, 102@, 85@, 93@, 101@, 3, 129@)
 Text.PrintNow('DES5_3B', 10000, 4)
+274@s = 'DES5_3B'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_3C', 7000, 4)
+274@s = 'DES5_3C'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_3D', 10000, 4)
+274@s = 'DES5_3D'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_7438
 goto @DESERT5_8496
@@ -1322,10 +1368,14 @@ if
   34@ == 4
 goto_if_false @DESERT5_7802
 Text.PrintNow('DES5_3F', 10000, 4)
+274@s = 'DES5_3F'
+gosub @DESERT5_COOP_PRINT
 goto @DESERT5_7818
 
 :DESERT5_7802
 Text.PrintNow('DES5_3E', 10000, 4)
+274@s = 'DES5_3E'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_7818
 if 
@@ -1335,18 +1385,28 @@ if
   34@ == 4
 goto_if_false @DESERT5_7877
 Text.PrintNow('DES5_3G', 10000, 4)
+274@s = 'DES5_3G'
+gosub @DESERT5_COOP_PRINT
 goto @DESERT5_7893
 
 :DESERT5_7877
 Text.PrintNow('DES5_3H', 10000, 4)
+274@s = 'DES5_3H'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_7893
 if 
   116@ == 3
 goto_if_false @DESERT5_7959
 Text.PrintNow('DES5_3K', 10000, 4)
+274@s = 'DES5_3K'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_3L', 7000, 4)
+274@s = 'DES5_3L'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_3M', 10000, 4)
+274@s = 'DES5_3M'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_7959
 goto @DESERT5_7973
@@ -1497,6 +1557,8 @@ return
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_1A', 5000, 4)
+274@s = 'DES5_1A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_8730
@@ -1528,6 +1590,8 @@ if
   233@ == 0
 goto_if_false @DESERT5_8999
 Text.PrintNow('DES5_1A', 5000, 4)
+274@s = 'DES5_1A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_25173
 if 
   233@ == 1
@@ -1537,6 +1601,8 @@ goto_if_false @DESERT5_8992
 119@ = Checkpoint.Create(85@, 93@, 101@, 0.0, 93@, 101@, 3, 129@)
 120@ = Checkpoint.Create(86@, 94@, 102@, 85@, 93@, 101@, 3, 129@)
 Text.PrintNow('DES5_3B', 10000, 4)
+274@s = 'DES5_3B'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_8992
 goto @DESERT5_10293
@@ -1584,10 +1650,14 @@ if
   34@ == 6
 goto_if_false @DESERT5_9374
 Text.PrintNow('DES5_3H', 10000, 4)
+274@s = 'DES5_3H'
+gosub @DESERT5_COOP_PRINT
 goto @DESERT5_9390
 
 :DESERT5_9374
 Text.PrintNow('DES5_3G', 10000, 4)
+274@s = 'DES5_3G'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_9390
 if 
@@ -1597,16 +1667,22 @@ if
   34@ == 6
 goto_if_false @DESERT5_9449
 Text.PrintNow('DES5_3G', 10000, 4)
+274@s = 'DES5_3G'
+gosub @DESERT5_COOP_PRINT
 goto @DESERT5_9465
 
 :DESERT5_9449
 Text.PrintNow('DES5_3H', 10000, 4)
+274@s = 'DES5_3H'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_9465
 if 
   116@ == 3
 goto_if_false @DESERT5_9499
 Text.PrintNow('DES5_3K', 10000, 4)
+274@s = 'DES5_3K'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_9499
 goto @DESERT5_9602
@@ -1618,13 +1694,19 @@ if
   34@ == 6
 goto_if_false @DESERT5_9570
 Text.PrintNow('DES5_5I', 10000, 4)
+274@s = 'DES5_5I'
+gosub @DESERT5_COOP_PRINT
 goto @DESERT5_9586
 
 :DESERT5_9570
 Text.PrintNow('DES5_5H', 10000, 4)
+274@s = 'DES5_5H'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_9586
 Text.Print('DES5_5J', 10000, 4)
+274@s = 'DES5_5J'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_9602
 goto @DESERT5_9689
@@ -1814,6 +1896,8 @@ goto @DESERT5_10498
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_7A', 5000, 4)
+274@s = 'DES5_7A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_10596
@@ -1845,6 +1929,8 @@ if
   233@ == 0
 goto_if_false @DESERT5_10816
 Text.PrintNow('DES5_7A', 10000, 4)
+274@s = 'DES5_7A'
+gosub @DESERT5_COOP_PRINT
 if 
   not Car.IsDead(35@)
 goto_if_false @DESERT5_10809
@@ -1853,6 +1939,8 @@ if
 goto_if_false @DESERT5_10809
 Hud.DisplayTimerWithString($car_timer, TimerDirection.Up, 'DES5_T4')
 Text.PrintNow('DES5_7B', 10000, 4)
+274@s = 'DES5_7B'
+gosub @DESERT5_COOP_PRINT
 233@ = 1
 
 :DESERT5_10809
@@ -1871,7 +1959,11 @@ if
 goto_if_false @DESERT5_10922
 $d5_plane_reached_required_altitude = 1
 Text.PrintNow('DES5_7C', 5000, 4)
+274@s = 'DES5_7C'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_7D', 10000, 4)
+274@s = 'DES5_7D'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_10922
 if 
@@ -1890,9 +1982,17 @@ goto_if_false @DESERT5_11114
 118@ = Checkpoint.Create(109@, 110@, 111@, 0.0, 110@, 111@, 3, 129@)
 Text.ClearPrints
 Text.PrintNow('DES5_7F', 10000, 4)
+274@s = 'DES5_7F'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_7G', 10000, 4)
+274@s = 'DES5_7G'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_7H', 10000, 4)
+274@s = 'DES5_7H'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_7I', 10000, 4)
+274@s = 'DES5_7I'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_11114
 goto @DESERT5_11194
@@ -2045,6 +2145,8 @@ Car.FreezePosition(35@, True)
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_8A', 5000, 4)
+274@s = 'DES5_8A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_11940
@@ -2082,7 +2184,11 @@ Car.FreezePosition(35@, False)
 Car.SetForwardSpeed(35@, 15.0)
 Hud.DisplayTimerWithString($car_timer, TimerDirection.Up, 'DES5_T4')
 Text.PrintNow('DES5_8A', 10000, 4)
+274@s = 'DES5_8A'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_8B', 10000, 4)
+274@s = 'DES5_8B'
+gosub @DESERT5_COOP_PRINT
 220@ = Blip.AddForCoord(56@, 57@, 58@)
 233@ = 1
 
@@ -2101,9 +2207,17 @@ if
 goto_if_false @DESERT5_12314
 162@ = 1
 Text.PrintNow('DES5_8G', 4000, 4)
+274@s = 'DES5_8G'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_8C', 10000, 4)
+274@s = 'DES5_8C'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_8D', 10000, 4)
+274@s = 'DES5_8D'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_8E', 10000, 4)
+274@s = 'DES5_8E'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_12314
 goto @DESERT5_12399
@@ -2275,6 +2389,8 @@ Car.FreezePosition(35@, True)
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_9A', 5000, 4)
+274@s = 'DES5_9A'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_13270
@@ -2311,7 +2427,11 @@ Car.FreezePosition(35@, False)
 Car.SetForwardSpeed(35@, 15.0)
 Hud.DisplayTimerWithString($car_timer, TimerDirection.Up, 'DES5_T4')
 Text.PrintNow('DES5_9A', 10000, 4)
+274@s = 'DES5_9A'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_9B', 10000, 4)
+274@s = 'DES5_9B'
+gosub @DESERT5_COOP_PRINT
 69@ = 418.5
 156@ = 0
 
@@ -2414,6 +2534,8 @@ goto @DESERT5_14150
 
 :DESERT5_14221
 Text.PrintNow('DES5_9D', 10000, 4)
+274@s = 'DES5_9D'
+gosub @DESERT5_COOP_PRINT
 156@ = 0
 
 :DESERT5_14244
@@ -2460,7 +2582,11 @@ goto_if_false @DESERT5_14487
 59@ = -1
 220@ = Blip.AddForCoord(56@, 57@, 58@)
 Text.PrintNow('DES5_9E', 10000, 4)
+274@s = 'DES5_9E'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_5J', 10000, 4)
+274@s = 'DES5_5J'
+gosub @DESERT5_COOP_PRINT
 169@ = 1
 
 :DESERT5_14487
@@ -2652,6 +2778,8 @@ Car.FreezePosition(35@, True)
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_AA', 5000, 4)
+274@s = 'DES5_AA'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_15490
@@ -2693,7 +2821,11 @@ Car.SetForwardSpeed(35@, 20.0)
 128@ = Checkpoint.Create(115@, 113@, 114@, 0.0, 113@, 114@, 3, 129@)
 Hud.DisplayTimerWithString($car_timer, TimerDirection.Up, 'DES5_T4')
 Text.PrintNow('DES5_AA', 7000, 4)
+274@s = 'DES5_AA'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_AB', 10000, 4)
+274@s = 'DES5_AB'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_15778
 goto @DESERT5_16955
@@ -2713,6 +2845,8 @@ Checkpoint.Delete(127@)
 Audio.ReportMissionAudioEventAtPosition(-1000.0, -1000.0, -1000.0, 1058)
 173@ = 1
 Text.PrintNow('DES5_AC', 5000, 4)
+274@s = 'DES5_AC'
+gosub @DESERT5_COOP_PRINT
 $d5_last_pitch = Car.GetPitch(35@)
 $d5_pitch_progress = 0.0
 $d5_negative_progress = 0.0
@@ -2802,6 +2936,8 @@ goto_if_false @DESERT5_16408
 174@ = 1
 220@ = Blip.AddForCoord(115@, 113@, 114@)
 Text.PrintNow('DES5_AD', 10000, 4)
+274@s = 'DES5_AD'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_16408
 goto @DESERT5_16488
@@ -2943,6 +3079,8 @@ Car.FreezePosition(35@, True)
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_AA', 5000, 4)
+274@s = 'DES5_AA'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_17168
@@ -2984,7 +3122,11 @@ Car.SetForwardSpeed(35@, 20.0)
 128@ = Checkpoint.Create(115@, 113@, 114@, 0.0, 113@, 114@, 3, 129@)
 Hud.DisplayTimerWithString($car_timer, TimerDirection.Up, 'DES5_T4')
 Text.PrintNow('DES5_AA', 7000, 4)
+274@s = 'DES5_AA'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_BB', 10000, 4)
+274@s = 'DES5_BB'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_17456
 goto @DESERT5_18535
@@ -3005,6 +3147,8 @@ Audio.ReportMissionAudioEventAtPosition(-1000.0, -1000.0, -1000.0, 1058)
 173@ = 1
 Text.ClearPrints
 Text.PrintNow('DES5_BC', 5000, 4)
+274@s = 'DES5_BC'
+gosub @DESERT5_COOP_PRINT
 $d5_last_roll = Car.GetRoll(35@)
 if 
   0.0 > $d5_last_roll
@@ -3076,6 +3220,8 @@ goto_if_false @DESERT5_17988
 174@ = 1
 220@ = Blip.AddForCoord(115@, 113@, 114@)
 Text.PrintNow('DES5_AD', 10000, 4)
+274@s = 'DES5_AD'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_17988
 goto @DESERT5_18068
@@ -3253,7 +3399,11 @@ Object.SetHeading(135@, 90.0)
 wait 500
 Text.ClearPrints
 Text.PrintNow('DES5_CA', 7000, 4)
+274@s = 'DES5_CA'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_CI', 10000, 4)
+274@s = 'DES5_CI'
+gosub @DESERT5_COOP_PRINT
 gosub @DESERT5_24944
 
 :DESERT5_19046
@@ -3287,6 +3437,8 @@ if
 goto_if_false @DESERT5_19241
 175@ = 1
 Text.PrintNow('DES5_CC', 10000, 4)
+274@s = 'DES5_CC'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_19241
 if 
@@ -3295,9 +3447,17 @@ goto_if_false @DESERT5_19331
 176@ = 1
 Text.ClearPrints
 Text.PrintNow('DES5_CD', 7000, 4)
+274@s = 'DES5_CD'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_CF', 7000, 4)
+274@s = 'DES5_CF'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_CH', 7000, 4)
+274@s = 'DES5_CH'
+gosub @DESERT5_COOP_PRINT
 Text.Print('DES5_CE', 7000, 4)
+274@s = 'DES5_CE'
+gosub @DESERT5_COOP_PRINT
 
 :DESERT5_19331
 if 
@@ -5245,3 +5405,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DESERT5_COOP_PRINT
+// the network players see the same text as the host (key in 274@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(274@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

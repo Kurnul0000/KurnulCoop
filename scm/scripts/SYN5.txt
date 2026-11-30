@@ -3,6 +3,7 @@
 
 :SYN5
 script_name 'SYN5'
+Coop.EnableSyncingThisScript()
 gosub @SYN5_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :SYN5_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('SYN5')
 if 
   $onmission == 0
@@ -263,6 +265,8 @@ World.ClearArea(1, -1721.4, 1276.2, 16.9, 1.0)
 Char.SetCoordinates($cesar, -1721.4, 1276.2, 16.9)
 Char.SetHeading($cesar, 326.3)
 Text.PrintNow('SYN5_01', 7000, 1)
+202@s = 'SYN5_01'
+gosub @SYN5_COOP_PRINT
 Player.MakeGangReappear
 Char.HideWeaponForScriptedCutscene($scplayer, False)
 Hud.SwitchWidescreen(False)
@@ -989,6 +993,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.PrintNow('SYN5_02', 7000, 1)
+202@s = 'SYN5_02'
+gosub @SYN5_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :SYN5_7193
@@ -1459,6 +1465,8 @@ Player.SetControl($player1, True)
 Text.ClearPrints
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 Text.PrintNow('SYN5_05', 5500, 1)
+202@s = 'SYN5_05'
+gosub @SYN5_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :SYN5_9627
@@ -2562,6 +2570,8 @@ Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.ClearPrints
 Text.PrintNow('SYN5_06', 4000, 1)
+202@s = 'SYN5_06'
+gosub @SYN5_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :SYN5_17359
@@ -3148,6 +3158,8 @@ Streaming.RemoveAnimation("MISC")
 Streaming.RemoveAnimation("RYDER")
 Text.ClearPrints
 Text.Print('SYN5_07', 7000, 1)
+202@s = 'SYN5_07'
+gosub @SYN5_COOP_PRINT
 Game.ShutAllCharsUp(False)
 Hud.SwitchWidescreen(False)
 Player.MakeGangReappear
@@ -3193,6 +3205,8 @@ if
 goto_if_false @SYN5_21659
 Text.ClearThisPrint('SYN5_07')
 Text.PrintNow('SYN5_08', 7000, 1)
+202@s = 'SYN5_08'
+gosub @SYN5_COOP_PRINT
 133@ = 1
 
 :SYN5_21659
@@ -3208,6 +3222,8 @@ goto_if_false @SYN5_21762
 86@ = Blip.AddForCar(66@)
 Blip.SetAsFriendly(86@, True)
 Text.PrintNow('SYN5_11', 7000, 1)
+202@s = 'SYN5_11'
+gosub @SYN5_COOP_PRINT
 133@ = 2
 
 :SYN5_21762
@@ -3250,6 +3266,8 @@ if
   132@ == 0
 goto_if_false @SYN5_21981
 Text.PrintNow('SYN5_12', 7000, 1)
+202@s = 'SYN5_12'
+gosub @SYN5_COOP_PRINT
 133@ = 4
 
 :SYN5_21981
@@ -3353,6 +3371,8 @@ if
 goto_if_false @SYN5_22612
 Text.ClearPrints
 Text.PrintNow('SYN5_09', 4000, 1)
+202@s = 'SYN5_09'
+gosub @SYN5_COOP_PRINT
 goto @SYN5_23151
 
 :SYN5_22612
@@ -3556,6 +3576,8 @@ if
 goto_if_false @SYN5_23664
 Text.ClearPrints
 Text.PrintNow('SYN5_04', 7000, 1)
+202@s = 'SYN5_04'
+gosub @SYN5_COOP_PRINT
 90@ = 1
 
 :SYN5_23664
@@ -3582,6 +3604,8 @@ if
 goto_if_false @SYN5_23798
 Text.ClearPrints
 Text.PrintNow('SYN5_05', 7000, 1)
+202@s = 'SYN5_05'
+gosub @SYN5_COOP_PRINT
 90@ = 1
 
 :SYN5_23798
@@ -4882,6 +4906,8 @@ goto @SYN5_33070
 
 :SYN5_33047
 Text.Print('SYN5_10', 7000, 1)
+202@s = 'SYN5_10'
+gosub @SYN5_COOP_PRINT
 132@ = 15
 
 :SYN5_33070
@@ -4889,6 +4915,8 @@ goto @SYN5_33100
 
 :SYN5_33077
 Text.Print('SYN5_10', 7000, 1)
+202@s = 'SYN5_10'
+gosub @SYN5_COOP_PRINT
 132@ = 15
 
 :SYN5_33100
@@ -4917,6 +4945,8 @@ if
   189@ == 0
 goto_if_false @SYN5_33261
 Text.PrintNow('SYN5_06', 4000, 1)
+202@s = 'SYN5_06'
+gosub @SYN5_COOP_PRINT
 TIMERB = 0
 
 :SYN5_33261
@@ -5015,3 +5045,13 @@ Text.ClearThisPrint(136@(134@,16s))
 :SYN5_33712
 return 
 
+:SYN5_COOP_PRINT
+// the network players see the same text as the host (key in 202@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(202@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

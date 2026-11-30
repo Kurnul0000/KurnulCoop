@@ -3,6 +3,7 @@
 
 :DESERT6
 script_name 'DESERT6'
+Coop.EnableSyncingThisScript()
 gosub @DESERT6_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DESERT6_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 75@ = 0
 76@ = 0
@@ -204,6 +206,8 @@ if
   35@ == 0
 goto_if_false @DESERT6_1228
 Text.PrintNow('DES6_00', 7000, 1)
+186@s = 'DES6_00'
+gosub @DESERT6_COOP_PRINT
 gosub @DESERT6_6258
 81@ = 1
 gosub @DESERT6_7633
@@ -383,6 +387,8 @@ if
   Camera.IsPointOnScreen(159@, 160@, 161@, 5.0)
 goto_if_false @DESERT6_2331
 Text.PrintNow('DES6_09', 7000, 1)
+186@s = 'DES6_09'
+gosub @DESERT6_COOP_PRINT
 168@ = 1
 169@ = 1
 set_lvar_int_to_lvar_int 144@ = 46@
@@ -457,6 +463,8 @@ if and
   79@ <> 2
 goto_if_false @DESERT6_2707
 Text.PrintNow('DES6_06', 7000, 1)
+186@s = 'DES6_06'
+gosub @DESERT6_COOP_PRINT
 167@ = 1
 
 :DESERT6_2707
@@ -474,6 +482,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @DESERT6_2820
 Text.PrintNow('AREA51', 7000, 1)
+186@s = 'AREA51'
+gosub @DESERT6_COOP_PRINT
 180@ = 1
 
 :DESERT6_2820
@@ -512,6 +522,8 @@ if
   35@ == 0
 goto_if_false @DESERT6_3201
 Text.PrintNow('DES6_10', 5000, 1)
+186@s = 'DES6_10'
+gosub @DESERT6_COOP_PRINT
 set_lvar_int_to_lvar_int 137@ = 46@
 137@ += 5000
 153@ = -76.4228
@@ -618,6 +630,8 @@ if
   500.0 > 72@
 goto_if_false @DESERT6_3730
 Text.PrintNow('DES6_11', 7000, 1)
+186@s = 'DES6_11'
+gosub @DESERT6_COOP_PRINT
 170@ = 1
 171@ = 1
 set_lvar_int_to_lvar_int 145@ = 46@
@@ -636,6 +650,8 @@ goto @DESERT6_3808
 
 :DESERT6_3792
 Text.PrintNow('DES6_11', 7000, 1)
+186@s = 'DES6_11'
+gosub @DESERT6_COOP_PRINT
 
 :DESERT6_3808
 if 
@@ -675,6 +691,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @DESERT6_4076
 Text.PrintNow('AREA51', 7000, 1)
+186@s = 'AREA51'
+gosub @DESERT6_COOP_PRINT
 180@ = 1
 
 :DESERT6_4076
@@ -750,6 +768,8 @@ if
   79@ <> 2
 goto_if_false @DESERT6_4520
 Text.PrintNow('DES6_07', 1000, 1)
+186@s = 'DES6_07'
+gosub @DESERT6_COOP_PRINT
 
 :DESERT6_4520
 goto @DESERT6_4574
@@ -1684,6 +1704,7 @@ goto @DESERT6_9905
 :DESERT6_9929
 Cutscene.Clear
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Hud.SwitchWidescreen(False)
 return 
 
@@ -1766,14 +1787,20 @@ switch_start 45@ total_jumps 3 default_jump 0 @DESERT6_10457 jumps 1 @DESERT6_10
 
 :DESERT6_10388
 Text.PrintNow('DES6_99', 5000, 1)
+186@s = 'DES6_99'
+gosub @DESERT6_COOP_PRINT
 goto @DESERT6_10457
 
 :DESERT6_10411
 Text.PrintNow('DES6_98', 5000, 1)
+186@s = 'DES6_98'
+gosub @DESERT6_COOP_PRINT
 goto @DESERT6_10457
 
 :DESERT6_10434
 Text.PrintNow('DES6_97', 5000, 1)
+186@s = 'DES6_97'
+gosub @DESERT6_COOP_PRINT
 goto @DESERT6_10457
 
 :DESERT6_10457
@@ -1852,3 +1879,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DESERT6_COOP_PRINT
+// the network players see the same text as the host (key in 186@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(186@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

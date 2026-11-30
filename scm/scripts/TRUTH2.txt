@@ -3,6 +3,7 @@
 
 :TRUTH2
 script_name 'TRUTH2'
+Coop.EnableSyncingThisScript()
 gosub @TRUTH2_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :TRUTH2_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('TRU2')
 if 
   $onmission == 0
@@ -341,10 +343,15 @@ Char.SetCoordinates($scplayer, -1089.9, -1644.1, 75.4)
 Char.SetHeading($scplayer, 283.3)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Camera.DoFade(1, 500)
 Text.Print('TRU2_01', 7000, 1)
+218@s = 'TRU2_01'
+gosub @TRUTH2_COOP_PRINT
 Text.Print('TRU2_02', 7000, 1)
+218@s = 'TRU2_02'
+gosub @TRUTH2_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 
@@ -944,6 +951,8 @@ Blip.Remove(42@)
 42@ = Blip.AddForCoord(-1075.5, -1648.5, 75.1)
 Blip.SetCoordAppearance(42@, 1)
 Text.Print('TRU2_14', 11000, 1)
+218@s = 'TRU2_14'
+gosub @TRUTH2_COOP_PRINT
 144@ = 0
 88@ = 0
 87@ = 1
@@ -1097,6 +1106,8 @@ if
   not Car.IsDead(35@)
 goto_if_false @TRUTH2_8872
 Text.PrintNow('TRU2_15', 7000, 1)
+218@s = 'TRU2_15'
+gosub @TRUTH2_COOP_PRINT
 
 :TRUTH2_8872
 if 
@@ -1175,6 +1186,8 @@ Hud.ClearTimer($t2_cop_timer)
 Text.ClearPrints
 Audio.SetRadioChannel(RadioChannel.KDST)
 Text.Print('TRU2_17', 11000, 1)
+218@s = 'TRU2_17'
+gosub @TRUTH2_COOP_PRINT
 Car.SetStatus(34@, EntityStatus.Physics)
 Car.SetCruiseSpeed(34@, 0.0)
 Car.SetTempAction(34@, TempAction.HandbrakeStraight, 1000)
@@ -1209,6 +1222,8 @@ goto_if_false @TRUTH2_9546
 Car.SetStatus(34@, EntityStatus.Player)
 Text.ClearThisPrint('TRU2_17')
 Text.PrintNow('TRU2_12', 7000, 1)
+218@s = 'TRU2_12'
+gosub @TRUTH2_COOP_PRINT
 Char.ShutUpForScriptedSpeech($scplayer, True)
 Char.ShutUpForScriptedSpeech($truth, True)
 Blip.Remove(42@)
@@ -1426,6 +1441,8 @@ Char.GiveWeapon(37@, WeaponType.NightStick, 1)
 :TRUTH2_10679
 Task.CharArrestChar(37@, $truth)
 Text.PrintNow('TRU2_10', 7000, 1)
+218@s = 'TRU2_10'
+gosub @TRUTH2_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :TRUTH2_10710
@@ -1480,6 +1497,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 Text.PrintNow('TRU2_10', 5500, 1)
+218@s = 'TRU2_10'
+gosub @TRUTH2_COOP_PRINT
 Camera.DoFade(1, 500)
 
 :TRUTH2_10944
@@ -1800,6 +1819,8 @@ if
 goto_if_false @TRUTH2_12709
 Text.ClearPrints
 Text.PrintNow('TRU2_08', 7000, 1)
+218@s = 'TRU2_08'
+gosub @TRUTH2_COOP_PRINT
 90@ = 1
 
 :TRUTH2_12709
@@ -1808,6 +1829,8 @@ if
 goto_if_false @TRUTH2_12750
 Text.ClearPrints
 Text.PrintNow('TRU2_09', 7000, 1)
+218@s = 'TRU2_09'
+gosub @TRUTH2_COOP_PRINT
 90@ = 1
 
 :TRUTH2_12750
@@ -1857,6 +1880,8 @@ Blip.Remove(42@)
 42@ = Blip.AddForPickup(40@)
 Blip.SetAsFriendly(42@, False)
 Text.PrintNow('TRU2_13', 7000, 1)
+218@s = 'TRU2_13'
+gosub @TRUTH2_COOP_PRINT
 148@ = 1
 
 :TRUTH2_13016
@@ -2044,6 +2069,8 @@ Blip.SetCoordAppearance(64@, 2)
 
 :TRUTH2_14199
 Text.PrintNow('TRU2_01', 11000, 1)
+218@s = 'TRU2_01'
+gosub @TRUTH2_COOP_PRINT
 148@ = 0
 
 :TRUTH2_14222
@@ -2062,6 +2089,8 @@ Blip.Remove(42@)
 42@ = Blip.AddForPickup(41@)
 Blip.SetAsFriendly(42@, False)
 Text.PrintNow('TRU2_13', 7000, 1)
+218@s = 'TRU2_13'
+gosub @TRUTH2_COOP_PRINT
 150@ = 1
 
 :TRUTH2_14340
@@ -2077,6 +2106,8 @@ if
 goto_if_false @TRUTH2_14419
 42@ = Blip.AddForCar(35@)
 Text.PrintNow('TRU2_15', 11000, 1)
+218@s = 'TRU2_15'
+gosub @TRUTH2_COOP_PRINT
 
 :TRUTH2_14419
 150@ = 0
@@ -2591,6 +2622,8 @@ goto @TRUTH2_17961
 
 :TRUTH2_17938
 Text.Print('TRU2_17', 11000, 1)
+218@s = 'TRU2_17'
+gosub @TRUTH2_COOP_PRINT
 151@ = 13
 
 :TRUTH2_17961
@@ -2630,6 +2663,8 @@ if
   214@ == 0
 goto_if_false @TRUTH2_18167
 Text.Print('TRU2_12', 7000, 1)
+218@s = 'TRU2_12'
+gosub @TRUTH2_COOP_PRINT
 
 :TRUTH2_18167
 if 
@@ -2727,3 +2762,13 @@ Text.ClearThisPrint(154@(152@,16s))
 :TRUTH2_18630
 return 
 
+:TRUTH2_COOP_PRINT
+// the network players see the same text as the host (key in 218@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(218@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

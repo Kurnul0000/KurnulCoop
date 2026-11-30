@@ -3,6 +3,7 @@
 
 :DOC2
 script_name 'DOC2'
+Coop.EnableSyncingThisScript()
 gosub @DOC2_47
 if 
   has_deatharrest_been_executed 
@@ -23,6 +24,7 @@ $d2_rnd = 0
 99@ = DecisionMakerChar.Load(DecisionMakerType.Weak)
 Camera.SetFadingColor(0, 0, 0)
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Text.LoadMissionText('DOC2')
 Player.SetControl($player1, False)
@@ -344,11 +346,14 @@ World.ClearArea(1, 2162.705, 1430.309, 9.8203, 10.0)
 Camera.SetFixedPosition(2162.541, 1423.84, 9.9728, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2162.558, 1424.803, 10.2424, SwitchType.JumpCut)
 Camera.SetFadingColor(0, 0, 0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, Fade.Out)
 130@ = 2
 135@ = 2
 wait 1000
 Text.PrintNow('DOC2_X', 5000, 1)
+146@s = 'DOC2_X'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_4024
@@ -399,6 +404,8 @@ Text.ClearPrints
 gosub @DOC2_14020
 Camera.SetBehindPlayer
 Text.PrintNow('DOC2_01', 7000, 1)
+146@s = 'DOC2_01'
+gosub @DOC2_COOP_PRINT
 
 :DOC2_4228
 if and
@@ -654,6 +661,8 @@ Char.StartFacialTalk(95@, 2000)
 :DOC2_6014
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_AA', 3000, 1)
+146@s = 'DOGG_AA'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_6217
 
 :DOC2_6041
@@ -676,6 +685,8 @@ Char.StartFacialTalk(95@, 2000)
 :DOC2_6102
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_AC', 3000, 1)
+146@s = 'DOGG_AC'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_6217
 
 :DOC2_6129
@@ -698,6 +709,8 @@ Char.StartFacialTalk(95@, 2000)
 :DOC2_6190
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_AG', 3000, 1)
+146@s = 'DOGG_AG'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_6217
 
 :DOC2_6217
@@ -791,6 +804,8 @@ goto @DOC2_6602
 
 :DOC2_6663
 Text.PrintNow('DOC2_05', 3000, 1)
+146@s = 'DOC2_05'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_6686
@@ -812,6 +827,8 @@ if
   134@ == 1
 goto_if_false @DOC2_6781
 Text.PrintNow('DOC2_05', 3000, 1)
+146@s = 'DOC2_05'
+gosub @DOC2_COOP_PRINT
 
 :DOC2_6781
 Text.ClearPrints
@@ -865,6 +882,8 @@ if
   not Char.LocateAnyMeans3D($scplayer, 0, 2149.407, 1431.497, 9.8203, 100.0, 100.0, 100.0)
 goto_if_false @DOC2_7090
 Text.PrintNow('DOC2_10', 4000, 1)
+146@s = 'DOC2_10'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_13046
 
 :DOC2_7090
@@ -886,6 +905,8 @@ if
   89@ == 1
 goto_if_false @DOC2_7210
 Text.PrintNow('DOC2_19', 4000, 1)
+146@s = 'DOC2_19'
+gosub @DOC2_COOP_PRINT
 Blip.ChangeDisplay(35@, BlipDisplay.Both)
 Blip.ChangeDisplay(92@, BlipDisplay.Neither)
 89@ = 0
@@ -905,6 +926,8 @@ if and
   112@ == 2
 goto_if_false @DOC2_7324
 Text.PrintNow('DOC2_11', 4000, 1)
+146@s = 'DOC2_11'
+gosub @DOC2_COOP_PRINT
 112@ = 0
 
 :DOC2_7324
@@ -943,6 +966,8 @@ goto @DOC2_7573
 :DOC2_7599
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_BA', 4000, 1)
+146@s = 'DOGG_BA'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_7754
 
 :DOC2_7626
@@ -959,6 +984,8 @@ goto @DOC2_7637
 :DOC2_7663
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_BB', 4000, 1)
+146@s = 'DOGG_BB'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_7754
 
 :DOC2_7690
@@ -975,6 +1002,8 @@ goto @DOC2_7701
 :DOC2_7727
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_BC', 4000, 1)
+146@s = 'DOGG_BC'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_7754
 
 :DOC2_7754
@@ -1170,6 +1199,8 @@ goto_if_false @DOC2_8838
 Streaming.RemoveAnimation("ON_LOOKERS")
 wait 1000
 Text.PrintNow('DOC2_06', 5000, 1)
+146@s = 'DOC2_06'
+gosub @DOC2_COOP_PRINT
 TIMERA = 0
 
 :DOC2_9058
@@ -1255,6 +1286,8 @@ if
 goto_if_false @DOC2_9570
 124@ = 6
 Text.PrintNow('DOC2_19', 4000, 1)
+146@s = 'DOC2_19'
+gosub @DOC2_COOP_PRINT
 117@ = 1
 
 :DOC2_9570
@@ -1265,6 +1298,8 @@ if
   117@ == 1
 goto_if_false @DOC2_9618
 Text.PrintNow('DOC2_20', 4000, 1)
+146@s = 'DOC2_20'
+gosub @DOC2_COOP_PRINT
 117@ = 0
 
 :DOC2_9618
@@ -1602,6 +1637,8 @@ goto @DOC2_11607
 :DOC2_11633
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FA', 3000, 1)
+146@s = 'DOGG_FA'
+gosub @DOC2_COOP_PRINT
 Camera.SetInterpolationParameters(0.0, 6000)
 Camera.SetFixedPosition(1872.495, 2243.844, 14.0672, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(1872.971, 2243.143, 13.5352, SwitchType.Interpolation)
@@ -1634,6 +1671,8 @@ goto @DOC2_11782
 :DOC2_11808
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FB', 3000, 1)
+146@s = 'DOGG_FB'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_11835
@@ -1679,6 +1718,8 @@ goto @DOC2_11957
 :DOC2_11983
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FC', 3000, 1)
+146@s = 'DOGG_FC'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_12010
@@ -1708,6 +1749,8 @@ goto @DOC2_12071
 :DOC2_12097
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FD', 3000, 1)
+146@s = 'DOGG_FD'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_12124
@@ -1753,6 +1796,8 @@ goto @DOC2_12246
 :DOC2_12272
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FE', 3000, 1)
+146@s = 'DOGG_FE'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_12299
@@ -1782,6 +1827,8 @@ goto @DOC2_12360
 :DOC2_12386
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FF', 2000, 1)
+146@s = 'DOGG_FF'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_12413
@@ -1841,6 +1888,8 @@ goto @DOC2_12649
 :DOC2_12675
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('DOGG_FG', 3000, 1)
+146@s = 'DOGG_FG'
+gosub @DOC2_COOP_PRINT
 TIMERB = 0
 
 :DOC2_12702
@@ -1938,10 +1987,14 @@ if
   5 > 91@
 goto_if_false @DOC2_13160
 Text.PrintNow('DOC2_09', 4000, 1)
+146@s = 'DOC2_09'
+gosub @DOC2_COOP_PRINT
 goto @DOC2_13176
 
 :DOC2_13160
 Text.PrintNow('DOC2_10', 4000, 1)
+146@s = 'DOC2_10'
+gosub @DOC2_COOP_PRINT
 
 :DOC2_13176
 if 
@@ -1954,6 +2007,8 @@ if or
   $d2_instance_health == 0
 goto_if_false @DOC2_13231
 Text.PrintNow('DOC2_10', 4000, 1)
+146@s = 'DOC2_10'
+gosub @DOC2_COOP_PRINT
 
 :DOC2_13231
 return 
@@ -2278,3 +2333,13 @@ Text.ClearThisPrint(127@s)
 :DOC2_14988
 return 
 
+:DOC2_COOP_PRINT
+// the network players see the same text as the host (key in 146@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(146@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

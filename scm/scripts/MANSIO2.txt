@@ -3,6 +3,7 @@
 
 :MANSIO2
 script_name 'MANSIO2'
+Coop.EnableSyncingThisScript()
 gosub @MANSIO2_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :MANSIO2_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 75@ = 0
 76@ = 0
@@ -1071,6 +1073,8 @@ Char.SetIsTargetPriority(131@(50@,6i), True)
 221@ = 501.0938
 222@ = 2.7322
 Text.PrintNow('MAN2_20', 7000, 1)
+300@s = 'MAN2_20'
+gosub @MANSIO2_COOP_PRINT
 World.SetCarDensityMultiplier(1.0)
 243@ = 0
 Audio.LoadMissionAudio(1824, 3)
@@ -1191,6 +1195,8 @@ if
   35@ == 5
 goto_if_false @MANSIO2_7482
 Text.PrintNow('MAN2_32', 8000, 1)
+300@s = 'MAN2_32'
+gosub @MANSIO2_COOP_PRINT
 35@ = 99
 
 :MANSIO2_7482
@@ -1353,6 +1359,8 @@ if
   is_local_var_bit_set_const 85@ bit 3
 goto_if_false @MANSIO2_8348
 Text.PrintNow('MAN2_21', 7000, 1)
+300@s = 'MAN2_21'
+gosub @MANSIO2_COOP_PRINT
 228@ = 1
 
 :MANSIO2_8348
@@ -1500,6 +1508,8 @@ Hud.SwitchWidescreen(True)
 Camera.SetFixedPosition(-1304.926, 489.9207, 11.6599, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-1304.047, 490.3978, 11.6435, SwitchType.JumpCut)
 Text.PrintNow('MAN2_22', 6000, 1)
+300@s = 'MAN2_22'
+gosub @MANSIO2_COOP_PRINT
 set_lvar_int_to_lvar_int 194@ = 46@
 194@ += 4000
 Camera.DoFade(1, 500)
@@ -1550,6 +1560,8 @@ goto_if_false @MANSIO2_10017
 Camera.SetFixedPosition(-1400.167, 517.7336, 11.9235, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-1401.079, 518.1353, 12.0041, SwitchType.JumpCut)
 Text.PrintNow('MAN2_25', 5000, 1)
+300@s = 'MAN2_25'
+gosub @MANSIO2_COOP_PRINT
 set_lvar_int_to_lvar_int 194@ = 46@
 194@ += 3800
 set_lvar_int_to_lvar_int 202@ = 46@
@@ -1647,6 +1659,8 @@ Camera.SetFixedPosition(-1395.611, 493.0729, 5.3645, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-1394.977, 493.8029, 5.109, SwitchType.JumpCut)
 Weather.ForceNow(WeatherType.SunnySf)
 Text.PrintNow('MAN2_23', 6000, 1)
+300@s = 'MAN2_23'
+gosub @MANSIO2_COOP_PRINT
 set_lvar_int_to_lvar_int 194@ = 46@
 194@ += 5800
 35@ += 1
@@ -1718,6 +1732,8 @@ goto_if_false @MANSIO2_10770
 
 :MANSIO2_10770
 Text.PrintNow('MAN2_46', 5000, 1)
+300@s = 'MAN2_46'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_10873
 
 :MANSIO2_10793
@@ -1918,6 +1934,8 @@ Audio.ReportMissionAudioEventAtObject(159@, 1128)
 
 :MANSIO2_11963
 Text.PrintNow('MAN2_31', 7000, 1)
+300@s = 'MAN2_31'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_11979
 if 
@@ -2126,6 +2144,8 @@ Player.SetControl($player1, True)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.PrintNow('MAN2_25', 15000, 1)
+300@s = 'MAN2_25'
+gosub @MANSIO2_COOP_PRINT
 35@ += 1
 
 :MANSIO2_13361
@@ -2201,6 +2221,8 @@ goto_if_false @MANSIO2_13745
 77@ = 0
 75@ = 0
 Text.PrintNow('MAN2_25', 15000, 1)
+300@s = 'MAN2_25'
+gosub @MANSIO2_COOP_PRINT
 35@ = 6
 
 :MANSIO2_13745
@@ -2220,6 +2242,8 @@ if
   Char.IsInModel($scplayer, 520)
 goto_if_false @MANSIO2_13872
 Text.PrintNow('MAN2_24', 5000, 1)
+300@s = 'MAN2_24'
+gosub @MANSIO2_COOP_PRINT
 229@ = 1
 
 :MANSIO2_13872
@@ -2668,26 +2692,38 @@ switch_start 213@ total_jumps 6 default_jump 0 @MANSIO2_16724 jumps 1 @MANSIO2_1
 
 :MANSIO2_16586
 Text.PrintNow('MAN2_47', 7000, 1)
+300@s = 'MAN2_47'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_16724
 
 :MANSIO2_16609
 Text.PrintNow('MAN2_49', 7000, 1)
+300@s = 'MAN2_49'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_16724
 
 :MANSIO2_16632
 Text.PrintNow('MAN2_40', 7000, 1)
+300@s = 'MAN2_40'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_16724
 
 :MANSIO2_16655
 Text.PrintNow('MAN2_41', 7000, 1)
+300@s = 'MAN2_41'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_16724
 
 :MANSIO2_16678
 Text.PrintNow('MAN2_42', 7000, 1)
+300@s = 'MAN2_42'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_16724
 
 :MANSIO2_16701
 Text.PrintNow('MAN2_43', 7000, 1)
+300@s = 'MAN2_43'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_16724
 
 :MANSIO2_16724
@@ -2718,6 +2754,8 @@ if
 goto_if_false @MANSIO2_16955
 Blip.Remove(165@)
 Text.PrintNow('MAN2_25', 5000, 1)
+300@s = 'MAN2_25'
+gosub @MANSIO2_COOP_PRINT
 296@ = 1
 
 :MANSIO2_16955
@@ -3116,10 +3154,14 @@ if
   50@ == 1
 goto_if_false @MANSIO2_19738
 Text.PrintNow('MAN2_36', 7000, 1)
+300@s = 'MAN2_36'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_19754
 
 :MANSIO2_19738
 Text.PrintNow('MAN2_35', 7000, 1)
+300@s = 'MAN2_35'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_19754
 35@ += 1
@@ -3181,6 +3223,8 @@ if
   257@ == 0
 goto_if_false @MANSIO2_20076
 Text.PrintNow('MAN2_44', 5000, 1)
+300@s = 'MAN2_44'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_20076
 if 
@@ -3248,6 +3292,8 @@ if
   256@ == 0
 goto_if_false @MANSIO2_20441
 Text.PrintNow('MAN2_28', 5000, 1)
+300@s = 'MAN2_28'
+gosub @MANSIO2_COOP_PRINT
 234@ = 1
 
 :MANSIO2_20441
@@ -3280,6 +3326,8 @@ if
   not Blip.DoesExist(179@)
 goto_if_false @MANSIO2_20690
 Text.PrintNow('MAN2_37', 5000, 1)
+300@s = 'MAN2_37'
+gosub @MANSIO2_COOP_PRINT
 179@ = Blip.AddForCar(145@)
 Blip.SetAsFriendly(179@, True)
 goto @MANSIO2_20865
@@ -3544,6 +3592,8 @@ if
   is_local_var_bit_set_const 85@ bit 8
 goto_if_false @MANSIO2_22171
 Text.PrintNow('MAN2_26', 10000, 1)
+300@s = 'MAN2_26'
+gosub @MANSIO2_COOP_PRINT
 35@ += 1
 
 :MANSIO2_22171
@@ -3589,6 +3639,8 @@ goto_if_false @MANSIO2_22505
 222@ = 15.8205
 165@ = Blip.AddForCoord(220@, 221@, 222@)
 Text.PrintNow('MAN2_33', 5000, 1)
+300@s = 'MAN2_33'
+gosub @MANSIO2_COOP_PRINT
 35@ += 1
 
 :MANSIO2_22505
@@ -4089,6 +4141,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_25445
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_25445
 281@(48@,2i) = 1
@@ -4175,6 +4229,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_26008
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_26008
 281@(48@,2i) = 1
@@ -5702,6 +5758,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_37485
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_37485
 281@(52@,2i) = 1
@@ -5721,6 +5779,8 @@ goto_if_false @MANSIO2_37641
 189@(52@,2i) = 12
 281@(52@,2i) = 1
 Text.PrintNow('MAN2_48', 7000, 1)
+300@s = 'MAN2_48'
+gosub @MANSIO2_COOP_PRINT
 gosub @MANSIO2_38806
 if 
   213@ == 0
@@ -5745,6 +5805,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_37746
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_37746
 281@(52@,2i) = 1
@@ -5783,6 +5845,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_37992
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_37992
 281@(52@,2i) = 1
@@ -5809,6 +5873,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_38162
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_38162
 281@(52@,2i) = 1
@@ -5827,6 +5893,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_38257
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_38257
 281@(52@,2i) = 1
@@ -6088,6 +6156,8 @@ if
   213@ <> 1
 goto_if_false @MANSIO2_39902
 Text.PrintNow('MAN2_45', 7000, 1)
+300@s = 'MAN2_45'
+gosub @MANSIO2_COOP_PRINT
 
 :MANSIO2_39902
 281@(48@,2i) = 1
@@ -7789,6 +7859,7 @@ Camera.SetBehindPlayer
 Clock.SetTimeOfDay(8, 0)
 wait 2000
 Camera.SetFadingColor(0, 0, 0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 Game.SetRelationship(RelationshipType.Hate, PedType.Mission2, PedType.Player1)
 Game.SetRelationship(RelationshipType.Respect, PedType.Mission1, PedType.Mission2)
@@ -7909,26 +7980,38 @@ switch_start 45@ total_jumps 6 default_jump 0 @MANSIO2_52387 jumps 1 @MANSIO2_52
 
 :MANSIO2_52249
 Text.PrintNow('MAN2_80', 5000, 1)
+300@s = 'MAN2_80'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_52387
 
 :MANSIO2_52272
 Text.PrintNow('MAN2_81', 5000, 1)
+300@s = 'MAN2_81'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_52387
 
 :MANSIO2_52295
 Text.PrintNow('MAN2_82', 5000, 1)
+300@s = 'MAN2_82'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_52387
 
 :MANSIO2_52318
 Text.PrintNow('MAN2_83', 5000, 1)
+300@s = 'MAN2_83'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_52387
 
 :MANSIO2_52341
 Text.PrintNow('MAN2_84', 5000, 1)
+300@s = 'MAN2_84'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_52387
 
 :MANSIO2_52364
 Text.PrintNow('MAN2_ZZ', 5000, 1)
+300@s = 'MAN2_ZZ'
+gosub @MANSIO2_COOP_PRINT
 goto @MANSIO2_52387
 
 :MANSIO2_52387
@@ -7950,6 +8033,8 @@ Stat.RegisterMissionPassed('MAN_2')
 Stat.PlayerMadeProgress(1)
 Stat.SetInt(StatId.PassedMansion2, 1)
 Text.PrintNow('MAN2_34', 7000, 1)
+300@s = 'MAN2_34'
+gosub @MANSIO2_COOP_PRINT
 $flag_mansion_mission_counter += 1
 $gun_toreno1 = Pickup.Create(359, 15, -686.0, 934.0, 13.5)
 $gun_toreno2 = Pickup.Create(360, 15, -690.0, 934.0, 13.5)
@@ -8119,3 +8204,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:MANSIO2_COOP_PRINT
+// the network players see the same text as the host (key in 300@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(300@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

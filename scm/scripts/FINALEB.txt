@@ -12,6 +12,7 @@ terminate_this_script
 :FINALEB_36
 $onmission = 1
 script_name 'FINALEB'
+Coop.EnableSyncingThisScript()
 wait 0
 Text.LoadMissionText('RIOT4')
 97@ = DecisionMakerChar.Load(DecisionMakerType.Empty)
@@ -213,6 +214,7 @@ Streaming.LoadScene(2552.29, -1294.24, 1044.84)
 World.ClearArea(0, 2552.38, -1294.06, 1044.84, 100.0)
 Streaming.LoadScene(2552.29, -1294.24, 1044.84)
 Clock.SetTimeOfDay(0, 0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :FINALEB_1358
@@ -238,6 +240,8 @@ if
 goto_if_false @FINALEB_1481
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('ROT4_ZC', 3500, 1)
+186@s = 'ROT4_ZC'
+gosub @FINALEB_COOP_PRINT
 
 :FINALEB_1481
 wait 500
@@ -256,6 +260,8 @@ wait 2500
 Camera.SetFixedPosition(2565.816, -1296.732, 1044.403, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(2564.824, -1296.613, 1044.444, SwitchType.JumpCut)
 Text.PrintNow('RM4_38', 10000, 1)
+186@s = 'RM4_38'
+gosub @FINALEB_COOP_PRINT
 wait 3250
 Fx.AddExplosionVariableShake(2553.19, -1293.58, 1044.29, 4, 0.4)
 wait 200
@@ -326,6 +332,8 @@ Char.GiveWeapon($scplayer, WeaponType.NightVision, 1)
 Char.SetCurrentWeapon($scplayer, WeaponType.NightVision)
 Streaming.MarkModelAsNoLongerNeeded(368)
 Text.PrintNow('RM4_33', 10000, 1)
+186@s = 'RM4_33'
+gosub @FINALEB_COOP_PRINT
 Hud.DisplayTimerWithString($escapetimer_fb, TimerDirection.Down, 'RM4_34')
 Hud.SetTimerBeepCountdownTime($escapetimer_fb, 32)
 118@ = Blip.AddForCoord(2577.82, -1284.6, 1053.99)
@@ -638,6 +646,8 @@ if
   Char.LocateAnyMeans3D($scplayer, 0, 2521.9, -1301.86, 1047.5, 6.0, 6.0, 3.0)
 goto_if_false @FINALEB_7337
 Text.PrintNow('RM4_35', 7000, 1)
+186@s = 'RM4_35'
+gosub @FINALEB_COOP_PRINT
 TIMERA = 0
 155@ = 2
 Char.Delete(34@)
@@ -2287,18 +2297,24 @@ if
   182@ == 1
 goto_if_false @FINALEB_18465
 Text.PrintNow('RM4_46', 5000, 1)
+186@s = 'RM4_46'
+gosub @FINALEB_COOP_PRINT
 
 :FINALEB_18465
 if 
   179@ == 7
 goto_if_false @FINALEB_18499
 Text.PrintNow('RM4_45', 7000, 1)
+186@s = 'RM4_45'
+gosub @FINALEB_COOP_PRINT
 
 :FINALEB_18499
 if 
   183@ == 1
 goto_if_false @FINALEB_18533
 Text.PrintNow('RM4_50', 5000, 1)
+186@s = 'RM4_50'
+gosub @FINALEB_COOP_PRINT
 
 :FINALEB_18533
 return 
@@ -2385,3 +2401,13 @@ return
 //-------------Mission 112---------------
 // Originally: End Of The Line (3)
 
+:FINALEB_COOP_PRINT
+// the network players see the same text as the host (key in 186@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(186@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

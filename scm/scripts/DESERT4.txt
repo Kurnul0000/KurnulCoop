@@ -3,6 +3,7 @@
 
 :DESERT4
 script_name 'DESERT4'
+Coop.EnableSyncingThisScript()
 gosub @DESERT4_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DESERT4_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 wait 0
 Text.LoadMissionText('DSERT4')
@@ -56,11 +58,14 @@ Cutscene.Clear
 Char.SetCoordinates($scplayer, -696.0359, 948.1198, 11.276)
 Char.SetHeading($scplayer, 33.1992)
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Streaming.LoadScene(-696.0359, 948.1198, 11.276)
 Camera.DoFade(1, 1000)
 wait 1000
 Text.PrintNow('BUY_AIR', 10000, 1)
+2@s = 'BUY_AIR'
+gosub @DESERT4_COOP_PRINT
 goto @DESERT4_310
 
 :DESERT4_292
@@ -91,3 +96,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:DESERT4_COOP_PRINT
+// the network players see the same text as the host (key in 2@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(2@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

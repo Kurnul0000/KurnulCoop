@@ -3,6 +3,7 @@
 
 :DRIV3
 script_name 'DRIV3'
+Coop.EnableSyncingThisScript()
 gosub @DRIV3_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :DRIV3_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 wait 0
 Player.SetControl($player1, False)
 Camera.DoFade(0, 1000)
@@ -331,6 +333,7 @@ Char.GiveWeapon(53@, WeaponType.MicroUzi, 1000)
 Char.SetNeverTargeted(53@, True)
 Char.SetOnlyDamagedByPlayer(53@, True)
 Streaming.LoadSceneInDirection(-2623.64, 1403.9, 6.2, 214.0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :DRIV3_2319
@@ -358,6 +361,8 @@ goto @DRIV3_2391
 
 :DRIV3_2417
 Text.PrintNow('FAR3_FA', 10000, 1)
+180@s = 'FAR3_FA'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_2437
@@ -370,6 +375,8 @@ goto @DRIV3_2437
 :DRIV3_2463
 Text.ClearThisPrint('FAR3_FA')
 Text.PrintNow('DRI2_1', 5000, 1)
+180@s = 'DRI2_1'
+gosub @DRIV3_COOP_PRINT
 Streaming.RequestModel(121)
 Streaming.RequestModel(122)
 Streaming.RequestModel(123)
@@ -403,6 +410,8 @@ goto_if_false @DRIV3_2651
 92@ = 0
 93@ = 1
 Text.PrintNow('DRI2_31', 5000, 1)
+180@s = 'DRI2_31'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_2651
@@ -441,6 +450,8 @@ goto @DRIV3_2776
 
 :DRIV3_2802
 Text.PrintNow('FAR3_FD', 10000, 1)
+180@s = 'FAR3_FD'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_2822
@@ -522,6 +533,8 @@ goto @DRIV3_3160
 
 :DRIV3_3186
 Text.PrintNow('FAR3_GC', 10000, 1)
+180@s = 'FAR3_GC'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_3206
@@ -577,6 +590,8 @@ goto @DRIV3_3431
 
 :DRIV3_3457
 Text.PrintNow('FAR3_GB', 10000, 1)
+180@s = 'FAR3_GB'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_3477
@@ -635,6 +650,8 @@ goto @DRIV3_3723
 
 :DRIV3_3749
 Text.PrintNow('FAR3_CH', 10000, 1)
+180@s = 'FAR3_CH'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_3769
@@ -668,6 +685,8 @@ goto @DRIV3_3868
 
 :DRIV3_3894
 Text.PrintNow('FAR3_GA', 10000, 1)
+180@s = 'FAR3_GA'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_3914
@@ -703,6 +722,8 @@ goto @DRIV3_4026
 
 :DRIV3_4052
 Text.PrintNow('FAR3_FB', 10000, 1)
+180@s = 'FAR3_FB'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_4072
@@ -738,6 +759,8 @@ goto @DRIV3_4184
 
 :DRIV3_4210
 Text.PrintNow('FAR3_FC', 10000, 1)
+180@s = 'FAR3_FC'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_4230
@@ -769,6 +792,8 @@ goto @DRIV3_4317
 
 :DRIV3_4343
 Text.PrintNow('FAR3_FD', 10000, 1)
+180@s = 'FAR3_FD'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_4363
@@ -913,6 +938,8 @@ if
   $flag_phone_dialog_driv3 == 31
 goto_if_false @DRIV3_5287
 Text.PrintNow('DRI2_18', 5000, 1)
+180@s = 'DRI2_18'
+gosub @DRIV3_COOP_PRINT
 $flag_phone_dialog_driv3 = 32
 TIMERA = 0
 
@@ -980,6 +1007,8 @@ goto @DRIV3_5616
 
 :DRIV3_5642
 Text.PrintNow('FAR3_KD', 10000, 1)
+180@s = 'FAR3_KD'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_5662
@@ -1090,6 +1119,8 @@ goto @DRIV3_6218
 
 :DRIV3_6244
 Text.PrintNow('FAR3_FB', 10000, 1)
+180@s = 'FAR3_FB'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_6264
@@ -1125,6 +1156,8 @@ goto @DRIV3_6376
 
 :DRIV3_6402
 Text.PrintNow('FAR3_FC', 10000, 1)
+180@s = 'FAR3_FC'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_6422
@@ -1156,6 +1189,8 @@ goto @DRIV3_6509
 
 :DRIV3_6535
 Text.PrintNow('FAR3_FD', 10000, 1)
+180@s = 'FAR3_FD'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_6555
@@ -1178,6 +1213,8 @@ goto_if_false @DRIV3_6651
 89@ = 0
 93@ = 1
 Text.PrintNow('DRI2_5', 5000, 1)
+180@s = 'DRI2_5'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_6651
@@ -1194,6 +1231,8 @@ goto_if_false @DRIV3_6760
 89@ = 0
 93@ = 1
 Text.PrintNow('DRI2_26', 5000, 1)
+180@s = 'DRI2_26'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_6760
@@ -1203,6 +1242,8 @@ goto @DRIV3_6799
 89@ = 0
 93@ = 1
 Text.PrintNow('DRI2_5', 5000, 1)
+180@s = 'DRI2_5'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_6799
@@ -1247,6 +1288,8 @@ goto @DRIV3_7036
 90@ = 0
 93@ = 1
 Text.PrintNow('DRI2_5', 5000, 1)
+180@s = 'DRI2_5'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_7036
@@ -1256,6 +1299,8 @@ goto @DRIV3_7075
 90@ = 0
 93@ = 1
 Text.PrintNow('DRI2_5', 5000, 1)
+180@s = 'DRI2_5'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_7075
@@ -1349,6 +1394,8 @@ Sequence.Clear(173@)
 
 :DRIV3_7539
 Text.PrintNow('DRI2_12', 5000, 1)
+180@s = 'DRI2_12'
+gosub @DRIV3_COOP_PRINT
 
 :DRIV3_7555
 if 
@@ -1372,6 +1419,8 @@ if
   105@ == 0
 goto_if_false @DRIV3_7705
 Text.PrintNow('DRI2_47', 5000, 1)
+180@s = 'DRI2_47'
+gosub @DRIV3_COOP_PRINT
 105@ = 1
 
 :DRIV3_7705
@@ -1391,6 +1440,8 @@ goto_if_false @DRIV3_7832
 89@ = 0
 93@ = 1
 Text.PrintNow('DRI2_26', 5000, 1)
+180@s = 'DRI2_26'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_7832
@@ -1473,6 +1524,8 @@ goto @DRIV3_8209
 90@ = 0
 93@ = 1
 Text.PrintNow('DRI2_5', 5000, 1)
+180@s = 'DRI2_5'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_8209
@@ -1483,6 +1536,8 @@ goto @DRIV3_7555
 93@ = 1
 Car.Explode(35@)
 Text.PrintNow('DRI2_5', 5000, 1)
+180@s = 'DRI2_5'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_8253
@@ -1606,6 +1661,8 @@ goto @DRIV3_9105
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_22', 5000, 1)
+180@s = 'DRI2_22'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_9105
@@ -1662,6 +1719,8 @@ goto @DRIV3_9430
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_22', 5000, 1)
+180@s = 'DRI2_22'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_9430
@@ -1770,6 +1829,8 @@ Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Game.SetPoliceIgnorePlayer($player1, True)
 Text.PrintNow('DRI2_33', 10000, 1)
+180@s = 'DRI2_33'
+gosub @DRIV3_COOP_PRINT
 99@ = 1
 
 :DRIV3_9964
@@ -1782,6 +1843,8 @@ goto @DRIV3_10019
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_22', 5000, 1)
+180@s = 'DRI2_22'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_10019
@@ -1795,6 +1858,8 @@ goto_if_false @DRIV3_10095
 92@ = 0
 93@ = 1
 Text.PrintNow('DRI2_31', 5000, 1)
+180@s = 'DRI2_31'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_10095
@@ -1826,6 +1891,8 @@ goto @DRIV3_10269
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_22', 5000, 1)
+180@s = 'DRI2_22'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_10269
@@ -1852,14 +1919,20 @@ if
   Char.LocateAnyMeansChar3D($scplayer, 53@, 30.0, 30.0, 30.0, False)
 goto_if_false @DRIV3_10578
 Text.PrintNow('DRI2_4', 5000, 1)
+180@s = 'DRI2_4'
+gosub @DRIV3_COOP_PRINT
 if 
   Car.IsInWater(35@)
 goto_if_false @DRIV3_10478
 Text.Print('DRI2_34', 10000, 1)
+180@s = 'DRI2_34'
+gosub @DRIV3_COOP_PRINT
 goto @DRIV3_10494
 
 :DRIV3_10478
 Text.Print('DRI2_24', 10000, 1)
+180@s = 'DRI2_24'
+gosub @DRIV3_COOP_PRINT
 
 :DRIV3_10494
 if 
@@ -1954,6 +2027,8 @@ if
 goto_if_false @DRIV3_11020
 123@ = Blip.AddForCoord(-1734.05, -579.94, 15.56)
 Text.PrintNow('DRI2_34', 5000, 1)
+180@s = 'DRI2_34'
+gosub @DRIV3_COOP_PRINT
 
 :DRIV3_11020
 goto @DRIV3_11098
@@ -1964,6 +2039,8 @@ if
 goto_if_false @DRIV3_11098
 120@ = Blip.AddForCoord(59@, 60@, 61@)
 Text.PrintNow('DRI2_25', 5000, 1)
+180@s = 'DRI2_25'
+gosub @DRIV3_COOP_PRINT
 if 
   108@ == 0
 goto_if_false @DRIV3_11098
@@ -2074,6 +2151,8 @@ goto @DRIV3_11544
 
 :DRIV3_11570
 Text.PrintNow('FAR3_LC', 10000, 1)
+180@s = 'FAR3_LC'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_11590
@@ -2101,6 +2180,8 @@ goto @DRIV3_11652
 
 :DRIV3_11678
 Text.PrintNow('FAR3_LA', 10000, 1)
+180@s = 'FAR3_LA'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_11698
@@ -2128,6 +2209,8 @@ goto @DRIV3_11760
 
 :DRIV3_11786
 Text.PrintNow('FAR3_LB', 10000, 1)
+180@s = 'FAR3_LB'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_11806
@@ -2199,6 +2282,8 @@ Player.AlterWantedLevelNoDrop($player1, 3)
 :DRIV3_12187
 128@ = Blip.AddSpriteForCoord(63, 80@, 81@, 82@)
 Text.Print('DRI2_46', 5000, 1)
+180@s = 'DRI2_46'
+gosub @DRIV3_COOP_PRINT
 104@ = 1
 if 
   not Char.IsDead(40@)
@@ -2298,6 +2383,8 @@ goto @DRIV3_12777
 
 :DRIV3_12803
 Text.PrintNow('FAR3_NA', 10000, 1)
+180@s = 'FAR3_NA'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_12823
@@ -2349,6 +2436,8 @@ goto @DRIV3_13047
 
 :DRIV3_13073
 Text.PrintNow('FAR3_NB', 10000, 1)
+180@s = 'FAR3_NB'
+gosub @DRIV3_COOP_PRINT
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 
 :DRIV3_13093
@@ -2443,6 +2532,8 @@ if
 goto_if_false @DRIV3_13560
 128@ = Blip.AddSpriteForCoord(63, 80@, 81@, 82@)
 Text.Print('DRI2_46', 5000, 1)
+180@s = 'DRI2_46'
+gosub @DRIV3_COOP_PRINT
 
 :DRIV3_13560
 if 
@@ -2525,6 +2616,8 @@ if
 goto_if_false @DRIV3_14017
 120@ = Blip.AddForCoord(59@, 60@, 61@)
 Text.PrintNow('DRI2_25', 5000, 1)
+180@s = 'DRI2_25'
+gosub @DRIV3_COOP_PRINT
 if 
   108@ == 0
 goto_if_false @DRIV3_14017
@@ -2550,6 +2643,8 @@ if
   not Char.IsGroupMember(40@, $Players_Group)
 goto_if_false @DRIV3_14194
 Text.PrintNow('DRI2_3', 5000, 1)
+180@s = 'DRI2_3'
+gosub @DRIV3_COOP_PRINT
 if 
   Blip.DoesExist(120@)
 goto_if_false @DRIV3_14130
@@ -2601,6 +2696,8 @@ if
 goto_if_false @DRIV3_14412
 120@ = Blip.AddForCoord(59@, 60@, 61@)
 Text.PrintNow('DRI2_25', 5000, 1)
+180@s = 'DRI2_25'
+gosub @DRIV3_COOP_PRINT
 if 
   108@ == 0
 goto_if_false @DRIV3_14412
@@ -2617,6 +2714,8 @@ goto_if_false @DRIV3_14451
 
 :DRIV3_14451
 Text.PrintNow('DRI2_46', 5000, 1)
+180@s = 'DRI2_46'
+gosub @DRIV3_COOP_PRINT
 if 
   Blip.DoesExist(123@)
 goto_if_false @DRIV3_14488
@@ -2633,6 +2732,8 @@ goto_if_false @DRIV3_14531
 
 :DRIV3_14531
 Text.PrintNow('DRI2_34', 5000, 1)
+180@s = 'DRI2_34'
+gosub @DRIV3_COOP_PRINT
 
 :DRIV3_14547
 goto @DRIV3_14593
@@ -2642,6 +2743,8 @@ goto @DRIV3_14593
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_22', 5000, 1)
+180@s = 'DRI2_22'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_14593
@@ -2658,6 +2761,8 @@ if
   not Char.IsGroupMember(53@, $Players_Group)
 goto_if_false @DRIV3_14770
 Text.PrintNow('DRI2_32', 5000, 1)
+180@s = 'DRI2_32'
+gosub @DRIV3_COOP_PRINT
 if 
   Blip.DoesExist(120@)
 goto_if_false @DRIV3_14685
@@ -2721,6 +2826,8 @@ if
 goto_if_false @DRIV3_15022
 120@ = Blip.AddForCoord(59@, 60@, 61@)
 Text.PrintNow('DRI2_25', 5000, 1)
+180@s = 'DRI2_25'
+gosub @DRIV3_COOP_PRINT
 if 
   108@ == 0
 goto_if_false @DRIV3_15022
@@ -2737,6 +2844,8 @@ goto_if_false @DRIV3_15061
 
 :DRIV3_15061
 Text.PrintNow('DRI2_46', 5000, 1)
+180@s = 'DRI2_46'
+gosub @DRIV3_COOP_PRINT
 if 
   Blip.DoesExist(123@)
 goto_if_false @DRIV3_15098
@@ -2753,6 +2862,8 @@ goto_if_false @DRIV3_15141
 
 :DRIV3_15141
 Text.PrintNow('DRI2_34', 5000, 1)
+180@s = 'DRI2_34'
+gosub @DRIV3_COOP_PRINT
 
 :DRIV3_15157
 if 
@@ -2797,6 +2908,8 @@ goto_if_false @DRIV3_15420
 89@ = 0
 93@ = 1
 Text.PrintNow('FAR3_FD', 5000, 1)
+180@s = 'FAR3_FD'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_15420
@@ -2808,6 +2921,8 @@ goto @DRIV3_15473
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_31', 5000, 1)
+180@s = 'DRI2_31'
+gosub @DRIV3_COOP_PRINT
 return 
 
 :DRIV3_15473
@@ -2819,6 +2934,8 @@ goto @DRIV3_15528
 94@ = 0
 93@ = 1
 Text.PrintNow('DRI2_31', 5000, 1)
+180@s = 'DRI2_31'
+gosub @DRIV3_COOP_PRINT
 return 
 return 
 
@@ -2986,3 +3103,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:DRIV3_COOP_PRINT
+// the network players see the same text as the host (key in 180@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(180@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

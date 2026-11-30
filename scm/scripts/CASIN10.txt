@@ -3,6 +3,7 @@
 
 :CASIN10
 script_name 'CASIN10'
+Coop.EnableSyncingThisScript()
 gosub @CASIN10_294
 if 
   has_deatharrest_been_executed 
@@ -43,6 +44,7 @@ return
 
 :CASIN10_294
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 36@ = 0
 43@ = 0
@@ -240,6 +242,7 @@ Camera.SetVectorTrack(2162.274, 1682.247, 11.86, 2160.582, 1682.103, 11.0, 14500
 Camera.SetFadingColor(0, 0, 0)
 Hud.SwitchWidescreen(True)
 Player.MakeGangDisappear
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 2000)
 World.ClearArea(1, 2162.274, 1682.247, 9.86, 120.0)
 
@@ -257,6 +260,8 @@ if
 goto_if_false @CASIN10_1934
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('CAS11AA', 10000, 1)
+176@s = 'CAS11AA'
+gosub @CASIN10_COOP_PRINT
 Char.StartFacialTalk($scplayer, 999999)
 Task.PlayAnimNonInterruptable($scplayer, "IDLE_CHAT", "PED", 4.0, True, False, False, False, -1)
 goto @CASIN10_1953
@@ -275,6 +280,8 @@ if
   Char.IsDead(107@)
 goto_if_false @CASIN10_2018
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 goto @CASIN10_2023
 
@@ -286,6 +293,8 @@ if
   Char.IsDead(108@)
 goto_if_false @CASIN10_2062
 Text.PrintNow('CM10_12', 8000, 1)
+176@s = 'CM10_12'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2062
@@ -293,6 +302,8 @@ if
   Char.IsDead(109@)
 goto_if_false @CASIN10_2101
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2101
@@ -300,6 +311,8 @@ if
   Car.IsDead(111@)
 goto_if_false @CASIN10_2140
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2140
@@ -320,6 +333,8 @@ Char.StopFacialTalk($scplayer)
 Audio.LoadMissionAudio(7202, 1)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('CAS11AB', 10000, 1)
+176@s = 'CAS11AB'
+gosub @CASIN10_COOP_PRINT
 Char.StartFacialTalk($scplayer, 999999)
 
 :CASIN10_2239
@@ -332,6 +347,8 @@ if
   Char.IsDead(107@)
 goto_if_false @CASIN10_2308
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 goto @CASIN10_2313
 
@@ -343,6 +360,8 @@ if
   Char.IsDead(108@)
 goto_if_false @CASIN10_2352
 Text.PrintNow('CM10_12', 8000, 1)
+176@s = 'CM10_12'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2352
@@ -350,6 +369,8 @@ if
   Char.IsDead(109@)
 goto_if_false @CASIN10_2391
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2391
@@ -357,6 +378,8 @@ if
   Car.IsDead(111@)
 goto_if_false @CASIN10_2430
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2430
@@ -381,12 +404,16 @@ if
 goto_if_false @CASIN10_2593
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('CAS11AC', 10000, 1)
+176@s = 'CAS11AC'
+gosub @CASIN10_COOP_PRINT
 Char.StartFacialTalk(107@, 999999)
 Task.PlayAnimNonInterruptable(107@, "IDLE_CHAT", "PED", 4.0, True, False, False, False, -1)
 goto @CASIN10_2616
 
 :CASIN10_2593
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2616
@@ -402,6 +429,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearThisPrint('CAS11AC')
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2697
@@ -409,6 +438,8 @@ if
   Char.IsDead(108@)
 goto_if_false @CASIN10_2736
 Text.PrintNow('CM10_12', 8000, 1)
+176@s = 'CM10_12'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2736
@@ -416,6 +447,8 @@ if
   Char.IsDead(109@)
 goto_if_false @CASIN10_2775
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2775
@@ -423,6 +456,8 @@ if
   Car.IsDead(111@)
 goto_if_false @CASIN10_2814
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2814
@@ -440,6 +475,8 @@ goto @CASIN10_2892
 
 :CASIN10_2869
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_2892
@@ -449,11 +486,15 @@ goto_if_false @CASIN10_2955
 Task.LookAtChar(109@, $scplayer, -2)
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('CAS11AD', 10000, 1)
+176@s = 'CAS11AD'
+gosub @CASIN10_COOP_PRINT
 Char.StartFacialTalk(109@, 999999)
 goto @CASIN10_2997
 
 :CASIN10_2955
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearThisPrint('CAS11AD')
@@ -468,6 +509,8 @@ if
   Char.IsDead(107@)
 goto_if_false @CASIN10_3055
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3055
@@ -475,6 +518,8 @@ if
   Char.IsDead(108@)
 goto_if_false @CASIN10_3094
 Text.PrintNow('CM10_12', 8000, 1)
+176@s = 'CM10_12'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3094
@@ -485,6 +530,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearThisPrint('CAS11AC')
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3152
@@ -492,6 +539,8 @@ if
   Car.IsDead(111@)
 goto_if_false @CASIN10_3191
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3191
@@ -509,6 +558,8 @@ goto @CASIN10_3269
 
 :CASIN10_3246
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3269
@@ -523,6 +574,8 @@ goto @CASIN10_3344
 
 :CASIN10_3321
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3344
@@ -530,6 +583,8 @@ if
   Char.IsDead(107@)
 goto_if_false @CASIN10_3383
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3383
@@ -537,6 +592,8 @@ if
   Char.IsDead(109@)
 goto_if_false @CASIN10_3422
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3422
@@ -544,6 +601,8 @@ if
   Char.IsDead(108@)
 goto_if_false @CASIN10_3461
 Text.PrintNow('CM10_12', 8000, 1)
+176@s = 'CM10_12'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3461
@@ -551,6 +610,8 @@ goto @CASIN10_3491
 
 :CASIN10_3468
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3491
@@ -564,6 +625,8 @@ if
   Char.IsDead(107@)
 goto_if_false @CASIN10_3569
 Text.PrintNow('CM10_11', 8000, 1)
+176@s = 'CM10_11'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3569
@@ -571,6 +634,8 @@ if
   Char.IsDead(108@)
 goto_if_false @CASIN10_3608
 Text.PrintNow('CM10_12', 8000, 1)
+176@s = 'CM10_12'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3608
@@ -578,6 +643,8 @@ if
   Char.IsDead(109@)
 goto_if_false @CASIN10_3647
 Text.PrintNow('CM10_13', 8000, 1)
+176@s = 'CM10_13'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3647
@@ -585,6 +652,8 @@ if
   Car.IsDead(111@)
 goto_if_false @CASIN10_3686
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3686
@@ -601,6 +670,8 @@ goto @CASIN10_3776
 
 :CASIN10_3753
 Text.PrintNow('CM10_14', 8000, 1)
+176@s = 'CM10_14'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_3776
@@ -682,6 +753,8 @@ Game.SetPoliceIgnorePlayer($player1, False)
 
 :CASIN10_4237
 Text.PrintNow('CM10_1', 10000, 1)
+176@s = 'CM10_1'
+gosub @CASIN10_COOP_PRINT
 35@ = Blip.AddForCoord(1707.828, 1606.639, 9.055)
 World.ClearArea(0, 1707.828, 1606.639, 9.055, 2.0)
 
@@ -701,6 +774,8 @@ goto @CASIN10_4297
 :CASIN10_4378
 Blip.Remove(35@)
 Text.PrintNow('CM10_10', 10000, 1)
+176@s = 'CM10_10'
+gosub @CASIN10_COOP_PRINT
 World.ClearArea(1, 1479.714, 1758.306, 12.098, 2.0)
 112@ = Car.Create(519, 1479.714, 1758.306, 12.098)
 Car.SetOnlyDamagedByPlayer(112@, True)
@@ -717,6 +792,8 @@ if
   Car.IsDead(112@)
 goto_if_false @CASIN10_4545
 Text.PrintNow('CM10_17', 8000, 1)
+176@s = 'CM10_17'
+gosub @CASIN10_COOP_PRINT
 Blip.Remove(34@)
 goto @CASIN10_15190
 
@@ -732,12 +809,16 @@ goto @CASIN10_4610
 
 :CASIN10_4582
 Text.PrintNow('CM10_17', 8000, 1)
+176@s = 'CM10_17'
+gosub @CASIN10_COOP_PRINT
 Blip.Remove(34@)
 goto @CASIN10_15190
 
 :CASIN10_4610
 Blip.Remove(34@)
 Text.PrintNow('CM10_18', 8000, 1)
+176@s = 'CM10_18'
+gosub @CASIN10_COOP_PRINT
 126@ = Blip.AddForCoord(7500.0, 2478.34, 200.0)
 TIMERA = 0
 
@@ -751,6 +832,8 @@ if
   Car.IsDead(112@)
 goto_if_false @CASIN10_4764
 Text.PrintNow('CM10_17', 8000, 1)
+176@s = 'CM10_17'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 goto @CASIN10_4988
 
@@ -772,6 +855,8 @@ if
   129@ == 1
 goto_if_false @CASIN10_4913
 Text.PrintNow('CM10_18', 8000, 1)
+176@s = 'CM10_18'
+gosub @CASIN10_COOP_PRINT
 126@ = Blip.AddForCoord(7500.0, 2478.34, 200.0)
 Blip.Remove(34@)
 $blob_flag = 1
@@ -788,6 +873,8 @@ Blip.Remove(126@)
 34@ = Blip.AddForCar(112@)
 Blip.SetAsFriendly(34@, True)
 Text.PrintNow('IN_VEH', 5000, 1)
+176@s = 'IN_VEH'
+gosub @CASIN10_COOP_PRINT
 $blob_flag = 0
 129@ = 1
 
@@ -1365,6 +1452,8 @@ if
 goto_if_false @CASIN10_8809
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('CAS11DA', 10000, 1)
+176@s = 'CAS11DA'
+gosub @CASIN10_COOP_PRINT
 Char.StartFacialTalk(73@, 999999)
 Char.ShutUpForScriptedSpeech(73@, True)
 goto @CASIN10_8845
@@ -1416,6 +1505,8 @@ goto_if_false @CASIN10_9015
 :CASIN10_9015
 Audio.PlayMissionAudio(MissionAudioSlot.Slot2)
 Text.PrintNow('CAS11DB', 4000, 1)
+176@s = 'CAS11DB'
+gosub @CASIN10_COOP_PRINT
 Char.StartFacialTalk($scplayer, 999999)
 Char.ShutUpForScriptedSpeech($scplayer, True)
 Camera.SetFixedPosition(-785.9136, 497.3071, 1375.579, 0.0, 0.0, 0.0)
@@ -1738,6 +1829,8 @@ goto_if_false @CASIN10_10884
 
 :CASIN10_10884
 Text.PrintNow('CM10_2', 10000, 1)
+176@s = 'CM10_2'
+gosub @CASIN10_COOP_PRINT
 
 :CASIN10_10900
 if 
@@ -2242,6 +2335,8 @@ if
   Car.IsDead(112@)
 goto_if_false @CASIN10_14281
 Text.PrintNow('CM10_17', 8000, 1)
+176@s = 'CM10_17'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_14281
@@ -2311,10 +2406,14 @@ goto @CASIN10_14599
 
 :CASIN10_14576
 Text.PrintNow('CM10_17', 8000, 1)
+176@s = 'CM10_17'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 
 :CASIN10_14599
 Text.PrintNow('CM10_19', 8000, 1)
+176@s = 'CM10_19'
+gosub @CASIN10_COOP_PRINT
 130@ = Blip.AddForCoord(1477.225, 1640.364, 9.86)
 Game.SetAlwaysDraw3DMarkers(True)
 131@ = 0
@@ -2337,6 +2436,8 @@ Audio.ClearMissionAudio(MissionAudioSlot.Slot1)
 Audio.ClearMissionAudio(MissionAudioSlot.Slot2)
 Text.ClearPrints
 Text.PrintNow('CM10_17', 8000, 1)
+176@s = 'CM10_17'
+gosub @CASIN10_COOP_PRINT
 goto @CASIN10_15190
 goto @CASIN10_15152
 
@@ -2357,6 +2458,8 @@ if
   129@ == 1
 goto_if_false @CASIN10_15021
 Text.PrintNow('CM10_19', 8000, 1)
+176@s = 'CM10_19'
+gosub @CASIN10_COOP_PRINT
 130@ = Blip.AddForCoord(1477.225, 1640.364, 9.86)
 Blip.Remove(113@)
 $blob_flag = 1
@@ -2378,6 +2481,8 @@ Blip.Remove(130@)
 113@ = Blip.AddForCar(112@)
 Blip.SetAsFriendly(34@, True)
 Text.PrintNow('IN_VEH', 5000, 1)
+176@s = 'IN_VEH'
+gosub @CASIN10_COOP_PRINT
 $blob_flag = 0
 129@ = 1
 
@@ -3417,3 +3522,13 @@ return
 //-------------Mission 93---------------
 // Originally: Misappropriation
 
+:CASIN10_COOP_PRINT
+// the network players see the same text as the host (key in 176@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(176@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

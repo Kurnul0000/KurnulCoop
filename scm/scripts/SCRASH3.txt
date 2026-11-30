@@ -3,6 +3,7 @@
 
 :SCRASH3
 script_name 'SCRASH3'
+Coop.EnableSyncingThisScript()
 gosub @SCRASH3_47
 if 
   has_deatharrest_been_executed 
@@ -18,6 +19,7 @@ Text.ClearThisPrint('M_FAIL')
 $onmission = 1
 $playing_scrash1 = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 80@ = 1
 81@ = 0
 82@ = 0
@@ -74,6 +76,7 @@ Streaming.SetAreaVisible(0)
 Char.SetHeading($scplayer, 270.0)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Streaming.RequestModel(415)
 Streaming.RequestModel(240)
 
@@ -106,6 +109,8 @@ wait 500
 Camera.DoFade(1, 1000)
 281@ = 0
 Text.Print('VAL_5', 10000, 1)
+340@s = 'VAL_5'
+gosub @SCRASH3_COOP_PRINT
 
 :SCRASH3_636
 wait 0
@@ -217,6 +222,8 @@ if
   not Player.IsWearing($player1, "VALET", BodyPart.SpecialCostume)
 goto_if_false @SCRASH3_1254
 Text.Print('VAL_B1', 4000, 1)
+340@s = 'VAL_B1'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_1254
@@ -250,6 +257,8 @@ goto @SCRASH3_1472
 :SCRASH3_1442
 gosub @SCRASH3_17374
 Text.Print('VAL_9', 3000, 1)
+340@s = 'VAL_9'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_1472
@@ -281,6 +290,8 @@ goto_if_false @SCRASH3_1638
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.Print('VAL_A35', 4000, 1)
+340@s = 'VAL_A35'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_1638
@@ -428,6 +439,8 @@ if
   not Camera.GetFadingStatus
 goto_if_false @SCRASH3_2587
 Text.PrintNow('VAL_6', 6000, 1)
+340@s = 'VAL_6'
+gosub @SCRASH3_COOP_PRINT
 set_lvar_int_to_lvar_int 71@ = TIMERA
 71@ += 6000
 70@ = 6
@@ -471,6 +484,8 @@ Camera.RestoreJumpcut
 Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
 Text.PrintNow('VAL_A25', 6000, 1)
+340@s = 'VAL_A25'
+gosub @SCRASH3_COOP_PRINT
 65@ = 2
 $dont_clear_valets = 1
 if 
@@ -504,6 +519,8 @@ if and
   94@ == 1
 goto_if_false @SCRASH3_3048
 Text.Print('VAL_B3', 5000, 1)
+340@s = 'VAL_B3'
+gosub @SCRASH3_COOP_PRINT
 
 :SCRASH3_3048
 if 
@@ -520,6 +537,8 @@ if and
 goto_if_false @SCRASH3_3176
 Text.ClearPrints
 Text.Print('VAL_B4', 5000, 1)
+340@s = 'VAL_B4'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_3176
@@ -555,6 +574,8 @@ if and
   24.8629 > $z
 goto_if_false @SCRASH3_3410
 Text.Print('VAL_A22', 5000, 1)
+340@s = 'VAL_A22'
+gosub @SCRASH3_COOP_PRINT
 $tell_player_to_kill_valet = 1
 Game.SetWantedMultiplier(-1.0)
 
@@ -571,7 +592,11 @@ if or
   $z > 24.8629
 goto_if_false @SCRASH3_3534
 Text.Print('VAL_A23', 4000, 1)
+340@s = 'VAL_A23'
+gosub @SCRASH3_COOP_PRINT
 Text.Print('VAL_A24', 5000, 1)
+340@s = 'VAL_A24'
+gosub @SCRASH3_COOP_PRINT
 $tell_player_to_kill_valet = 0
 Game.SetWantedMultiplier(1.0)
 
@@ -593,6 +618,8 @@ goto_if_false @SCRASH3_3704
 74@ = Pickup.Create(#CLOTHESP, 3, 96@, 97@, 98@)
 64@ = Blip.AddForPickup(74@)
 Text.PrintNow('VAL_8', 5000, 1)
+340@s = 'VAL_8'
+gosub @SCRASH3_COOP_PRINT
 65@ = 3
 goto @SCRASH3_3751
 
@@ -603,6 +630,8 @@ Blip.Remove(63@)
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.PrintNow('VAL_9', 5000, 1)
+340@s = 'VAL_9'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_3751
@@ -686,6 +715,8 @@ goto_if_false @SCRASH3_4227
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.PrintNow('VAL_B5', 5000, 1)
+340@s = 'VAL_B5'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_4227
@@ -711,6 +742,8 @@ goto_if_false @SCRASH3_4381
 Audio.SetMusicDoesFade(True)
 Text.ClearPrints
 Text.PrintNow('VAL_A32', 5000, 1)
+340@s = 'VAL_A32'
+gosub @SCRASH3_COOP_PRINT
 Blip.Remove(57@)
 57@ = Blip.AddForCoord(-1759.026, 960.4122, 23.8905)
 65@ = 4
@@ -844,7 +877,11 @@ if
 goto_if_false @SCRASH3_5375
 skip_cutscene_start_internal @SCRASH3_5729
 Text.PrintNow('VAL_12', 4000, 1)
+340@s = 'VAL_12'
+gosub @SCRASH3_COOP_PRINT
 Text.Print('VAL_13', 4000, 1)
+340@s = 'VAL_13'
+gosub @SCRASH3_COOP_PRINT
 set_lvar_int_to_lvar_int 71@ = TIMERA
 71@ += 3500
 72@ = 5
@@ -954,6 +991,8 @@ Camera.RestoreJumpcut
 Hud.SwitchWidescreen(False)
 Text.ClearPrints
 Text.Print('VAL_A27', 7000, 1)
+340@s = 'VAL_A27'
+gosub @SCRASH3_COOP_PRINT
 set_var_int_to_constant $valet_task[0] = 2
 set_var_int_to_constant $valet_task[1] = 2
 $force_a_one_off_car = Math.RandomIntInRange(1, 3)
@@ -970,6 +1009,8 @@ goto_if_false @SCRASH3_6127
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.Print('VAL_40', 4000, 1)
+340@s = 'VAL_40'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_6127
@@ -1108,6 +1149,8 @@ if
 goto_if_false @SCRASH3_7164
 gosub @SCRASH3_17374
 Text.Print('VAL_A1', 4000, 1)
+340@s = 'VAL_A1'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_7164
@@ -1117,6 +1160,8 @@ goto_if_false @SCRASH3_7212
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.Print('VAL_34', 4000, 1)
+340@s = 'VAL_34'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_7212
@@ -1150,6 +1195,8 @@ if and
   79@ <> -1
 goto_if_false @SCRASH3_7462
 Text.Print('VAL_A28', 4000, 1)
+340@s = 'VAL_A28'
+gosub @SCRASH3_COOP_PRINT
 Blip.Remove(60@)
 60@ = Blip.AddForCar($sc3_missioncar)
 Blip.Remove(57@)
@@ -1171,6 +1218,8 @@ if
 goto_if_false @SCRASH3_7568
 gosub @SCRASH3_17374
 Text.Print('VAL_A29', 4000, 1)
+340@s = 'VAL_A29'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_7568
@@ -1199,6 +1248,8 @@ if or
   not Char.IsDead($valet[0])
 goto_if_false @SCRASH3_7740
 Text.PrintNow('VAL_49', 5000, 1)
+340@s = 'VAL_49'
+gosub @SCRASH3_COOP_PRINT
 
 :SCRASH3_7740
 Blip.Remove(57@)
@@ -1282,6 +1333,8 @@ if
 goto_if_false @SCRASH3_8396
 Text.ClearPrints
 Text.Print('VAL_15', 7000, 1)
+340@s = 'VAL_15'
+gosub @SCRASH3_COOP_PRINT
 65@ = 7
 Blip.Remove(57@)
 Blip.Remove(59@)
@@ -1319,6 +1372,8 @@ Blip.SetAsFriendly(60@, True)
 Blip.ChangeDisplay(59@, BlipDisplay.Neither)
 Text.ClearPrints
 Text.Print('VAL_29', 5000, 1)
+340@s = 'VAL_29'
+gosub @SCRASH3_COOP_PRINT
 
 :SCRASH3_8569
 if 
@@ -1445,7 +1500,11 @@ Blip.ChangeDisplay(59@, BlipDisplay.BlipOnly)
 65@ = 8
 Text.ClearPrints
 Text.Print('VAL_20', 5000, 1)
+340@s = 'VAL_20'
+gosub @SCRASH3_COOP_PRINT
 Text.Print('VAL_A31', 5000, 1)
+340@s = 'VAL_A31'
+gosub @SCRASH3_COOP_PRINT
 Player.SetControl($player1, True)
 
 :SCRASH3_9417
@@ -1460,6 +1519,8 @@ Blip.Remove(59@)
 59@ = Blip.AddForCoord(-2033.626, 178.856, 27.8359)
 Text.ClearPrints
 Text.Print('VAL_51', 5000, 1)
+340@s = 'VAL_51'
+gosub @SCRASH3_COOP_PRINT
 
 :SCRASH3_9533
 if 
@@ -1538,7 +1599,11 @@ Blip.ChangeDisplay(59@, BlipDisplay.BlipOnly)
 65@ = 8
 Text.ClearPrints
 Text.Print('VAL_20', 5000, 1)
+340@s = 'VAL_20'
+gosub @SCRASH3_COOP_PRINT
 Text.Print('VAL_A31', 5000, 1)
+340@s = 'VAL_A31'
+gosub @SCRASH3_COOP_PRINT
 Player.SetControl($player1, True)
 
 :SCRASH3_9997
@@ -1552,6 +1617,8 @@ if
   Car.Locate3D($sc3_missioncar, 1, -1780.069, 970.9553, 23.75, 3.0, 3.0, 3.0)
 goto_if_false @SCRASH3_10127
 Text.Print('VAL_32', 5000, 1)
+340@s = 'VAL_32'
+gosub @SCRASH3_COOP_PRINT
 Blip.Remove(59@)
 59@ = Blip.AddForCoord(-1688.214, 987.1218, 16.5855)
 65@ = 9
@@ -1566,6 +1633,8 @@ goto_if_false @SCRASH3_10195
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.Print('VAL_47', 5000, 1)
+340@s = 'VAL_47'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_10195
@@ -1592,6 +1661,8 @@ Hud.ClearTimer($sc3_countdown)
 67@ = 0
 Text.ClearPrints
 Text.Print('VAL_A30', 6000, 1)
+340@s = 'VAL_A30'
+gosub @SCRASH3_COOP_PRINT
 65@ = 30
 113@ = Char.Create(24, 189, -1772.809, 977.8892, 22.6614)
 Char.SetOnlyDamagedByPlayer(113@, True)
@@ -1656,6 +1727,8 @@ goto_if_false @SCRASH3_10937
 Text.ClearPrints
 gosub @SCRASH3_17374
 Text.Print('VAL_A34', 5000, 1)
+340@s = 'VAL_A34'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_10937
@@ -1680,6 +1753,8 @@ if
 goto_if_false @SCRASH3_11099
 gosub @SCRASH3_17374
 Text.Print('VAL_B2', 4000, 1)
+340@s = 'VAL_B2'
+gosub @SCRASH3_COOP_PRINT
 goto @SCRASH3_18128
 
 :SCRASH3_11099
@@ -1697,6 +1772,8 @@ if
 goto_if_false @SCRASH3_11215
 65@ = 7
 Text.Print('VAL_31', 5000, 1)
+340@s = 'VAL_31'
+gosub @SCRASH3_COOP_PRINT
 Blip.Remove(59@)
 59@ = Blip.AddForCoord(-2045.252, 178.7994, 27.8359)
 
@@ -2317,6 +2394,8 @@ Blip.ChangeDisplay(59@, BlipDisplay.BlipOnly)
 65@ = 8
 Text.ClearPrints
 Text.Print('VAL_33', 5000, 1)
+340@s = 'VAL_33'
+gosub @SCRASH3_COOP_PRINT
 
 :SCRASH3_15198
 if 
@@ -2893,3 +2972,13 @@ $tell_player_to_kill_valet = 0
 Mission.Finish
 return 
 
+:SCRASH3_COOP_PRINT
+// the network players see the same text as the host (key in 340@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(340@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

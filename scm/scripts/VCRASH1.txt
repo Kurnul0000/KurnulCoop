@@ -12,7 +12,9 @@ terminate_this_script
 :VCRASH1_36
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 script_name 'VCRASH1'
+Coop.EnableSyncingThisScript()
 wait 0
 Text.LoadMissionText('VCR1')
 Player.MakeGangDisappear
@@ -66,6 +68,7 @@ Char.SetHeading($scplayer, 90.0)
 Camera.SetBehindPlayer
 Weather.Release
 Player.MakeGangReappear
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :VCRASH1_312
@@ -78,6 +81,8 @@ goto @VCRASH1_312
 :VCRASH1_336
 Restart.SetRespawnPointForDurationOfMission(1599.09, 2667.725, 9.8203)
 Text.PrintNow('VCR1__1', 15000, 1)
+132@s = 'VCR1__1'
+gosub @VCRASH1_COOP_PRINT
 34@ = Blip.AddForCoord(-1306.191, 2532.48, 86.7332)
 Blip.ChangeColor(34@, BlipColor.Red)
 59@ = 0
@@ -418,6 +423,8 @@ if
   62@(91@,10i) == 2
 goto_if_false @VCRASH1_3253
 Text.PrintNow('VCR1__7', 8000, 1)
+132@s = 'VCR1__7'
+gosub @VCRASH1_COOP_PRINT
 CarGenerator.Switch($gen_car_flying[7], 0)
 set_lvar_int_to_var_int 37@ = $game_timer
 37@ += 8000
@@ -440,6 +447,8 @@ if
   not Char.IsInAnyHeli($scplayer)
 goto_if_false @VCRASH1_3378
 Text.PrintNow('VCR1__9', 6000, 1)
+132@s = 'VCR1__9'
+gosub @VCRASH1_COOP_PRINT
 35@ = Blip.AddForCar(75@)
 Blip.SetAsFriendly(35@, True)
 Blip.ChangeDisplay(34@, BlipDisplay.MarkerOnly)
@@ -460,6 +469,8 @@ if
   Char.IsInAnyHeli($scplayer)
 goto_if_false @VCRASH1_3551
 Text.PrintNow('VCR1_10', 5000, 1)
+132@s = 'VCR1_10'
+gosub @VCRASH1_COOP_PRINT
 if 
   not Car.IsDead(74@)
 goto_if_false @VCRASH1_3501
@@ -557,6 +568,8 @@ Car.LockDoors(93@, CarLock.Unlocked)
 :VCRASH1_4031
 Char.PerformSequence(80@(91@,10i), 95@)
 Text.PrintNow('VCR1__8', 5000, 1)
+132@s = 'VCR1__8'
+gosub @VCRASH1_COOP_PRINT
 Blip.Remove(35@)
 Blip.ChangeDisplay(34@, BlipDisplay.Both)
 Path.SwitchRoadsOff(2475.428, 2345.007, 2.7255, 2517.416, 2398.874, 12.369)
@@ -832,6 +845,8 @@ Blip.Remove(34@)
 106@ = Pickup.Create(#BRIEFCASE, 3, 103@, 104@, 105@)
 34@ = Blip.AddForPickup(106@)
 Text.PrintNow('VCR1__3', 5000, 1)
+132@s = 'VCR1__3'
+gosub @VCRASH1_COOP_PRINT
 60@ = 2
 61@ = 1
 
@@ -840,6 +855,8 @@ goto @VCRASH1_6127
 
 :VCRASH1_6104
 Text.PrintNow('VCR1__4', 5000, 1)
+132@s = 'VCR1__4'
+gosub @VCRASH1_COOP_PRINT
 goto @VCRASH1_7873
 
 :VCRASH1_6127
@@ -847,6 +864,8 @@ goto @VCRASH1_6157
 
 :VCRASH1_6134
 Text.PrintNow('VCR1__5', 5000, 1)
+132@s = 'VCR1__5'
+gosub @VCRASH1_COOP_PRINT
 goto @VCRASH1_7873
 
 :VCRASH1_6157
@@ -921,6 +940,8 @@ Char.SetHealth(80@(91@,10i), 200)
 :VCRASH1_6670
 62@(91@,10i) = 0
 Text.PrintNow('VCR1__2', 5000, 1)
+132@s = 'VCR1__2'
+gosub @VCRASH1_COOP_PRINT
 61@ = 0
 
 :VCRASH1_6704
@@ -974,6 +995,8 @@ if
   59@ == 1
 goto_if_false @VCRASH1_7001
 Text.PrintNow('VCR1_11', 5000, 1)
+132@s = 'VCR1_11'
+gosub @VCRASH1_COOP_PRINT
 Skip.Clear
 59@ += 1
 
@@ -1098,6 +1121,8 @@ if
 goto_if_false @VCRASH1_7866
 Blip.Remove(34@)
 Text.PrintNow('VCR1__6', 5000, 1)
+132@s = 'VCR1__6'
+gosub @VCRASH1_COOP_PRINT
 goto @VCRASH1_7980
 
 :VCRASH1_7866
@@ -1171,3 +1196,13 @@ return
 //-------------Mission 94---------------
 // Originally: High Noon
 
+:VCRASH1_COOP_PRINT
+// the network players see the same text as the host (key in 132@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(132@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

@@ -3,6 +3,7 @@
 
 :STEAL2
 script_name 'STEAL2'
+Coop.EnableSyncingThisScript()
 gosub @STEAL2_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :STEAL2_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('STEAL2')
 Text.ClearPrints
 wait 0
@@ -139,6 +141,7 @@ Game.SwitchRandomTrains(False)
 98@ = Blip.AddForCoord(-1632.9, 1207.4, 6.1)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Player.SetControl($player1, True)
 Camera.DoFade(1, 500)
 Char.ShutUpForScriptedSpeech($scplayer, True)
@@ -182,6 +185,8 @@ if
   112@ == 0
 goto_if_false @STEAL2_1215
 Text.Print('STE2_01', 7000, 1)
+174@s = 'STE2_01'
+gosub @STEAL2_COOP_PRINT
 Char.ShutUpForScriptedSpeech($scplayer, False)
 Char.ShutUpForScriptedSpeech($cesar, False)
 TIMERB = 0
@@ -873,6 +878,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.Print('STE2_02', 7000, 1)
+174@s = 'STE2_02'
+gosub @STEAL2_COOP_PRINT
 TIMERA = 0
 TIMERB = 0
 114@ = 0
@@ -3010,6 +3017,8 @@ if
   Car.Locate2D(34@, 0, -2224.1, 454.8, 3.0, 3.0)
 goto_if_false @STEAL2_21010
 Text.PrintNow('STE2_04', 4000, 1)
+174@s = 'STE2_04'
+gosub @STEAL2_COOP_PRINT
 114@ = 2
 
 :STEAL2_21010
@@ -3367,6 +3376,8 @@ if
   112@ == 0
 goto_if_false @STEAL2_23427
 Text.Print('STE2_05', 4000, 1)
+174@s = 'STE2_05'
+gosub @STEAL2_COOP_PRINT
 114@ = 2
 
 :STEAL2_23427
@@ -3858,6 +3869,8 @@ if
 goto_if_false @STEAL2_25793
 Text.ClearPrints
 Text.PrintNow('STE2_06', 4000, 1)
+174@s = 'STE2_06'
+gosub @STEAL2_COOP_PRINT
 goto @STEAL2_26013
 
 :STEAL2_25793
@@ -3869,6 +3882,8 @@ if
 goto_if_false @STEAL2_25865
 Text.ClearPrints
 Text.PrintNow('STE2_09', 4000, 1)
+174@s = 'STE2_09'
+gosub @STEAL2_COOP_PRINT
 goto @STEAL2_26013
 
 :STEAL2_25865
@@ -3883,6 +3898,8 @@ if
 goto_if_false @STEAL2_25956
 Text.ClearPrints
 Text.PrintNow('STE2_08', 4000, 1)
+174@s = 'STE2_08'
+gosub @STEAL2_COOP_PRINT
 goto @STEAL2_26013
 
 :STEAL2_25956
@@ -3963,6 +3980,8 @@ if
 goto_if_false @STEAL2_26330
 Text.ClearPrints
 Text.PrintNow('STE2_07', 4000, 1)
+174@s = 'STE2_07'
+gosub @STEAL2_COOP_PRINT
 102@ = 1
 
 :STEAL2_26330
@@ -3971,6 +3990,8 @@ if
 goto_if_false @STEAL2_26371
 Text.ClearPrints
 Text.PrintNow('STE2_08', 4000, 1)
+174@s = 'STE2_08'
+gosub @STEAL2_COOP_PRINT
 102@ = 1
 
 :STEAL2_26371
@@ -3979,6 +4000,8 @@ if
 goto_if_false @STEAL2_26412
 Text.ClearPrints
 Text.PrintNow('STE2_08', 4000, 1)
+174@s = 'STE2_08'
+gosub @STEAL2_COOP_PRINT
 102@ = 1
 
 :STEAL2_26412
@@ -4031,12 +4054,16 @@ if
 goto_if_false @STEAL2_26711
 98@ = Blip.AddForCoord(-2024.7, 179.4, 27.4)
 Text.Print('STE2_05', 4000, 1)
+174@s = 'STE2_05'
+gosub @STEAL2_COOP_PRINT
 goto @STEAL2_26742
 
 :STEAL2_26711
 98@ = Blip.AddForCar(34@)
 Blip.SetAsFriendly(98@, True)
 Text.Print('STE2_02', 7000, 1)
+174@s = 'STE2_02'
+gosub @STEAL2_COOP_PRINT
 
 :STEAL2_26742
 105@ = 1
@@ -4051,6 +4078,8 @@ goto_if_false @STEAL2_26851
 Text.ClearThisPrint('STE2_05')
 Text.ClearThisPrint('STE2_02')
 Text.Print('STE2_11', 7000, 1)
+174@s = 'STE2_11'
+gosub @STEAL2_COOP_PRINT
 Blip.Remove(98@)
 98@ = Blip.AddForCar(35@)
 Blip.SetAsFriendly(98@, True)
@@ -4668,6 +4697,8 @@ goto @STEAL2_29982
 
 :STEAL2_29959
 Text.Print('STE2_10', 7000, 1)
+174@s = 'STE2_10'
+gosub @STEAL2_COOP_PRINT
 112@ = 15
 
 :STEAL2_29982
@@ -4675,6 +4706,8 @@ goto @STEAL2_30012
 
 :STEAL2_29989
 Text.Print('STE2_10', 7000, 1)
+174@s = 'STE2_10'
+gosub @STEAL2_COOP_PRINT
 112@ = 15
 
 :STEAL2_30012
@@ -4703,6 +4736,8 @@ if
   160@ == 0
 goto_if_false @STEAL2_30173
 Text.Print('STE2_01', 7000, 1)
+174@s = 'STE2_01'
+gosub @STEAL2_COOP_PRINT
 TIMERB = 0
 
 :STEAL2_30173
@@ -5014,3 +5049,13 @@ Text.ClearThisPrint(115@(113@,13s))
 :STEAL2_32511
 return 
 
+:STEAL2_COOP_PRINT
+// the network players see the same text as the host (key in 174@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(174@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

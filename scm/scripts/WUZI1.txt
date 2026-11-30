@@ -3,6 +3,7 @@
 
 :WUZI1
 script_name 'WUZI1'
+Coop.EnableSyncingThisScript()
 gosub @WUZI1_47
 if 
   has_deatharrest_been_executed 
@@ -26,6 +27,7 @@ Text.LoadMissionText('WUZI1')
 Text.ClearThisPrint('M_FAIL')
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 if 
   71@ == 99
 goto_if_false @WUZI1_231
@@ -148,6 +150,8 @@ if
 goto_if_false @WUZI1_904
 Text.ClearPrints
 Text.Print('WZ1_40', 5000, 1)
+758@s = 'WZ1_40'
+gosub @WUZI1_COOP_PRINT
 36@ = 1
 goto @WUZI1_27957
 
@@ -174,6 +178,8 @@ Blip.SetAsFriendly(108@, True)
 Blip.ChangeDisplay(107@, BlipDisplay.Neither)
 Text.ClearPrints
 Text.Print('WZ1_41', 4000, 1)
+758@s = 'WZ1_41'
+gosub @WUZI1_COOP_PRINT
 
 :WUZI1_1029
 if 
@@ -408,6 +414,7 @@ goto @WUZI1_2524
 
 :WUZI1_2548
 Cutscene.Start
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 
 :WUZI1_2557
@@ -459,6 +466,8 @@ if
   637@ == 0
 goto_if_false @WUZI1_2783
 Text.Print('WZ1_1', 8000, 1)
+758@s = 'WZ1_1'
+gosub @WUZI1_COOP_PRINT
 75@ = 2
 
 :WUZI1_2783
@@ -582,6 +591,8 @@ if and
   637@ == 0
 goto_if_false @WUZI1_3440
 Text.Print('WZ1_B4', 5000, 1)
+758@s = 'WZ1_B4'
+gosub @WUZI1_COOP_PRINT
 38@ = 1
 239@ = 3
 
@@ -602,6 +613,8 @@ if
   not Char.LocateAnyMeans3D(35@, 0, -2248.077, 651.3163, 48.3815, 6.0, 6.0, 6.0)
 goto_if_false @WUZI1_3611
 Text.PrintNow('WZ1_2', 1000, 1)
+758@s = 'WZ1_2'
+gosub @WUZI1_COOP_PRINT
 goto @WUZI1_3754
 
 :WUZI1_3611
@@ -1928,6 +1941,8 @@ if
   637@ == 0
 goto_if_false @WUZI1_13249
 Text.Print('WZ1_B1', 4000, 1)
+758@s = 'WZ1_B1'
+gosub @WUZI1_COOP_PRINT
 264@ = 2
 
 :WUZI1_13249
@@ -1948,6 +1963,8 @@ if and
   not Char.IsInArea3D(35@, 0, -2170.185, 719.1667, 63.8637, -2239.236, 594.3701, 37.2048)
 goto_if_false @WUZI1_13427
 Text.Print('WZ1_B3', 5000, 1)
+758@s = 'WZ1_B3'
+gosub @WUZI1_COOP_PRINT
 265@ = 1
 
 :WUZI1_13427
@@ -1966,6 +1983,8 @@ if and
   not Char.IsInArea3D(35@, 0, -2100.185, 779.1667, 93.8637, -2279.236, 534.3701, 7.2048)
 goto_if_false @WUZI1_13645
 Text.Print('VAL_A9', 4000, 1)
+758@s = 'VAL_A9'
+gosub @WUZI1_COOP_PRINT
 36@ = 1
 
 :WUZI1_13645
@@ -2343,6 +2362,8 @@ if and
   not Char.IsInArea3D(35@, 0, -2170.185, 719.1667, 63.8637, -2239.236, 594.3701, 37.2048)
 goto_if_false @WUZI1_16631
 Text.Print('WZ1_B3', 5000, 1)
+758@s = 'WZ1_B3'
+gosub @WUZI1_COOP_PRINT
 265@ = 1
 
 :WUZI1_16631
@@ -2361,6 +2382,8 @@ if and
   not Char.IsInArea3D(35@, 0, -2100.185, 779.1667, 93.8637, -2279.236, 534.3701, 7.2048)
 goto_if_false @WUZI1_16849
 Text.Print('VAL_A9', 4000, 1)
+758@s = 'VAL_A9'
+gosub @WUZI1_COOP_PRINT
 36@ = 1
 
 :WUZI1_16849
@@ -2760,6 +2783,8 @@ if
 goto_if_false @WUZI1_19338
 272@ = 1
 Text.Print('WZ1_37', 4000, 1)
+758@s = 'WZ1_37'
+gosub @WUZI1_COOP_PRINT
 
 :WUZI1_19338
 if 
@@ -2826,6 +2851,8 @@ if
 goto_if_false @WUZI1_19708
 274@ = 1
 Text.Print('WZ1_39', 4000, 1)
+758@s = 'WZ1_39'
+gosub @WUZI1_COOP_PRINT
 
 :WUZI1_19708
 if 
@@ -4122,3 +4149,13 @@ World.SetUsesCollisionOfClosestObjectOfType(-2175.213, 662.718, 50.8582, 10.5, #
 Mission.Finish
 return 
 
+:WUZI1_COOP_PRINT
+// the network players see the same text as the host (key in 758@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(758@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

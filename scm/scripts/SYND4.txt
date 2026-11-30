@@ -3,6 +3,7 @@
 
 :SYND4
 script_name 'SYND4'
+Coop.EnableSyncingThisScript()
 gosub @SYND4_47
 if 
   has_deatharrest_been_executed 
@@ -280,8 +281,11 @@ Char.SetCurrentWeapon($scplayer, WeaponType.PistolSilenced)
 TIMERA = 0
 Camera.SetFadingColor(0, 0, 0)
 Camera.SetFadingColor(0, 0, 0)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 Text.PrintNow('SYN4_20', 9000, 1)
+138@s = 'SYN4_20'
+gosub @SYND4_COOP_PRINT
 
 :SYND4_2095
 if 
@@ -399,6 +403,8 @@ goto @SYND4_2749
 :SYND4_2775
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN4_BA', 4000, 1)
+138@s = 'SYN4_BA'
+gosub @SYND4_COOP_PRINT
 TIMERB = 0
 
 :SYND4_2802
@@ -431,6 +437,8 @@ goto @SYND4_2876
 :SYND4_2902
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN4_BB', 4000, 1)
+138@s = 'SYN4_BB'
+gosub @SYND4_COOP_PRINT
 TIMERB = 0
 
 :SYND4_2929
@@ -463,6 +471,8 @@ goto @SYND4_3003
 :SYND4_3029
 Audio.PlayMissionAudio(MissionAudioSlot.Slot1)
 Text.PrintNow('SYN4_BC', 4000, 1)
+138@s = 'SYN4_BC'
+gosub @SYND4_COOP_PRINT
 TIMERB = 0
 
 :SYND4_3056
@@ -502,6 +512,8 @@ goto @SYND4_3124
 Camera.SetFixedPosition(-2671.127, 1432.594, 25.4663, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(-2670.43, 1431.881, 25.3871, SwitchType.JumpCut)
 Text.PrintNow('SYN4_12', 5000, 1)
+138@s = 'SYN4_12'
+gosub @SYND4_COOP_PRINT
 World.CreateBirds(2682.42, 1420.237, 28.0, -2630.365, 1411.699, 28.0, 3, 0)
 TIMERB = 0
 
@@ -525,6 +537,8 @@ if
   70@ == 1
 goto_if_false @SYND4_3410
 Text.PrintNow('SYN4_12', 5000, 1)
+138@s = 'SYN4_12'
+gosub @SYND4_COOP_PRINT
 
 :SYND4_3410
 Player.ApplyBrakesToCar($player1, False)
@@ -670,6 +684,7 @@ Char.SetAreaVisible(102@(40@,10i), 3)
 goto_if_false @SYND4_4417
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 54@ = Blip.AddForCoord(-2655.075, 1431.789, 912.4016)
 Blip.SetEntryExit(54@, -2661.74, 1423.483, 100.0)
 Blip.ChangeDisplay(54@, BlipDisplay.Neither)
@@ -782,6 +797,8 @@ Char.SetHeading($scplayer, 197.6688)
 
 :SYND4_5177
 Text.PrintNow('SYN4_99', 4000, 1)
+138@s = 'SYN4_99'
+gosub @SYND4_COOP_PRINT
 Game.SetWantedMultiplier(0.0)
 goto @SYND4_5221
 
@@ -815,6 +832,8 @@ if
   Char.HasBeenDamagedByChar(34@(40@,5i), $scplayer)
 goto_if_false @SYND4_5365
 Text.PrintNow('SYN4_08', 4000, 1)
+138@s = 'SYN4_08'
+gosub @SYND4_COOP_PRINT
 83@ = 1
 TIMERA = 0
 
@@ -826,6 +845,8 @@ if
   Char.HasBeenDamagedByChar(39@, $scplayer)
 goto_if_false @SYND4_5435
 Text.PrintNow('SYN4_06', 4000, 1)
+138@s = 'SYN4_06'
+gosub @SYND4_COOP_PRINT
 83@ = 1
 TIMERA = 0
 
@@ -834,6 +855,8 @@ if
   Char.HasBeenDamagedByChar(44@, $scplayer)
 goto_if_false @SYND4_5484
 Text.PrintNow('SYN4_08', 4000, 1)
+138@s = 'SYN4_08'
+gosub @SYND4_COOP_PRINT
 83@ = 1
 TIMERA = 0
 
@@ -966,6 +989,8 @@ goto @SYND4_6249
 
 :SYND4_6273
 Text.PrintNow('SYN4_05', 4000, 1)
+138@s = 'SYN4_05'
+gosub @SYND4_COOP_PRINT
 if 
   not Char.IsDead(87@)
 goto_if_false @SYND4_6313
@@ -1365,6 +1390,8 @@ Char.WarpIntoCar(39@, 64@)
 Text.ClearPrints
 Blip.ChangeDisplay(43@, BlipDisplay.Both)
 Text.PrintNow('SYN4_02', 10000, 1)
+138@s = 'SYN4_02'
+gosub @SYND4_COOP_PRINT
 TIMERA = 0
 Game.SetWantedMultiplier(1.0)
 41@ = 2
@@ -1463,6 +1490,8 @@ if and
   77@ == 0
 goto_if_false @SYND4_9751
 Text.PrintNow('SYN4_32', 5000, 1)
+138@s = 'SYN4_32'
+gosub @SYND4_COOP_PRINT
 goto @SYND4_12004
 
 :SYND4_9751
@@ -1536,6 +1565,8 @@ if
   not Char.LocateAnyMeans3D($scplayer, 0, $off_X, $off_Y, $off1_X, 150.0, 150.0, 150.0)
 goto_if_false @SYND4_10176
 Text.PrintNow('SYN4_29', 4000, 1)
+138@s = 'SYN4_29'
+gosub @SYND4_COOP_PRINT
 goto @SYND4_12004
 
 :SYND4_10176
@@ -1693,6 +1724,8 @@ goto @SYND4_10970
 78@ = Object.CreateNoOffset(#MOBILE1993B, $off_X, $off_Y, 136@)
 69@ = Blip.AddForObject(78@)
 Text.PrintNow('SYN4_33', 4000, 1)
+138@s = 'SYN4_33'
+gosub @SYND4_COOP_PRINT
 56@ = 1
 
 :SYND4_11069
@@ -1722,6 +1755,8 @@ Blip.Remove(43@)
 
 :SYND4_11219
 Text.PrintNow('SYN4_11', 2000, 1)
+138@s = 'SYN4_11'
+gosub @SYND4_COOP_PRINT
 TIMERB = 0
 56@ = 2
 
@@ -2247,6 +2282,8 @@ goto @SYND4_13602
 :SYND4_13656
 gosub @SYND4_12786
 Text.PrintNow('SYN4_29', 4000, 1)
+138@s = 'SYN4_29'
+gosub @SYND4_COOP_PRINT
 
 :SYND4_13679
 return 
@@ -2278,3 +2315,13 @@ Text.ClearThisPrint(118@s)
 :SYND4_13782
 return 
 
+:SYND4_COOP_PRINT
+// the network players see the same text as the host (key in 138@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(138@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

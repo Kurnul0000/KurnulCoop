@@ -3,6 +3,7 @@
 
 :DRIV6
 script_name 'DRIV6'
+Coop.EnableSyncingThisScript()
 gosub @DRIV6_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :DRIV6_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('FARLIE5')
 $onmission = 1
 wait 0
@@ -155,11 +157,14 @@ gosub @DRIV6_4442
 Blip.SetAsFriendly(262@, True)
 Camera.SetFadingColor(0, 0, 0)
 wait 500
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1500)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.PrintNow('DRV6_8', 10000, 0)
+272@s = 'DRV6_8'
+gosub @DRIV6_COOP_PRINT
 
 :DRIV6_905
 wait 0
@@ -182,7 +187,11 @@ Blip.Remove(262@)
 137@ = 1
 263@ = Blip.AddForCoord(-1963.84, -2441.49, 30.78)
 Text.PrintNow('DRV6_19', 10000, 0)
+272@s = 'DRV6_19'
+gosub @DRIV6_COOP_PRINT
 Text.Print('DRV6_17', 7000, 0)
+272@s = 'DRV6_17'
+gosub @DRIV6_COOP_PRINT
 if 
   $d6_trip_skips_available == 1
 goto_if_false @DRIV6_1088
@@ -226,9 +235,17 @@ Hud.DisplayCounterWithString($d6_door_health, CounterDisplay.Bar, 'DRV6_18')
 $d6_door_health = 100
 Car.SetHealth(34@, 9000)
 Text.PrintNow('DRV6_2', 10000, 0)
+272@s = 'DRV6_2'
+gosub @DRIV6_COOP_PRINT
 Text.Print('DRV6_17', 7000, 0)
+272@s = 'DRV6_17'
+gosub @DRIV6_COOP_PRINT
 Text.Print('DRV6_4', 10000, 0)
+272@s = 'DRV6_4'
+gosub @DRIV6_COOP_PRINT
 Text.Print('DRV6_15', 10000, 0)
+272@s = 'DRV6_15'
+gosub @DRIV6_COOP_PRINT
 139@ = 1
 TIMERB = 0
 
@@ -514,6 +531,8 @@ if and
   256@ <> 1
 goto_if_false @DRIV6_3682
 Text.PrintNow('DRV6_6', 7000, 0)
+272@s = 'DRV6_6'
+gosub @DRIV6_COOP_PRINT
 256@ = 1
 
 :DRIV6_3682
@@ -523,6 +542,8 @@ if and
 goto_if_false @DRIV6_3742
 Hud.ClearCounter($d6_door_health)
 Text.PrintNow('DRV6_16', 5000, 0)
+272@s = 'DRV6_16'
+gosub @DRIV6_COOP_PRINT
 TIMERA = 0
 257@ = 1
 
@@ -541,6 +562,8 @@ if
 goto_if_false @DRIV6_3826
 Text.ClearPrints
 Text.PrintNow('DRV6_11', 5000, 0)
+272@s = 'DRV6_11'
+gosub @DRIV6_COOP_PRINT
 goto @DRIV6_12763
 
 :DRIV6_3826
@@ -605,6 +628,8 @@ gosub @DRIV6_9452
 :DRIV6_4156
 Text.ClearPrints
 Text.PrintNow('DRV6_7', 5000, 0)
+272@s = 'DRV6_7'
+gosub @DRIV6_COOP_PRINT
 goto @DRIV6_12763
 
 :DRIV6_4181
@@ -638,6 +663,8 @@ goto @DRIV6_4275
 gosub @DRIV6_9452
 Text.ClearPrints
 Text.PrintNow('DRV6_7', 5000, 0)
+272@s = 'DRV6_7'
+gosub @DRIV6_COOP_PRINT
 goto @DRIV6_12763
 
 :DRIV6_4344
@@ -1988,3 +2015,13 @@ $onmission = 0
 Mission.Finish
 return 
 
+:DRIV6_COOP_PRINT
+// the network players see the same text as the host (key in 272@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(272@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

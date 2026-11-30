@@ -3,6 +3,7 @@
 
 :CASINO5
 script_name 'CASINO5'
+Coop.EnableSyncingThisScript()
 gosub @CASINO5_47
 if 
   has_deatharrest_been_executed 
@@ -15,6 +16,7 @@ terminate_this_script
 
 :CASINO5_47
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 $onmission = 1
 Text.LoadMissionText('CASINO5')
 Char.SetCoordinates($scplayer, 2175.412, 1681.548, 9.8203)
@@ -106,11 +108,14 @@ goto_if_false @CASINO5_547
 :CASINO5_547
 Camera.SetFadingColor(0, 0, 0)
 Player.SetControl($player1, True)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Hud.SwitchWidescreen(False)
 Camera.DoFade(1, Fade.Out)
 Text.PrintNow('CAS5_00', 8000, 1)
+176@s = 'CAS5_00'
+gosub @CASINO5_COOP_PRINT
 44@ = Blip.AddForCoord(1604.158, 1838.765, 9.828)
 set_lvar_text_label 140@s = 'CAS5_AA'
 set_lvar_int_to_constant 124@ = 8000
@@ -195,6 +200,8 @@ goto @CASINO5_1325
 
 :CASINO5_1309
 Text.PrintNow('CAS5_01', 4000, 1)
+176@s = 'CAS5_01'
+gosub @CASINO5_COOP_PRINT
 
 :CASINO5_1325
 gosub @CASINO5_10202
@@ -323,6 +330,8 @@ Player.SetControl($player1, True)
 Camera.RestoreJumpcut
 Camera.SetBehindPlayer
 Text.PrintNow('CAS5_03', 8000, 1)
+176@s = 'CAS5_03'
+gosub @CASINO5_COOP_PRINT
 Path.MarkRoadNodeAsDontWander(2066.25, 956.0, 9.125)
 Path.MarkRoadNodeAsDontWander(2048.625, 953.8749, 9.125)
 Path.MarkRoadNodeAsDontWander(2032.5, 973.25, 9.5)
@@ -459,6 +468,8 @@ if and
   Car.IsOnScreen(57@(40@,3i))
 goto_if_false @CASINO5_3419
 Text.PrintNow('CAS5_04', 8000, 1)
+176@s = 'CAS5_04'
+gosub @CASINO5_COOP_PRINT
 78@ = 1
 
 :CASINO5_3419
@@ -472,10 +483,14 @@ if
   76@ == 0
 goto_if_false @CASINO5_3485
 Text.PrintNow('CAS5_07', 8000, 1)
+176@s = 'CAS5_07'
+gosub @CASINO5_COOP_PRINT
 goto @CASINO5_3501
 
 :CASINO5_3485
 Text.PrintNow('CAS5_08', 8000, 1)
+176@s = 'CAS5_08'
+gosub @CASINO5_COOP_PRINT
 
 :CASINO5_3501
 goto @CASINO5_3565
@@ -485,10 +500,14 @@ if
   76@ == 0
 goto_if_false @CASINO5_3549
 Text.PrintNow('CAS5_05', 8000, 1)
+176@s = 'CAS5_05'
+gosub @CASINO5_COOP_PRINT
 goto @CASINO5_3565
 
 :CASINO5_3549
 Text.PrintNow('CAS5_06', 8000, 1)
+176@s = 'CAS5_06'
+gosub @CASINO5_COOP_PRINT
 
 :CASINO5_3565
 Blip.Remove(60@(40@,3i))
@@ -738,6 +757,8 @@ if or
   Char.IsDead(69@(40@,3i))
 goto_if_false @CASINO5_5256
 Text.PrintNow('CAS5_10', 8000, 1)
+176@s = 'CAS5_10'
+gosub @CASINO5_COOP_PRINT
 63@(40@,3i) = 5
 goto @CASINO5_5696
 
@@ -746,6 +767,8 @@ if
   Car.HasBeenDamagedByChar(57@(40@,3i), $scplayer)
 goto_if_false @CASINO5_5313
 Text.PrintNow('CAS5_09', 8000, 1)
+176@s = 'CAS5_09'
+gosub @CASINO5_COOP_PRINT
 63@(40@,3i) = 5
 goto @CASINO5_5696
 
@@ -810,6 +833,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO5_5646
 Text.PrintNow('CAS5_30', 8000, 1)
+176@s = 'CAS5_30'
+gosub @CASINO5_COOP_PRINT
 79@ += 1
 
 :CASINO5_5646
@@ -820,6 +845,8 @@ if
   not Text.IsMessageBeingDisplayed
 goto_if_false @CASINO5_5689
 Text.PrintNow('CAS5_31', 8000, 1)
+176@s = 'CAS5_31'
+gosub @CASINO5_COOP_PRINT
 79@ += 1
 
 :CASINO5_5689
@@ -1016,10 +1043,14 @@ if or
   not Char.IsDead(69@(40@,3i))
 goto_if_false @CASINO5_6861
 Text.PrintNow('CAS5_11', 8000, 1)
+176@s = 'CAS5_11'
+gosub @CASINO5_COOP_PRINT
 goto @CASINO5_6877
 
 :CASINO5_6861
 Text.PrintNow('CAS5_12', 8000, 1)
+176@s = 'CAS5_12'
+gosub @CASINO5_COOP_PRINT
 
 :CASINO5_6877
 goto @CASINO5_6893
@@ -1326,6 +1357,8 @@ if
   77@ == 0
 goto_if_false @CASINO5_8976
 Text.PrintNow('CAS5_13', 8000, 1)
+176@s = 'CAS5_13'
+gosub @CASINO5_COOP_PRINT
 101@ = 0
 102@ = 0
 103@ = 0
@@ -1337,6 +1370,8 @@ goto @CASINO5_8992
 
 :CASINO5_8976
 Text.PrintNow('CAS5_14', 8000, 1)
+176@s = 'CAS5_14'
+gosub @CASINO5_COOP_PRINT
 
 :CASINO5_8992
 110@ = 1
@@ -1384,6 +1419,8 @@ Blip.Remove(44@)
 60@(74@,3i) = Blip.AddForCar(57@(74@,3i))
 Blip.SetAsFriendly(60@(74@,3i), True)
 Text.PrintNow('CAS5_15', 8000, 1)
+176@s = 'CAS5_15'
+gosub @CASINO5_COOP_PRINT
 110@ = 0
 
 :CASINO5_9270
@@ -1446,6 +1483,8 @@ if
   Char.LocateAnyMeansCar2D($scplayer, 97@, 10.0, 10.0, False)
 goto_if_false @CASINO5_9638
 Text.PrintNow('CAS5_16', 8000, 1)
+176@s = 'CAS5_16'
+gosub @CASINO5_COOP_PRINT
 112@ = 1
 
 :CASINO5_9638
@@ -1459,6 +1498,8 @@ if
   Char.LocateAnyMeansCar2D($scplayer, 98@, 10.0, 10.0, False)
 goto_if_false @CASINO5_9726
 Text.PrintNow('CAS5_16', 8000, 1)
+176@s = 'CAS5_16'
+gosub @CASINO5_COOP_PRINT
 112@ = 1
 
 :CASINO5_9726
@@ -2069,3 +2110,13 @@ $timer_mobile_start = Clock.GetGameTimer()
 Mission.Finish
 return 
 
+:CASINO5_COOP_PRINT
+// the network players see the same text as the host (key in 176@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(176@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

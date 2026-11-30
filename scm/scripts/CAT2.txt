@@ -32,6 +32,7 @@ add_continuous_sound 82@ 65535 2320.043 -8.5501 27.2047
 
 :CAT2_256
 script_name 'CAT2'
+Coop.EnableSyncingThisScript()
 Camera.DoFade(0, 800)
 
 :CAT2_274
@@ -319,6 +320,8 @@ if
 goto_if_false @CAT2_2094
 Text.ClearPrints
 Text.Print('CAT2_A1', 5000, 1)
+642@s = 'CAT2_A1'
+gosub @CAT2_COOP_PRINT
 goto @CAT2_30119
 
 :CAT2_2094
@@ -898,7 +901,11 @@ Char.FreezePosition($catalina, False)
 Player.SetControl($player1, True)
 Text.ClearPrints
 Text.Print('CAT2_05', 4000, 1)
+642@s = 'CAT2_05'
+gosub @CAT2_COOP_PRINT
 Text.Print('CAT2_06', 8000, 1)
+642@s = 'CAT2_06'
+gosub @CAT2_COOP_PRINT
 Char.HideWeaponForScriptedCutscene($scplayer, False)
 Game.SetEveryoneIgnorePlayer($player1, False)
 Hud.SwitchWidescreen(False)
@@ -2669,6 +2676,8 @@ if and
   560@ == 0
 goto_if_false @CAT2_18323
 Text.Print('CAT2_19', 4000, 1)
+642@s = 'CAT2_19'
+gosub @CAT2_COOP_PRINT
 35@ = 1
 
 :CAT2_18323
@@ -3701,6 +3710,8 @@ if
 goto_if_false @CAT2_25099
 Text.ClearPrints
 Text.Print('CAT2_16', 6000, 1)
+642@s = 'CAT2_16'
+gosub @CAT2_COOP_PRINT
 40@ = Blip.AddForCoord(867.6723, -30.3543, 62.1893)
 361@ = 0
 126@ = 4
@@ -4726,6 +4737,8 @@ Blip.SetAsFriendly(372@, True)
 Blip.ChangeDisplay(40@, BlipDisplay.Neither)
 Text.ClearPrints
 Text.Print('CAT2_14', 4000, 1)
+642@s = 'CAT2_14'
+gosub @CAT2_COOP_PRINT
 
 :CAT2_31463
 if 
@@ -5189,3 +5202,13 @@ goto @CAT2_34497
 :CAT2_34497
 return 
 
+:CAT2_COOP_PRINT
+// the network players see the same text as the host (key in 642@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(642@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

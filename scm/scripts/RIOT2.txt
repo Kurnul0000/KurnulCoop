@@ -3,6 +3,7 @@
 
 :RIOT2
 script_name 'RIOT2'
+Coop.EnableSyncingThisScript()
 gosub @RIOT2_47
 if 
   has_deatharrest_been_executed 
@@ -16,6 +17,7 @@ terminate_this_script
 :RIOT2_47
 $onmission = 1
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('RIOT2')
 if 
   $onmission == 0
@@ -261,6 +263,7 @@ Task.TurnCharToFaceChar(-1, $cesar)
 Sequence.Close(268@)
 Char.PerformSequence($scplayer, 268@)
 Sequence.Clear(268@)
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 500)
 
 :RIOT2_2018
@@ -357,6 +360,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.PrintNow('R2_01', 60000, 1)
+272@s = 'R2_01'
+gosub @RIOT2_COOP_PRINT
 if 
   144@ == 1
 goto_if_false @RIOT2_2600
@@ -396,6 +401,8 @@ Blip.Remove(89@)
 89@ = Blip.AddForCoord(1774.9, -1974.9, 13.1)
 Blip.SetAsFriendly(89@, False)
 Text.PrintNow('R2_13', 7000, 1)
+272@s = 'R2_13'
+gosub @RIOT2_COOP_PRINT
 TIMERB = 0
 143@ = 4
 
@@ -463,6 +470,8 @@ goto_if_false @RIOT2_3105
 Blip.Remove(89@)
 Text.ClearThisPrint('R2_13')
 Text.PrintNow('R2_01', 60000, 1)
+272@s = 'R2_01'
+gosub @RIOT2_COOP_PRINT
 178@ = 1
 
 :RIOT2_3105
@@ -477,6 +486,8 @@ Blip.Remove(89@)
 Blip.SetAsFriendly(89@, False)
 Text.ClearThisPrint('R2_01')
 Text.PrintNow('R2_13', 7000, 1)
+272@s = 'R2_13'
+gosub @RIOT2_COOP_PRINT
 178@ = 0
 
 :RIOT2_3207
@@ -958,6 +969,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Player.SetControl($player1, True)
 Text.PrintNow('R2_03', 7000, 1)
+272@s = 'R2_03'
+gosub @RIOT2_COOP_PRINT
 if 
   144@ == 1
 goto_if_false @RIOT2_6776
@@ -2263,6 +2276,8 @@ if
   185@ == 0
 goto_if_false @RIOT2_13800
 Text.PrintNow('R2_04', 11000, 1)
+272@s = 'R2_04'
+gosub @RIOT2_COOP_PRINT
 187@ = 1
 
 :RIOT2_13800
@@ -2832,6 +2847,8 @@ Player.SetControl($player1, True)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.PrintNow('R2_05', 7000, 1)
+272@s = 'R2_05'
+gosub @RIOT2_COOP_PRINT
 if 
   144@ == 1
 goto_if_false @RIOT2_19269
@@ -3473,6 +3490,8 @@ Player.SetControl($player1, True)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.PrintNow('R2_06', 4000, 1)
+272@s = 'R2_06'
+gosub @RIOT2_COOP_PRINT
 if 
   144@ == 1
 goto_if_false @RIOT2_24520
@@ -4136,6 +4155,8 @@ Player.SetControl($player1, True)
 Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Text.PrintNow('R2_07', 4000, 1)
+272@s = 'R2_07'
+gosub @RIOT2_COOP_PRINT
 if 
   144@ == 1
 goto_if_false @RIOT2_28969
@@ -4513,6 +4534,8 @@ if
 goto_if_false @RIOT2_31107
 Text.ClearPrints
 Text.PrintNow('R2_08', 7000, 1)
+272@s = 'R2_08'
+gosub @RIOT2_COOP_PRINT
 145@ = 1
 
 :RIOT2_31107
@@ -4521,6 +4544,8 @@ if
 goto_if_false @RIOT2_31148
 Text.ClearPrints
 Text.PrintNow('R2_09', 7000, 1)
+272@s = 'R2_09'
+gosub @RIOT2_COOP_PRINT
 145@ = 1
 
 :RIOT2_31148
@@ -4529,6 +4554,8 @@ if
 goto_if_false @RIOT2_31189
 Text.ClearPrints
 Text.PrintNow('R2_10', 7000, 1)
+272@s = 'R2_10'
+gosub @RIOT2_COOP_PRINT
 145@ = 1
 
 :RIOT2_31189
@@ -4537,6 +4564,8 @@ if
 goto_if_false @RIOT2_31230
 Text.ClearPrints
 Text.PrintNow('R2_11', 7000, 1)
+272@s = 'R2_11'
+gosub @RIOT2_COOP_PRINT
 145@ = 1
 
 :RIOT2_31230
@@ -5660,6 +5689,8 @@ goto @RIOT2_40614
 
 :RIOT2_40591
 Text.PrintNow('R2_12', 7000, 1)
+272@s = 'R2_12'
+gosub @RIOT2_COOP_PRINT
 185@ = 15
 
 :RIOT2_40614
@@ -5667,6 +5698,8 @@ goto @RIOT2_40644
 
 :RIOT2_40621
 Text.PrintNow('R2_12', 7000, 1)
+272@s = 'R2_12'
+gosub @RIOT2_COOP_PRINT
 185@ = 15
 
 :RIOT2_40644
@@ -5698,10 +5731,14 @@ if
   3 > 177@
 goto_if_false @RIOT2_40825
 Text.PrintNow('R2_01', 60000, 1)
+272@s = 'R2_01'
+gosub @RIOT2_COOP_PRINT
 goto @RIOT2_40841
 
 :RIOT2_40825
 Text.PrintNow('R2_13', 7000, 1)
+272@s = 'R2_13'
+gosub @RIOT2_COOP_PRINT
 
 :RIOT2_40841
 TIMERB = 0
@@ -6052,3 +6089,13 @@ return
 //-------------Mission 110---------------
 // Originally: End Of The Line (1)
 
+:RIOT2_COOP_PRINT
+// the network players see the same text as the host (key in 272@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(272@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return

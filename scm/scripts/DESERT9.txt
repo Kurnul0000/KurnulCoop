@@ -3,6 +3,7 @@
 
 :DESERT9
 script_name 'DESERT9'
+Coop.EnableSyncingThisScript()
 gosub @DESERT9_49
 
 :DESERT9_18
@@ -20,6 +21,7 @@ terminate_this_script
 
 :DESERT9_49
 Stat.RegisterMissionGiven
+$NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2] = Coop.CollectNetworkPlayersForTheMission()
 Text.LoadMissionText('DSERT9')
 Game.SetWantedMultiplier(0.0)
 Game.SetScriptLimitToGangSize(0)
@@ -749,6 +751,7 @@ Char.PerformSequence(45@, 66@)
 Sequence.Clear(66@)
 
 :DESERT9_5665
+Coop.TeleportPlayersToHostSafely($NETWORK_PLAYER[0], $NETWORK_PLAYER[1], $NETWORK_PLAYER[2])
 Camera.DoFade(1, 1000)
 if 
   157@ == 0
@@ -764,6 +767,8 @@ goto @DESERT9_5720
 71@ = 4
 Text.ClearPrints
 Text.Print('DES9_3', 4000, 1)
+686@s = 'DES9_3'
+gosub @DESERT9_COOP_PRINT
 
 :DESERT9_5745
 if 
@@ -783,6 +788,8 @@ Task.EnterCarAsDriver($scplayer, 35@, -2)
 
 :DESERT9_5883
 Text.Print('DES9_4', 3000, 1)
+686@s = 'DES9_4'
+gosub @DESERT9_COOP_PRINT
 if 
   157@ == 0
 goto_if_false @DESERT9_5940
@@ -805,6 +812,8 @@ if
 goto_if_false @DESERT9_6209
 Text.ClearPrints
 Text.Print('DES9_44', 4000, 1)
+686@s = 'DES9_44'
+gosub @DESERT9_COOP_PRINT
 if 
   not Car.IsDead(35@)
 goto_if_false @DESERT9_6054
@@ -848,6 +857,8 @@ Hud.SwitchWidescreen(False)
 Player.SetControl($player1, True)
 Text.ClearPrints
 Text.Print('DES9_A4', 4000, 1)
+686@s = 'DES9_A4'
+gosub @DESERT9_COOP_PRINT
 68@ = 2
 
 :DESERT9_6282
@@ -1240,6 +1251,8 @@ goto @DESERT9_8485
 :DESERT9_8512
 Camera.DoFade(1, 600)
 Text.Print('DES9_A5', 4000, 1)
+686@s = 'DES9_A5'
+gosub @DESERT9_COOP_PRINT
 if 
   65@ == 1
 goto_if_false @DESERT9_8574
@@ -1411,6 +1424,8 @@ if
 goto_if_false @DESERT9_9879
 Text.ClearPrints
 Text.Print('DES9_45', 4000, 1)
+686@s = 'DES9_45'
+gosub @DESERT9_COOP_PRINT
 Camera.SetFixedPosition(317.5727, 1024.791, 1949.854, 0.0, 0.0, 0.0)
 Camera.PointAtPoint(317.4102, 1023.809, 1949.95, SwitchType.JumpCut)
 Char.ClearTasksImmediately($scplayer)
@@ -1461,6 +1476,8 @@ Task.PlayAnim(44@, "THRW_BARL_THRW", "AIRPORT", 4.0, False, False, False, False,
 
 :DESERT9_10114
 Text.Print('DES9_46', 4000, 1)
+686@s = 'DES9_46'
+gosub @DESERT9_COOP_PRINT
 71@ = 10
 set_lvar_int_to_lvar_int 86@ = TIMERA
 86@ += 1100
@@ -1713,6 +1730,8 @@ if
   Char.IsDead(44@)
 goto_if_false @DESERT9_11577
 Text.Print('DES9_27', 4000, 1)
+686@s = 'DES9_27'
+gosub @DESERT9_COOP_PRINT
 173@ = 1
 
 :DESERT9_11577
@@ -1728,11 +1747,17 @@ if
   178@ == 0
 goto_if_false @DESERT9_11679
 Text.Print('DES9_A1', 4000, 1)
+686@s = 'DES9_A1'
+gosub @DESERT9_COOP_PRINT
 Text.Print('DES9_A2', 4000, 1)
+686@s = 'DES9_A2'
+gosub @DESERT9_COOP_PRINT
 goto @DESERT9_11695
 
 :DESERT9_11679
 Text.Print('DES9_26', 4000, 1)
+686@s = 'DES9_26'
+gosub @DESERT9_COOP_PRINT
 
 :DESERT9_11695
 173@ = 2
@@ -1778,6 +1803,8 @@ goto @DESERT9_11946
 :DESERT9_11894
 Text.ClearPrints
 Text.Print('DES9_39', 4000, 1)
+686@s = 'DES9_39'
+gosub @DESERT9_COOP_PRINT
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 gosub @DESERT9_21954
 Streaming.SetAreaVisible(0)
@@ -1794,6 +1821,8 @@ if and
 goto_if_false @DESERT9_12166
 Text.ClearPrints
 Text.Print('DES9_29', 5000, 1)
+686@s = 'DES9_29'
+gosub @DESERT9_COOP_PRINT
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 Pickup.Remove($para_pickup)
 wait 1000
@@ -2021,6 +2050,8 @@ if
 goto_if_false @DESERT9_13528
 Text.ClearPrints
 Text.Print('DES9_42', 5000, 1)
+686@s = 'DES9_42'
+gosub @DESERT9_COOP_PRINT
 Char.SetVisible($scplayer, False)
 Streaming.SetAreaVisible(0)
 34@ = Car.Create(592, 339.9034, 2499.805, 15.4884)
@@ -2184,6 +2215,8 @@ if
   is_int_lvar_greater_than_int_lvar TIMERA > 86@
 goto_if_false @DESERT9_14289
 Text.Print('DES9_32', 4000, 1)
+686@s = 'DES9_32'
+gosub @DESERT9_COOP_PRINT
 Text.PrintBig('M_FAIL', 5000, TextStyle.Middle)
 Player.SetControl($player1, True)
 Camera.SetBehindPlayer
@@ -2355,6 +2388,8 @@ if
 goto_if_false @DESERT9_15571
 Text.ClearPrints
 Text.Print('DES9_42', 5000, 1)
+686@s = 'DES9_42'
+gosub @DESERT9_COOP_PRINT
 Char.SetVisible($scplayer, False)
 Streaming.SetAreaVisible(0)
 34@ = Car.Create(592, 339.9034, 2499.805, 15.4884)
@@ -2469,6 +2504,8 @@ Camera.SetBehindPlayer
 Camera.RestoreJumpcut
 Camera.DoFade(1, Fade.Out)
 Text.Print('DES9_32', 5000, 1)
+686@s = 'DES9_32'
+gosub @DESERT9_COOP_PRINT
 gosub @DESERT9_21846
 goto @DESERT9_18
 
@@ -3085,6 +3122,8 @@ Task.FallAndGetUp($scplayer, False, 0)
 71@ = 0
 Text.ClearPrints
 Text.Print('DES9_42', 4000, 1)
+686@s = 'DES9_42'
+gosub @DESERT9_COOP_PRINT
 
 :DESERT9_20460
 return 
@@ -3328,6 +3367,8 @@ goto_if_false @DESERT9_21768
 set_lvar_int_to_lvar_int 683@ = TIMERA
 683@ += 5000
 Text.Print('DES9_A9', 4000, 1)
+686@s = 'DES9_A9'
+gosub @DESERT9_COOP_PRINT
 684@ = 1
 
 :DESERT9_21768
@@ -3340,6 +3381,8 @@ goto_if_false @DESERT9_21844
 set_lvar_int_to_lvar_int 683@ = TIMERA
 683@ += 4500
 Text.Print('DES9_A6', 4500, 1)
+686@s = 'DES9_A6'
+gosub @DESERT9_COOP_PRINT
 684@ = 2
 
 :DESERT9_21844
@@ -3529,3 +3572,13 @@ $para_control_off = 0
 return 
 return 
 
+:DESERT9_COOP_PRINT
+// the network players see the same text as the host (key in 686@s)
+for $temp_int = 0 to 2
+    if
+        Coop.IsNetworkPlayerActorValid($NETWORK_PLAYER[$temp_int])
+    then
+        Coop.PrintNowForNetworkPlayer(686@s, 7000, 1, $NETWORK_PLAYER[$temp_int])
+    end
+end
+return
